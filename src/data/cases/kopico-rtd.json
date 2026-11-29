@@ -1,0 +1,242 @@
+{
+  "id": "kopico-rtd",
+  "seedVersion": 2,
+  "kind": "case",
+  "title": "KopiCo: Bottled Coffee Launch",
+  "client": "KopiCo",
+  "industry": "Food & beverage",
+  "summary": "A Singapore café chain is weighing a move into bottled ready-to-drink coffee in supermarkets. Size the prize, net out cannibalisation and make the call.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, KopiCo, runs 50 cafés across Singapore. The CEO is considering launching bottled ready-to-drink (RTD) coffee in supermarkets in 2026.\n\nThe CEO wants to know whether the launch is worth it. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: RTD coffee market and unit economics",
+      "kind": "table",
+      "columns": [
+        "Item",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Singapore RTD coffee market, 2025",
+          "50M bottles/year"
+        ],
+        [
+          "Market growth",
+          "8% per year"
+        ],
+        [
+          "KopiCo target share in 2026",
+          "5%"
+        ],
+        [
+          "Retail price per bottle",
+          "$3.00"
+        ],
+        [
+          "Supermarket's cut",
+          "30% of retail price"
+        ],
+        [
+          "Production + distribution cost",
+          "$1.20 per bottle"
+        ]
+      ]
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Café cannibalisation survey",
+      "kind": "table",
+      "columns": [
+        "Item",
+        "Value"
+      ],
+      "rows": [
+        [
+          "KopiCo café cups sold per year",
+          "6M"
+        ],
+        [
+          "Average price per cup",
+          "$5.50"
+        ],
+        [
+          "Contribution margin per cup",
+          "60%"
+        ],
+        [
+          "Share of café cups customers say bottles would replace",
+          "10%"
+        ]
+      ],
+      "note": "Assume bottled volume in Exhibit 1 already includes buyers who switch from cafés."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "prompt": "Which THREE of the following data sources would you review first? Select 3.",
+      "options": [
+        "Singapore RTD coffee market size and growth",
+        "KopiCo's Instagram follower count",
+        "Expected retail price, supermarket margin and production cost per bottle",
+        "Rental costs of KopiCo's café outlets",
+        "Supermarket retailer margin on beverages",
+        "Survey: how many café customers would swap café visits for bottled coffee",
+        "Barista staff turnover rate",
+        "Global coffee bean prices, 2015–2020"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        2,
+        5
+      ],
+      "expectedMinutes": 3,
+      "explanation": "Market size (volume), unit economics (profit per bottle) and cannibalisation (lost café profit) together give the net value of the launch. Trap: the supermarket margin source duplicates information already in the unit-economics source. Bean prices from 2015–2020 are stale."
+    },
+    {
+      "id": "q2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those three.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "market",
+        "volume",
+        "price",
+        "cost",
+        "margin",
+        "cannibal",
+        "café",
+        "profit"
+      ],
+      "modelAnswer": "The launch's value is bottled volume × profit per bottle, minus café profit lost to cannibalisation. Market size gives volume, the unit-economics source gives profit per bottle, and the survey sizes the café sales we'd lose.",
+      "expectedMinutes": 2,
+      "explanation": "Tie each source to a part of the profit equation, and say why the duplicates or stale sources aren't needed."
+    },
+    {
+      "id": "q3",
+      "type": "rank",
+      "prompt": "Rank these areas from first to last in the order you'd investigate them. Drag to reorder, then confirm.",
+      "options": [
+        "Market size and achievable share",
+        "Profit per bottle",
+        "Cannibalisation of café sales",
+        "Brand and operational fit"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expectedMinutes": 2,
+      "explanation": "Size first (is the prize big enough to matter?), then unit profitability, then cannibalisation, which nets against it. Brand and operational fit matter but only once the economics work. Reasonable people may swap 1 and 2."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "preamble": "Great. The team has pulled together market and unit-cost data.",
+      "prompt": "Using Exhibit 1, what is KopiCo's profit per bottle? Give your answer in $.",
+      "exhibitIds": [
+        "ex1"
+      ],
+      "answer": 0.9,
+      "toleranceAbs": 0.01,
+      "unit": "$",
+      "unitScale": 1,
+      "expectedMinutes": 3,
+      "explanation": "KopiCo receives 70% of $3.00 = $2.10. Minus $1.20 cost = $0.90 per bottle."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "prompt": "What is KopiCo's total bottled-coffee profit in 2026? Give your answer in $ millions.",
+      "answer": 2.43,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "2026 market = 50M × 1.08 = 54M bottles. KopiCo volume = 5% × 54M = 2.7M bottles. Profit = 2.7M × $0.90 = $2.43M. Common mistake: using the 2025 market (50M) gives $2.25M."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "preamble": "Thank you. The CEO is worried bottles will eat into café sales. Here is a customer survey.",
+      "prompt": "After accounting for lost café profit, what is the net annual profit impact of the launch? Give your answer in $ millions (use a minus sign if negative).",
+      "exhibitIds": [
+        "ex2"
+      ],
+      "answer": 0.45,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "Lost cups = 10% × 6M = 600k. Contribution per cup = 60% × $5.50 = $3.30. Lost café profit = 600k × $3.30 = $1.98M. Net impact = $2.43M − $1.98M = $0.45M."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "preamble": "The launch requires $2.25M upfront for bottling equipment and launch marketing.",
+      "prompt": "Using your answer to the previous question, what is the payback period?",
+      "options": [
+        "0.9 years",
+        "2.5 years",
+        "5 years",
+        "11 years"
+      ],
+      "answer": 2,
+      "expectedMinutes": 2,
+      "explanation": "$2.25M ÷ $0.45M per year = 5 years. Ignoring cannibalisation would give a misleading 0.9 years."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "prompt": "What is mainly holding back this business case?",
+      "options": [
+        "Low market growth",
+        "The supermarket's cut",
+        "Cannibalisation of café sales",
+        "High production cost"
+      ],
+      "answer": 2,
+      "expectedMinutes": 2,
+      "explanation": "Lost café profit ($1.98M) wipes out over 80% of the $2.43M bottled profit. It is the single largest drag on the case."
+    },
+    {
+      "id": "q9",
+      "type": "text",
+      "prompt": "In 2–3 lines, name two key risks and one next step.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "cannibal",
+        "share",
+        "survey",
+        "pilot",
+        "competitor",
+        "price",
+        "test"
+      ],
+      "modelAnswer": "Risks: cannibalisation could be higher than the 10% survey answer, and 5% share may be optimistic against established brands. Next step: pilot in a few supermarkets near low-traffic cafés and measure actual switching before a full launch.",
+      "expectedMinutes": 3,
+      "explanation": "Strong answers name risks that would flip the decision (cannibalisation, share) and a concrete, low-cost test."
+    },
+    {
+      "id": "q10",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "You've been asked to update KopiCo's CEO on whether to launch bottled coffee in supermarkets. In 60 seconds, give your recommendation with supporting numbers, the key risk and a next step.",
+      "prepSeconds": 240,
+      "recordSeconds": 60,
+      "modelAnswer": "I recommend we don't do a full launch yet, but run a small pilot. Bottled coffee would make about $2.4M a year, but roughly $2M of that is café profit we'd lose to cannibalisation, so the net gain is only about $0.45M and the $2.25M investment takes five years to pay back. The key risk is that switching is even higher than the survey suggests. Next step: pilot in a handful of supermarkets and measure real café switching for three months before deciding.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first, then 2–3 quantified points, then the main risk and a concrete next step."
+    }
+  ]
+}

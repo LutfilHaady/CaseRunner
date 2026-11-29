@@ -1,0 +1,154 @@
+{
+  "id": "drill-3-exhibit",
+  "seedVersion": 2,
+  "kind": "drill",
+  "title": "Maths Drill 3: Reading an exhibit",
+  "client": "Case maths drill",
+  "industry": "Maths drill",
+  "summary": "Eight chained questions on a single regional table, like the chart questions in the real case. Practise pulling the right number fast and carrying it forward.",
+  "difficulty": "Medium",
+  "durationMinutes": 12,
+  "intro": "Hi! I'm Ray. This drill uses one exhibit: FreshMart, a supermarket chain, has shared its regional results.\n\nNo calculator: scratch paper only. Each answer is final. Let's go.",
+  "introExhibitIds": [
+    "fx1"
+  ],
+  "exhibits": [
+    {
+      "id": "fx1",
+      "title": "Exhibit 1: FreshMart revenue and margin by region",
+      "kind": "table",
+      "columns": [
+        "Region",
+        "2024 revenue ($M)",
+        "2025 revenue ($M)",
+        "2025 operating margin"
+      ],
+      "rows": [
+        [
+          "North",
+          120,
+          132,
+          "8%"
+        ],
+        [
+          "South",
+          80,
+          100,
+          "5%"
+        ],
+        [
+          "East",
+          50,
+          48,
+          "12%"
+        ],
+        [
+          "West",
+          150,
+          150,
+          "6%"
+        ]
+      ],
+      "note": "FreshMart operates in these four regions only."
+    }
+  ],
+  "questions": [
+    {
+      "id": "x1",
+      "type": "numeric",
+      "prompt": "By what % did FreshMart's total revenue grow from 2024 to 2025?",
+      "answer": 7.5,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "2024 total = 120 + 80 + 50 + 150 = $400M. 2025 = 132 + 100 + 48 + 150 = $430M. Growth = 30 ÷ 400 = 7.5%.",
+      "toleranceAbs": 0.1,
+      "exhibitIds": [
+        "fx1"
+      ]
+    },
+    {
+      "id": "x2",
+      "type": "mcq",
+      "prompt": "Which region grew fastest between 2024 and 2025?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "answer": 1,
+      "expectedMinutes": 1,
+      "explanation": "North +10%, South +25%, East −4%, West 0%. South grew fastest, even though North added a similar amount in dollars."
+    },
+    {
+      "id": "x3",
+      "type": "numeric",
+      "prompt": "What was South's share of FreshMart's total 2025 revenue, in %?",
+      "answer": 23.26,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "100 ÷ 430 ≈ 23.3%.",
+      "toleranceAbs": 0.2
+    },
+    {
+      "id": "x4",
+      "type": "numeric",
+      "prompt": "What was FreshMart's total 2025 operating profit, in $ millions?",
+      "answer": 30.32,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 2,
+      "explanation": "North 132 × 8% = 10.56; South 100 × 5% = 5.00; East 48 × 12% = 5.76; West 150 × 6% = 9.00. Total = $30.32M.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "x5",
+      "type": "numeric",
+      "prompt": "What was FreshMart's overall 2025 operating margin, in %?",
+      "answer": 7.05,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "30.32 ÷ 430 ≈ 7.05%. Note it's a revenue-weighted average, not the simple average of the four margins (7.75%).",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "x6",
+      "type": "mcq",
+      "prompt": "Which region contributed the most operating profit in 2025?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "answer": 0,
+      "expectedMinutes": 1,
+      "explanation": "North $10.56M > West $9.00M > East $5.76M > South $5.00M. East has the highest margin but small revenue."
+    },
+    {
+      "id": "x7",
+      "type": "numeric",
+      "prompt": "If West raised its operating margin to 8% with revenue unchanged, by how much would total operating profit increase, in $ millions?",
+      "answer": 3,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "2 percentage points × $150M = $3M.",
+      "toleranceAbs": 0.05
+    },
+    {
+      "id": "x8",
+      "type": "numeric",
+      "prompt": "If East's revenue keeps falling at its 2024–25 rate, what will East's 2026 revenue be, in $ millions?",
+      "answer": 46.08,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "East fell 2 ÷ 50 = 4%. 2026 = 48 × 0.96 = $46.08M.",
+      "toleranceAbs": 0.05
+    }
+  ]
+}

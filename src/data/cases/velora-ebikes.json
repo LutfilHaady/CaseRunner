@@ -1,0 +1,314 @@
+{
+  "id": "velora-ebikes",
+  "title": "Velora E-Bikes: Profit Turnaround",
+  "client": "Velora Cycles",
+  "industry": "Consumer durables",
+  "summary": "A mid-sized e-bike maker grew volume but slipped into an operating loss. Diagnose the decline and prioritise a turnaround plan.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Velora Cycles, is a European manufacturer of premium e-bikes sold through independent bike shops and its own website. Velora sold more bikes in 2025 than in 2024, yet the CEO has just learned that the company swung from a healthy operating profit to a loss.\n\nThe CEO has asked our team to understand what happened and to recommend how Velora can return to profitability within 18 months. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Velora key financials, 2024 vs 2025",
+      "kind": "table",
+      "columns": [
+        "Metric",
+        "2024",
+        "2025"
+      ],
+      "rows": [
+        [
+          "Units sold",
+          "50,000",
+          "55,000"
+        ],
+        [
+          "Average selling price ($ per bike)",
+          "2,000",
+          "1,800"
+        ],
+        [
+          "Variable cost ($ per bike)",
+          "1,300",
+          "1,350"
+        ],
+        [
+          "Fixed operating costs ($M)",
+          "25.0",
+          "27.0"
+        ]
+      ],
+      "note": "Variable cost includes components, assembly labour and freight. Fixed costs include rent, salaries, marketing and R&D."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Velora unit sales by model line (thousand units)",
+      "kind": "bar",
+      "categories": [
+        "Urban (entry)",
+        "Trail (mid)",
+        "Cargo (premium)"
+      ],
+      "series": [
+        {
+          "name": "2024",
+          "values": [
+            20,
+            20,
+            10
+          ]
+        },
+        {
+          "name": "2025",
+          "values": [
+            30,
+            18,
+            7
+          ]
+        }
+      ],
+      "unit": "k units",
+      "note": "List prices for each model line were unchanged between 2024 and 2025."
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Turnaround initiatives under consideration",
+      "kind": "table",
+      "columns": [
+        "Initiative",
+        "Description"
+      ],
+      "rows": [
+        [
+          "A. Discount discipline",
+          "End blanket dealer promotions: average price rises by $100 per bike; volume falls by 3,000 units vs 2025"
+        ],
+        [
+          "B. Supplier renegotiation",
+          "Consolidate battery and motor suppliers: variable cost falls by $40 per bike; no volume impact"
+        ],
+        [
+          "C. Overhead reduction",
+          "Cut fixed operating costs by 5% vs 2025; no volume or price impact"
+        ],
+        [
+          "D. Cargo Pro launch",
+          "New premium cargo model (see Question 6 for economics)"
+        ]
+      ],
+      "note": "Assume each initiative is evaluated on its own against the 2025 baseline."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Unit sales by model line, 2024 vs 2025",
+        "Average selling price and dealer discounts, 2024 vs 2025",
+        "Variable cost per bike and fixed operating costs, 2024 vs 2025",
+        "Velora's social media follower growth",
+        "European e-bike market size, 2015–2020",
+        "Dealer-reported unit sales by model line, 2024 vs 2025",
+        "History of executive compensation",
+        "Competitors' head-office locations"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "expectedMinutes": 2,
+      "explanation": "Profit = (price − variable cost) × units − fixed costs, so you need volume/mix, price and cost data for both years. Trap: dealer-reported unit sales duplicates Velora's own unit sales by model line, so picking both wastes a slot. Market size from 2015–2020 is stale and doesn't explain a 2024–25 change."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "price",
+        "cost",
+        "volume",
+        "units",
+        "mix",
+        "profit",
+        "fixed",
+        "variable"
+      ],
+      "modelAnswer": "Profit fell while units rose, so the cause must be price, cost or mix. Unit sales by model line show volume and mix, the price and discount data explain revenue per bike, and the cost data covers variable and fixed costs, which together give the full profit bridge.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer ties each source to a branch of the problem (e.g. revenue vs cost, market vs economics) and says why the rejected sources don't help answer the client's question."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "The CEO wants to know why profit fell even though Velora sold more bikes. Which of the following is the most effective way to structure the initial analysis?",
+      "options": [
+        "Break operating profit into revenue (price × units) and costs (variable and fixed), then compare each driver year over year",
+        "Benchmark Velora's marketing spend against its three largest competitors",
+        "Survey dealers about customer satisfaction with Velora bikes",
+        "Analyse the e-bike market growth rate over the last five years"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "A profit tree isolates every lever that could have moved profit: price, volume, variable cost per unit and fixed costs. The other options look at one narrow area (marketing, satisfaction, market growth) and would not explain the full profit bridge."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. The finance team has shared the key figures for the last two years.",
+      "prompt": "Using Exhibit 1, what was Velora's operating profit in 2025? Give your answer in $ millions (use a minus sign for a loss).",
+      "exhibitIds": [
+        "ex1"
+      ],
+      "answer": -2.25,
+      "toleranceAbs": 0.03,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Contribution per bike = $1,800 − $1,350 = $450. Total contribution = 55,000 × $450 = $24.75M. Operating profit = $24.75M − $27.0M fixed = −$2.25M. (For reference, 2024 profit = 50,000 × $700 − $25M = +$10M.)"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Operating profit fell by $12.25M between 2024 and 2025. Which single driver contributed the largest negative impact?",
+      "options": [
+        "Higher variable cost per bike",
+        "Higher fixed operating costs",
+        "Lower average selling price",
+        "Change in units sold"
+      ],
+      "answer": 2,
+      "expectedMinutes": 3,
+      "explanation": "Profit bridge (holding 2025 volume where relevant): Volume +5,000 × $700 = +$3.5M; Price −$200 × 55,000 = −$11.0M; Variable cost −$50 × 55,000 = −$2.75M; Fixed costs −$2.0M. Total = −$12.25M. The price decline is by far the largest driver."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "At 2025 prices and costs, how many bikes would Velora need to sell to break even? Give your answer in units.",
+      "answer": 60000,
+      "tolerancePct": 0.5,
+      "unit": "units",
+      "unitScale": 1,
+      "expectedMinutes": 3,
+      "explanation": "Breakeven volume = fixed costs ÷ contribution per unit = $27.0M ÷ $450 = 60,000 bikes, about 9% more than the 55,000 sold in 2025."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "preamble": "Thank you. The sales team has now shared unit sales by model line. Velora's list prices did not change in 2025.",
+      "prompt": "Based on Exhibit 2 and what you know so far, which TWO factors most likely explain the fall in average selling price? Select 2.",
+      "exhibitIds": [
+        "ex2"
+      ],
+      "options": [
+        "A shift in sales mix towards the cheaper Urban model line",
+        "Heavier promotional discounting to dealers to push volume",
+        "An increase in aluminium and battery prices",
+        "The new warehouse lease signed in 2025",
+        "Stronger brand awareness from the 2025 marketing campaign"
+      ],
+      "selectCount": 2,
+      "answer": [
+        0,
+        1
+      ],
+      "expectedMinutes": 3,
+      "explanation": "With list prices unchanged, average price can only fall through mix (Urban grew from 40% to 55% of units while premium Cargo shrank) or through discounting. Input costs and a lease affect costs, not price; stronger brand awareness would, if anything, support price."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "preamble": "The product team proposes launching a premium 'Cargo Pro' model. The launch requires a one-off $3.0M marketing and tooling investment (treat it as a fixed cost in year 1). Each Cargo Pro sold earns a $450 contribution. The team estimates a 60% chance of selling 8,000 units and a 40% chance of selling 2,000 units in year 1.",
+      "prompt": "What is the expected incremental operating profit of the Cargo Pro launch in year 1? Give your answer in $ millions.",
+      "answer": -0.48,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "High case: 8,000 × $450 = $3.6M. Low case: 2,000 × $450 = $0.9M. Expected contribution = 0.6 × 3.6 + 0.4 × 0.9 = $2.52M. Expected incremental profit = $2.52M − $3.0M = −$0.48M. The launch destroys value in year 1 on an expected basis."
+    },
+    {
+      "id": "q7",
+      "type": "rank",
+      "preamble": "Great! The CEO now wants to prioritise. Exhibit 3 lists four initiatives.",
+      "prompt": "Rank the initiatives in Exhibit 3 from the HIGHEST to the LOWEST impact on year-1 operating profit versus the 2025 baseline. Drag to reorder, then confirm.",
+      "exhibitIds": [
+        "ex3"
+      ],
+      "options": [
+        "A. Discount discipline",
+        "B. Supplier renegotiation",
+        "C. Overhead reduction",
+        "D. Cargo Pro launch"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expectedMinutes": 5,
+      "explanation": "A: new contribution = ($1,900 − $1,350) × 52,000 = $28.6M vs $24.75M → +$3.85M. B: $40 × 55,000 = +$2.2M. C: 5% × $27.0M = +$1.35M. D: −$0.48M expected (Question 6). Order: A > B > C > D."
+    },
+    {
+      "id": "q8",
+      "type": "select_rank",
+      "prompt": "Velora decides to pursue discount discipline. Select the THREE most important risks to monitor and rank them from most to least important.",
+      "options": [
+        "Dealers shift shelf space to competitors who keep discounting",
+        "Volume loss is larger than the 3,000 units assumed",
+        "Competitors respond with aggressive price cuts",
+        "Battery suppliers raise prices next year",
+        "The website needs a redesign",
+        "Office rent increases in 2027"
+      ],
+      "selectCount": 3,
+      "answer": [
+        1,
+        0,
+        2
+      ],
+      "expectedMinutes": 3,
+      "explanation": "The business case for discount discipline depends on the volume assumption: if Velora loses more than 10,000 units the gain disappears entirely ($550 × 45,000 = $24.75M, the 2025 contribution), so volume loss is the top risk. Dealer shelf-space and competitor price reactions are the mechanisms that would cause it. Supplier prices, the website and rent are not specific to this initiative."
+    },
+    {
+      "id": "q9",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 7.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "contribution",
+        "price",
+        "volume",
+        "3.85",
+        "2.2",
+        "1.35",
+        "expected",
+        "negative"
+      ],
+      "modelAnswer": "Discount discipline adds the most (+$3.85M) because the $100 price gain on 52,000 bikes outweighs the contribution lost on 3,000 bikes. Supplier savings (+$2.2M) and overhead cuts (+$1.35M) follow; Cargo Pro has a negative expected year-1 profit (−$0.48M).",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer quantifies each initiative and explains the trade-off in A (price gain vs volume loss) rather than simply listing the order."
+    },
+    {
+      "id": "q10",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "You are meeting Velora's CEO in the elevator. In 60 seconds, give your recommendation on how Velora should return to profitability, with supporting numbers, the key risk and a next step.",
+      "prepSeconds": 240,
+      "recordSeconds": 60,
+      "modelAnswer": "Velora should return to profit by fixing pricing first and costs second, and postpone Cargo Pro. Ending blanket discounting adds about $3.9M, supplier consolidation $2.2M and a 5% overhead cut $1.35M: together roughly $7.4M, enough to turn the $2.25M loss into a profit of about $5M. Cargo Pro loses about $0.5M in expectation, so we should not launch it now. The key risk is losing more volume than planned if dealers switch to discounting competitors, so next we should pilot the new pricing with a set of dealers and track sell-through weekly.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
+    }
+  ],
+  "seedVersion": 2
+}

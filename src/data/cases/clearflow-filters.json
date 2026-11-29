@@ -1,0 +1,345 @@
+{
+  "id": "clearflow-filters",
+  "title": "ClearFlow: Market Entry for Water Filters",
+  "client": "ClearFlow Home",
+  "industry": "Consumer goods",
+  "summary": "A water-filter pitcher brand is considering entering a new country. Size the market, compare channels and evaluate a risky launch plan.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hello! I'm Ray, and I'll guide you through today's case.\n\nClearFlow Home sells water-filter pitchers and replacement cartridges. The pitcher is sold close to cost; almost all profit comes from cartridges, which customers replace regularly.\n\nClearFlow is considering entering Varnland, a country of 60 million people where it has no presence today. The leadership team wants to know how big the opportunity is, how to go to market, and whether the launch is worth it. Let's begin.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Varnland market data",
+      "kind": "table",
+      "columns": [
+        "Metric",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Population",
+          "60 million"
+        ],
+        [
+          "Average household size",
+          "2.5 people"
+        ],
+        [
+          "Share of households in urban areas",
+          "70%"
+        ],
+        [
+          "Urban households using a filter pitcher",
+          "25%"
+        ],
+        [
+          "Rural households using a filter pitcher",
+          "~0% (well water, not targeted)"
+        ],
+        [
+          "Cartridges used per filtering household per year",
+          "6"
+        ],
+        [
+          "Average retail price per cartridge",
+          "$8"
+        ]
+      ]
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Filter-pitcher penetration of urban households by region (%)",
+      "kind": "line",
+      "categories": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "series": [
+        {
+          "name": "North",
+          "values": [
+            18,
+            20,
+            22,
+            24,
+            26
+          ]
+        },
+        {
+          "name": "Capital",
+          "values": [
+            22,
+            24,
+            27,
+            29,
+            30
+          ]
+        },
+        {
+          "name": "Coast",
+          "values": [
+            10,
+            13,
+            17,
+            21,
+            25
+          ]
+        },
+        {
+          "name": "South",
+          "values": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "unit": "%"
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Varnland channel economics per cartridge (retail price $8, ClearFlow unit cost $2.40)",
+      "kind": "table",
+      "columns": [
+        "Channel",
+        "Share of category sales",
+        "Channel take",
+        "Other cost to ClearFlow per unit"
+      ],
+      "rows": [
+        [
+          "Supermarkets",
+          "50%",
+          "30% of retail price",
+          "—"
+        ],
+        [
+          "Online marketplace",
+          "25%",
+          "15% of retail price",
+          "$0.80 shipping"
+        ],
+        [
+          "Direct-to-consumer subscription",
+          "5%",
+          "—",
+          "$1.50 fulfilment + $0.80 acquisition"
+        ],
+        [
+          "Pharmacies",
+          "20%",
+          "35% of retail price",
+          "—"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Number of Varnland households and filter-pitcher usage rates",
+        "Cartridge replacement frequency and retail prices in Varnland",
+        "Varnland channel options with retailer margins and cost per cartridge",
+        "ClearFlow's home-market brand awareness survey",
+        "Varnland GDP history, 1990–2000",
+        "Global water-filter market size",
+        "Varnland population by age group",
+        "ClearFlow's head-office IT spend"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "expectedMinutes": 2,
+      "explanation": "The leadership questions are market size (households × usage × frequency × price), go-to-market (channel economics) and whether it's worth it (both combined). Trap: population by age group overlaps with household data but is a weaker basis for a household product. A global market figure is too aggregate, and home-market awareness doesn't describe Varnland."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "household",
+        "usage",
+        "frequency",
+        "price",
+        "channel",
+        "margin",
+        "market"
+      ],
+      "modelAnswer": "To size the market I need households and filter usage, plus how often cartridges are replaced and at what price. Channel margins and cost per cartridge tell us how to go to market and whether the launch is profitable.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer ties each source to a branch of the problem (e.g. revenue vs cost, market vs economics) and says why the rejected sources don't help answer the client's question."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "To estimate the annual cartridge market in Varnland, which approach is the most appropriate starting point?",
+      "options": [
+        "Start from households, segment by urban/rural, apply filter usage and multiply by cartridges per year and price",
+        "Take ClearFlow's revenue in its home market and scale it by population",
+        "Divide the global water-filter market by the number of countries",
+        "Ask supermarket buyers how many cartridges they expect to sell"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "A bottom-up, household-based estimate uses the drivers we have data for (households, usage, frequency, price) and can be segmented. Scaling another market or dividing a global number ignores Varnland's specifics."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. Our team gathered some market data on Varnland.",
+      "prompt": "Using Exhibit 1, what is the annual market for replacement cartridges in Varnland at retail prices? Give your answer in $ millions.",
+      "exhibitIds": [
+        "ex1"
+      ],
+      "answer": 201.6,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Households = 60M ÷ 2.5 = 24M. Urban = 24M × 70% = 16.8M. Filtering households = 16.8M × 25% = 4.2M. Annual spend per household = 6 × $8 = $48. Market = 4.2M × $48 = $201.6M."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "prompt": "ClearFlow targets a 10% share of the cartridge market by year 3. Its contribution margin is 55% of retail value and it expects fixed operating costs of $6M per year in Varnland. What would be ClearFlow's year-3 operating profit in Varnland? Give your answer in $ millions.",
+      "answer": 5.088,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Revenue = 10% × $201.6M = $20.16M. Contribution = 55% × $20.16M = $11.09M. Operating profit = $11.09M − $6.0M ≈ $5.09M."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "preamble": "Thank you. Our team also pulled penetration trends by region.",
+      "prompt": "Based on Exhibit 2, which region saw the fastest growth in filter-pitcher penetration between 2021 and 2025?",
+      "exhibitIds": [
+        "ex2"
+      ],
+      "options": [
+        "North",
+        "Capital",
+        "Coast",
+        "South"
+      ],
+      "answer": 2,
+      "expectedMinutes": 2,
+      "explanation": "Coast grew from 10% to 25% (+15 points, 2.5×). North grew +8 points, Capital +8 and South +4. Coast is the fastest-growing region and a natural launch priority."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "preamble": "Next, let's look at how to reach customers. Exhibit 3 shows the economics of each channel.",
+      "prompt": "Which channel gives ClearFlow the highest contribution per cartridge sold?",
+      "exhibitIds": [
+        "ex3"
+      ],
+      "options": [
+        "Supermarkets",
+        "Online marketplace",
+        "Direct-to-consumer subscription",
+        "Pharmacies"
+      ],
+      "answer": 1,
+      "expectedMinutes": 4,
+      "explanation": "Supermarkets: $8 × 70% − $2.40 = $3.20. Online marketplace: $8 × 85% − $0.80 − $2.40 = $3.60. DTC: $8 − $1.50 − $0.80 − $2.40 = $3.30. Pharmacies: $8 × 65% − $2.40 = $2.80. Online marketplace is highest."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "ClearFlow can only afford to build two channels at launch. Weighing contribution per unit against each channel's share of category sales, which TWO channels should it prioritise? Select 2.",
+      "options": [
+        "Supermarkets",
+        "Online marketplace",
+        "Direct-to-consumer subscription",
+        "Pharmacies"
+      ],
+      "selectCount": 2,
+      "answer": [
+        0,
+        1
+      ],
+      "expectedMinutes": 3,
+      "explanation": "Contribution per unit × share of category sales: Supermarkets $3.20 × 50% = 1.60; Online $3.60 × 25% = 0.90; Pharmacies $2.80 × 20% = 0.56; DTC $3.30 × 5% = 0.17. Supermarkets and online marketplace offer the largest profit pools."
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "preamble": "Great! The marketing team proposes a launch campaign costing $4M per year on top of the $6M fixed costs. They estimate year-3 market share outcomes as follows: 50% chance of 12% share, 30% chance of 8% share, and 20% chance of 4% share. Contribution margin stays at 55%.",
+      "prompt": "What is the expected year-3 operating profit with the campaign? Give your answer in $ millions.",
+      "answer": 0.2,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "Profit at share s = $201.6M × s × 55% − $10M. 12%: $13.31M − $10M = $3.31M. 8%: $8.87M − $10M = −$1.13M. 4%: $4.44M − $10M = −$5.56M. Expected = 0.5 × 3.31 + 0.3 × (−1.13) + 0.2 × (−5.56) ≈ $0.20M — far below the $5.09M base case without the campaign."
+    },
+    {
+      "id": "q8",
+      "type": "rank",
+      "prompt": "Put the following go-to-market steps into the most logical order, from first to last.",
+      "options": [
+        "Sign distribution agreements with the two priority channels",
+        "Validate demand with a consumer survey in the Coast region",
+        "Launch in the Coast region and track cartridge repurchase rates",
+        "Scale nationally once repurchase targets are met"
+      ],
+      "answer": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "expectedMinutes": 3,
+      "explanation": "Validate demand first, then secure distribution, launch in the highest-growth region, and only scale nationally once the recurring cartridge economics are proven."
+    },
+    {
+      "id": "q9",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 7 and what it means for the campaign decision.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "expected",
+        "probability",
+        "0.2",
+        "campaign",
+        "fixed",
+        "5.09",
+        "share",
+        "not"
+      ],
+      "modelAnswer": "Weighting each share outcome by its probability gives an expected profit of only ~$0.2M, because the $4M campaign is fixed while the upside only materialises half the time. That is far below the $5.1M base case at 10% share without the campaign, so ClearFlow should not run it as proposed.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer explains the probability weighting, compares against the base case and draws the decision implication."
+    },
+    {
+      "id": "q10",
+      "type": "video",
+      "preamble": "Thank you, that completes the written questions. One final task.",
+      "prompt": "ClearFlow's CEO asks: 'Should we enter Varnland, and how?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 240,
+      "recordSeconds": 60,
+      "modelAnswer": "Yes, ClearFlow should enter Varnland, starting in the Coast region through supermarkets and the online marketplace, without the proposed $4M campaign. The cartridge market is about $200M a year; at 10% share we would earn roughly $5M operating profit by year 3. Supermarkets and online offer the largest profit pools, and the campaign cuts expected profit to about $0.2M. The main risk is lower repurchase rates than assumed, so next we should run a demand survey and a Coast pilot tracking cartridge repurchases before scaling.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
+    }
+  ],
+  "seedVersion": 2
+}

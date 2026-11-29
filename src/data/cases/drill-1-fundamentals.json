@@ -1,0 +1,126 @@
+{
+  "id": "drill-1-fundamentals",
+  "seedVersion": 2,
+  "kind": "drill",
+  "title": "Maths Drill 1: Fundamentals",
+  "client": "Case maths drill",
+  "industry": "Maths drill",
+  "summary": "Ten quick single-step calculations: percentages, division, growth and margins. Warm-up level.",
+  "difficulty": "Easy",
+  "durationMinutes": 10,
+  "intro": "Hi! I'm Ray. This is a timed case-maths drill.\n\nNo calculator: use scratch paper only. Answers are final once sent, and units matter, so read each question carefully. Let's go.",
+  "introExhibitIds": [],
+  "exhibits": [],
+  "questions": [
+    {
+      "id": "m1",
+      "type": "numeric",
+      "prompt": "What is 35% of 2,400?",
+      "answer": 840,
+      "unit": "",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "10% = 240, so 30% = 720; 5% = 120. Total 840.",
+      "tolerancePct": 0.5
+    },
+    {
+      "id": "m2",
+      "type": "numeric",
+      "prompt": "What is 8.4 million ÷ 120?",
+      "answer": 70000,
+      "unit": "",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "8.4M ÷ 120 = 8.4M ÷ 12 ÷ 10 = 700k ÷ 10 = 70,000.",
+      "tolerancePct": 0.5
+    },
+    {
+      "id": "m3",
+      "type": "numeric",
+      "prompt": "Revenue grew from $40M to $46M. What is the % growth?",
+      "answer": 15,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "($46M − $40M) ÷ $40M = 6 ÷ 40 = 15%.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "m4",
+      "type": "numeric",
+      "prompt": "What is 0.45 × 3,200,000?",
+      "answer": 1440000,
+      "unit": "",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "0.45 × 3.2M = 1.44M (0.5 × 3.2M = 1.6M, minus 0.05 × 3.2M = 0.16M).",
+      "tolerancePct": 0.5
+    },
+    {
+      "id": "m5",
+      "type": "numeric",
+      "prompt": "A business has revenue of $75M and operating profit of $9M. What is its operating margin, in %?",
+      "answer": 12,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "9 ÷ 75 = 3 ÷ 25 = 12%.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "m6",
+      "type": "numeric",
+      "prompt": "Costs fell from $25M to $21M. What is the % change? (Use a minus sign for a decrease.)",
+      "answer": -16,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "(21 − 25) ÷ 25 = −4 ÷ 25 = −16%. Always keep the sign.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "m7",
+      "type": "numeric",
+      "prompt": "What is (2.4 × 10⁹) ÷ (6 × 10⁵)?",
+      "answer": 4000,
+      "unit": "",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "2.4 ÷ 6 = 0.4; 10⁹ ÷ 10⁵ = 10⁴. 0.4 × 10⁴ = 4,000.",
+      "tolerancePct": 0.5
+    },
+    {
+      "id": "m8",
+      "type": "numeric",
+      "prompt": "The client has revenue of $280M in a $1.6B market. What is its market share, in %?",
+      "answer": 17.5,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "280 ÷ 1,600 = 28 ÷ 160 = 0.175 = 17.5%.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "m9",
+      "type": "numeric",
+      "prompt": "A product sells for $60 with a variable cost of $36. What is its contribution margin, in %?",
+      "answer": 40,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "(60 − 36) ÷ 60 = 24 ÷ 60 = 40%.",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "m10",
+      "type": "numeric",
+      "prompt": "Revenue of $5M grows 20% a year for 3 years. What is revenue at the end of year 3, in $ millions?",
+      "answer": 8.64,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1,
+      "explanation": "5 × 1.2 = 6 → 7.2 → 8.64. Compounding: don't just add 3 × 20%, which gives $8M.",
+      "toleranceAbs": 0.02
+    }
+  ]
+}

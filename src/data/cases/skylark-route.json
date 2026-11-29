@@ -1,0 +1,320 @@
+{
+  "id": "skylark-route",
+  "title": "Skylark Air: New Route Decision",
+  "client": "Skylark Air",
+  "industry": "Transport & travel",
+  "summary": "A regional airline is deciding whether to open a new city-pair route amid a possible competitor entry. Work through breakeven, seasonality and uncertainty.",
+  "difficulty": "Hard",
+  "durationMinutes": 35,
+  "intro": "Hi there! I'm Ray, your case guide today.\n\nSkylark Air is a regional airline operating a fleet of 180-seat narrow-body aircraft. It is considering opening a new route between Port Alder and Kessel, two mid-sized cities currently without a direct connection.\n\nThe plan is to operate 4 one-way flights per day, 360 days per year. The board wants to know whether the route can be profitable, how robust it is to competition, and how to improve its economics. Let's dive in.",
+  "introExhibitIds": [
+    "ex1"
+  ],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Planned route economics",
+      "kind": "table",
+      "columns": [
+        "Item",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Seats per flight",
+          "180"
+        ],
+        [
+          "One-way flights per year",
+          "1,440 (4 per day × 360 days)"
+        ],
+        [
+          "Average one-way fare",
+          "$120"
+        ],
+        [
+          "Variable cost per passenger (airport fees, catering, booking)",
+          "$20"
+        ],
+        [
+          "Fixed operating cost per flight (fuel, crew, aircraft lease, maintenance)",
+          "$9,000"
+        ]
+      ],
+      "note": "Fuel is treated as fixed per flight because it does not vary materially with the number of passengers."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Forecast monthly load factor on Port Alder–Kessel (%)",
+      "kind": "line",
+      "categories": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": [
+        {
+          "name": "Forecast load factor",
+          "values": [
+            44,
+            46,
+            62,
+            74,
+            80,
+            88,
+            92,
+            90,
+            81,
+            70,
+            48,
+            77
+          ]
+        }
+      ],
+      "unit": "%",
+      "reference": {
+        "value": 50,
+        "label": "Breakeven"
+      }
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Route improvement options (vs base case of $120 fare, 75% load factor)",
+      "kind": "table",
+      "columns": [
+        "Option",
+        "Description"
+      ],
+      "rows": [
+        [
+          "A. Ancillary revenue",
+          "Sell bags and seat selection: +$8 contribution per passenger; load factor unchanged"
+        ],
+        [
+          "B. Lean turnaround",
+          "Faster ground handling: fixed cost per flight falls by $500"
+        ],
+        [
+          "C. Fare increase",
+          "Raise fare to $130; load factor falls to 70%"
+        ],
+        [
+          "D. Larger aircraft",
+          "Use a 200-seat aircraft: fixed cost per flight rises by $1,200; load factor stays at 75%"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Cost per flight and per passenger on the planned route",
+        "Forecast monthly demand and load factor on the route",
+        "Competitor plans and fares on Port Alder–Kessel (airlines and rail)",
+        "Skylark's fleet-wide average aircraft age",
+        "Kessel's tourism marketing budget",
+        "Jet fuel prices, 2005–2010",
+        "Total passengers at both airports across all routes",
+        "Skylark's frequent-flyer app downloads"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "expectedMinutes": 2,
+      "explanation": "Route profit depends on unit costs, how full the planes are, and how competition could change fares and demand. Trap: total passengers across all routes at both airports overlaps with the route demand forecast but is far less specific. Fuel prices from 2005–2010 are stale."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "cost",
+        "load factor",
+        "demand",
+        "competitor",
+        "fare",
+        "profit",
+        "passenger"
+      ],
+      "modelAnswer": "Profitability depends on cost per flight and per passenger against how many seats we fill, so I need the cost data and the demand forecast. Competitor plans and fares tell us how robust the route is if a rival enters or cuts prices.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer ties each source to a branch of the problem (e.g. revenue vs cost, market vs economics) and says why the rejected sources don't help answer the client's question."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Given the cost structure in Exhibit 1, which metric is the single most important driver of this route's profitability?",
+      "options": [
+        "Load factor (share of seats filled)",
+        "Number of airport gates available",
+        "Variable cost per passenger",
+        "Number of aircraft in Skylark's total fleet"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "Most costs are fixed per flight ($9,000) while each passenger contributes $100. Profit therefore depends overwhelmingly on how many seats are filled per flight, i.e. load factor."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "prompt": "What is the breakeven load factor per flight at the planned fare? Give your answer as a percentage.",
+      "answer": 50,
+      "tolerancePct": 0.5,
+      "unit": "%",
+      "expectedMinutes": 3,
+      "explanation": "Contribution per passenger = $120 − $20 = $100. Breakeven passengers = $9,000 ÷ $100 = 90. Breakeven load factor = 90 ÷ 180 = 50%."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "prompt": "Skylark expects an average load factor of 75% across the year. What annual operating profit would the route generate? Give your answer in $ millions.",
+      "answer": 6.48,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Passengers per flight = 75% × 180 = 135. Contribution = 135 × $100 = $13,500. Profit per flight = $13,500 − $9,000 = $4,500. Annual = $4,500 × 1,440 = $6.48M."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "preamble": "Great. The network planning team has forecast the load factor for each month.",
+      "prompt": "Based on Exhibit 2, in which THREE months is the route forecast to operate below breakeven? Select 3.",
+      "exhibitIds": [
+        "ex2"
+      ],
+      "options": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "expectedMinutes": 2,
+      "explanation": "Breakeven is 50%. January (44%), February (46%) and November (48%) fall below it. March (62%), October (70%) and December (77%) are above."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "preamble": "Thank you. We've just learned that a low-cost competitor may enter the route with a $99 fare. If it does, Skylark would match the fare to protect its share.",
+      "prompt": "At a $99 fare, what would Skylark's new breakeven load factor be? Give your answer as a percentage, to one decimal place.",
+      "answer": 63.3,
+      "tolerancePct": 0.5,
+      "unit": "%",
+      "expectedMinutes": 3,
+      "explanation": "Contribution per passenger = $99 − $20 = $79. Breakeven passengers = $9,000 ÷ $79 ≈ 113.9. Breakeven load factor = 113.9 ÷ 180 ≈ 63.3%."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "preamble": "Skylark estimates a 40% probability that the competitor enters. If it enters, Skylark matches the $99 fare and its load factor falls to 70%. If it does not enter, the base case holds ($120 fare, 75% load factor).",
+      "prompt": "What is the expected annual operating profit of the route? Give your answer in $ millions.",
+      "answer": 4.44,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "Entry: 70% × 180 = 126 passengers × $79 = $9,954 − $9,000 = $954 per flight × 1,440 = $1.37M. No entry: $6.48M. Expected = 0.4 × 1.37 + 0.6 × 6.48 = 0.55 + 3.89 ≈ $4.44M."
+    },
+    {
+      "id": "q7",
+      "type": "rank",
+      "preamble": "Great! The commercial team has proposed four ways to improve the route's economics, shown in Exhibit 3.",
+      "prompt": "Rank the options in Exhibit 3 from the HIGHEST to the LOWEST increase in annual operating profit versus the base case. Drag to reorder, then confirm.",
+      "exhibitIds": [
+        "ex3"
+      ],
+      "options": [
+        "A. Ancillary revenue",
+        "B. Lean turnaround",
+        "C. Fare increase",
+        "D. Larger aircraft"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expectedMinutes": 5,
+      "explanation": "Base profit per flight = $4,500. A: 135 × $8 = +$1,080/flight → +$1.56M. B: +$500/flight → +$0.72M. C: 126 × $110 = $13,860 − $9,000 = $4,860 → +$360/flight → +$0.52M. D: 150 × $100 = $15,000 − $10,200 = $4,800 → +$300/flight → +$0.43M. Order: A > B > C > D."
+    },
+    {
+      "id": "q8",
+      "type": "select_rank",
+      "prompt": "Before committing to the route, which THREE pieces of information would be most valuable to gather? Select 3 and rank them from most to least valuable.",
+      "options": [
+        "The competitor's likelihood and timing of entry",
+        "Validated demand forecast for winter months",
+        "Airport slot availability at preferred departure times",
+        "Skylark's brand awareness in other countries",
+        "The colour scheme for the route's marketing",
+        "Historical fuel prices from ten years ago"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "expectedMinutes": 3,
+      "explanation": "Competitor entry is the largest swing factor (expected profit falls from $6.48M to $4.44M). Winter demand determines whether loss-making months can be fixed by schedule changes. Slot availability drives achievable load factors. The other items are not decision-relevant."
+    },
+    {
+      "id": "q9",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 6.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "probability",
+        "expected",
+        "99",
+        "70%",
+        "1.37",
+        "6.48",
+        "4.44",
+        "weighted"
+      ],
+      "modelAnswer": "I computed profit in each scenario: with entry, a $79 contribution on 126 passengers leaves only $954 per flight (~$1.37M a year); without entry the base case gives $6.48M. Weighting by 40%/60% gives an expected profit of ~$4.44M, so the route stays attractive even with the competitor risk.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer shows both scenario values, the probability weighting and the implication for the decision."
+    },
+    {
+      "id": "q10",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written questions. One last task.",
+      "prompt": "The Skylark board asks: 'Should we open the Port Alder–Kessel route?' In 60 seconds, give your recommendation with supporting numbers, the key risk and a next step.",
+      "prepSeconds": 240,
+      "recordSeconds": 60,
+      "modelAnswer": "Yes, Skylark should open the route and add ancillary sales from day one. At a 75% load factor it earns about $6.5M a year, with breakeven at only 50%. Even with a 40% chance of a $99 competitor, expected profit is about $4.4M, and ancillaries would add another $1.6M. The key risk is competitor entry, which lifts breakeven to 63% and would make the weak winter months loss-making, so next we should secure slots and design a reduced winter schedule before launch.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
+    }
+  ],
+  "seedVersion": 2
+}

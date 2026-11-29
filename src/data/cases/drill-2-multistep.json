@@ -1,0 +1,126 @@
+{
+  "id": "drill-2-multistep",
+  "seedVersion": 2,
+  "kind": "drill",
+  "title": "Maths Drill 2: Multi-step",
+  "client": "Case maths drill",
+  "industry": "Maths drill",
+  "summary": "Ten multi-step problems: breakeven, expected value, profit bridges, price/volume trade-offs, mix and market sizing. Targets the common sign and combined-effect mistakes.",
+  "difficulty": "Medium",
+  "durationMinutes": 15,
+  "intro": "Hi! I'm Ray. This is a timed case-maths drill.\n\nNo calculator: use scratch paper only. Answers are final once sent, and units matter, so read each question carefully. Let's go.",
+  "introExhibitIds": [],
+  "exhibits": [],
+  "questions": [
+    {
+      "id": "n1",
+      "type": "numeric",
+      "prompt": "Fixed costs are $2.4M, the price is $50 per unit and the variable cost is $30 per unit. How many units are needed to break even?",
+      "answer": 120000,
+      "unit": "units",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "Contribution per unit = $50 − $30 = $20. Breakeven = $2.4M ÷ $20 = 120,000 units.",
+      "tolerancePct": 0.5
+    },
+    {
+      "id": "n2",
+      "type": "numeric",
+      "prompt": "A deal has a 70% chance of making $4M and a 30% chance of losing $3M. What is the expected profit, in $ millions?",
+      "answer": 1.9,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "0.7 × 4 − 0.3 × 3 = 2.8 − 0.9 = 1.9. A loss enters as a negative: don't add it.",
+      "toleranceAbs": 0.02
+    },
+    {
+      "id": "n3",
+      "type": "numeric",
+      "prompt": "Revenue is $60M, gross margin is 40% and operating expenses are $15M. What is operating profit, in $ millions?",
+      "answer": 9,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "Gross profit = 40% × $60M = $24M. Operating profit = $24M − $15M = $9M.",
+      "toleranceAbs": 0.05
+    },
+    {
+      "id": "n4",
+      "type": "numeric",
+      "prompt": "A store cuts its price from $20 to $18, and units sold rise from 500,000 to 560,000. What is the % change in revenue?",
+      "answer": 0.8,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "Old revenue = $20 × 500k = $10.0M. New = $18 × 560k = $10.08M. Change = +0.08 ÷ 10 = +0.8%. Compute new totals directly instead of combining % changes.",
+      "toleranceAbs": 0.05
+    },
+    {
+      "id": "n5",
+      "type": "numeric",
+      "prompt": "A product sells 2M units a year at $25. Unit cost rises from $17 to $20 with volume flat. What is the change in total profit, in $ millions? (Use a minus sign for a decline.)",
+      "answer": -6,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "Profit per unit falls from $8 to $5, i.e. −$3 × 2M = −$6M. Revenue is unchanged, which hides the problem.",
+      "toleranceAbs": 0.05
+    },
+    {
+      "id": "n6",
+      "type": "numeric",
+      "prompt": "A shop gets 400 visitors a day; 25% buy, with an average basket of $40. It opens 360 days a year. What is annual revenue, in $ millions?",
+      "answer": 1.44,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "400 × 25% = 100 buyers × $40 = $4,000 a day × 360 = $1.44M.",
+      "toleranceAbs": 0.02
+    },
+    {
+      "id": "n7",
+      "type": "numeric",
+      "prompt": "An investment costs $6M upfront and generates $1.5M net profit a year. What is the payback period, in years?",
+      "answer": 4,
+      "unit": "years",
+      "unitScale": 1,
+      "expectedMinutes": 1,
+      "explanation": "$6M ÷ $1.5M = 4 years.",
+      "toleranceAbs": 0.05
+    },
+    {
+      "id": "n8",
+      "type": "numeric",
+      "prompt": "60% of a company's sales earn a 30% margin and the other 40% earn a 10% margin. What is the blended margin, in %?",
+      "answer": 22,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 1.5,
+      "explanation": "Weighted average = 0.6 × 30% + 0.4 × 10% = 18% + 4% = 22%. Not the simple average (20%).",
+      "toleranceAbs": 0.1
+    },
+    {
+      "id": "n9",
+      "type": "numeric",
+      "prompt": "A firm sells product A at $100 and product B at $50. Last year sales were 50% A / 50% B by units; this year 30% A / 70% B, with list prices unchanged. What is the % change in average selling price? (Use a minus sign for a decrease.)",
+      "answer": -13.33,
+      "unit": "%",
+      "unitScale": 1,
+      "expectedMinutes": 2,
+      "explanation": "Old average = 0.5 × 100 + 0.5 × 50 = $75. New = 0.3 × 100 + 0.7 × 50 = $65. Change = −10 ÷ 75 = −13.3%. Pure mix effect.",
+      "toleranceAbs": 0.2
+    },
+    {
+      "id": "n10",
+      "type": "numeric",
+      "prompt": "A country has 5M households; 40% own a pet, 30% of pet owners buy premium pet food, and they spend $600 a year each. What is the premium pet-food market, in $ millions?",
+      "answer": 360,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 1.5,
+      "explanation": "5M × 40% = 2M × 30% = 600k households × $600 = $360M.",
+      "toleranceAbs": 1
+    }
+  ]
+}
