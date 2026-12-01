@@ -1,0 +1,196 @@
+{
+  "id": "parcelo-lockers",
+  "seedVersion": 1,
+  "title": "Parcelo: Parcel Lockers in Malaysia",
+  "client": "Parcelo",
+  "industry": "Logistics",
+  "summary": "A Singapore parcel-locker operator is weighing entry into Malaysia. Size the market, choose between building its own network and partnering, and test a price war.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Parcelo, runs a network of self-service parcel lockers across Singapore. Couriers pay Parcelo a fee for each parcel they drop into a locker, and shoppers collect their parcels whenever suits them.\n\nParcelo is considering entering the Klang Valley, the area around Kuala Lumpur. The CEO wants to know how big the opportunity is, how to enter and whether it is worth it. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Klang Valley parcel market",
+      "kind": "table",
+      "columns": ["Metric", "Value"],
+      "rows": [
+        ["Population", "8 million"],
+        ["E-commerce parcels per person per year", "30"],
+        ["Share of parcels suitable for lockers (size, urban address)", "40%"],
+        ["Fee paid by courier per locker parcel", "$0.50"]
+      ],
+      "note": "One incumbent, LockIt, currently handles most locker parcels."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Entry options, year-3 run-rate",
+      "kind": "table",
+      "columns": ["", "A. Build own network", "B. Partner with KedaiMart convenience stores"],
+      "rows": [
+        ["Lockers installed", "2,000", "1,500 (inside KedaiMart stores)"],
+        ["Capex per locker", "$10,000", "$10,000"],
+        ["Parcelo's share of locker-suitable parcels", "20%", "15%"],
+        ["Operating cost per locker per year (site rent, maintenance)", "$1,500", "$1,000"],
+        ["Revenue share paid to partner", "—", "30% of fee revenue"]
+      ],
+      "note": "Each locker can handle up to 10,000 parcels per year."
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Competitive intelligence",
+      "kind": "text",
+      "body": "LockIt handles about 60% of locker parcels in the Klang Valley today. Industry contacts say LockIt will cut its fee from $0.50 to $0.40 per parcel if a new competitor builds a network of its own, and Parcelo would have to match it.\n\nKedaiMart has also been approached by LockIt about an exclusive deal.",
+      "note": "Assume a price cut does not change Parcelo's parcel volumes."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Parcel volumes and the share suitable for lockers in the Klang Valley",
+        "Fee per parcel and the competitors' share of locker parcels",
+        "Costs and capex of each way of entering (build vs partner)",
+        "Parcelo's customer satisfaction scores in Singapore",
+        "Malaysian e-commerce GDP contribution, 2010–2015",
+        "Population of all Malaysian states",
+        "The number of couriers operating in Singapore",
+        "Average commute times in Kuala Lumpur"
+      ],
+      "selectCount": 3,
+      "answer": [0, 1, 2],
+      "expectedMinutes": 2,
+      "explanation": "Market size needs volumes, locker suitability and the fee; how attractive the market is depends on competition; and choosing an entry mode needs each option's economics. Traps: population of all Malaysian states is wider than the target area. Singapore satisfaction scores say nothing about Malaysia. Data from 2010–2015 is stale."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["market", "size", "parcels", "fee", "competition", "entry", "build", "partner", "capex"],
+      "modelAnswer": "Parcel volumes, locker suitability and the fee size the market; competitors' share tells us how much of it we can win. The build and partner economics tell us how to enter and whether the investment pays back.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer links each source to one of the CEO's three questions: how big, how to enter, and is it worth it."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which is the most appropriate way to estimate the annual locker market in the Klang Valley?",
+      "options": [
+        "Population × parcels per person × share suitable for lockers × fee per parcel",
+        "Parcelo's Singapore revenue scaled by the population ratio",
+        "LockIt's reported revenue divided by its market share",
+        "Number of convenience stores × average parcels per store"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "A bottom-up estimate from the drivers in the brief can be checked and segmented. Scaling Singapore ignores different e-commerce habits. LockIt's revenue isn't public. Counting stores only covers one entry option."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. Our team has gathered some market data.",
+      "prompt": "Using Exhibit 1, what is the annual locker market in the Klang Valley in fee revenue? Give your answer in $ millions.",
+      "exhibitIds": ["ex1"],
+      "answer": 48,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Parcels = 8M × 30 = 240M. Locker-suitable = 40% × 240M = 96M. Market = 96M × $0.50 = $48M per year."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "preamble": "The team has costed two ways of entering.",
+      "prompt": "Using Exhibit 2, what is Option A's (build own network) year-3 annual operating profit? Give your answer in $ millions.",
+      "exhibitIds": ["ex2"],
+      "answer": 6.6,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Parcels = 20% × 96M = 19.2M. Capacity check: 2,000 × 10,000 = 20M, so they fit. Revenue = 19.2M × $0.50 = $9.6M. Operating cost = 2,000 × $1,500 = $3.0M. Profit = $6.6M. With $20M capex, payback is about 3 years."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "What is Option B's (partner with KedaiMart) year-3 annual operating profit? Give your answer in $ millions.",
+      "answer": 3.54,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Parcels = 15% × 96M = 14.4M (capacity 15M, so they fit). Revenue = 14.4M × $0.50 = $7.2M. Partner share 30% leaves $5.04M. Operating cost = 1,500 × $1,000 = $1.5M. Profit = $3.54M. Capex $15M, so payback is about 4.2 years."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "preamble": "Thank you. Our team has also gathered some competitive intelligence.",
+      "prompt": "Using Exhibit 3, if Parcelo builds its own network and LockIt starts a price war, what is Option A's year-3 annual operating profit? Give your answer in $ millions.",
+      "exhibitIds": ["ex3"],
+      "answer": 4.68,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Revenue = 19.2M × $0.40 = $7.68M. Minus $3.0M operating cost = $4.68M. Payback stretches from about 3.0 to about 4.3 years, roughly the same as Option B, which LockIt is less likely to attack."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Taking all of this into account, which entry mode should Parcelo choose?",
+      "options": [
+        "Build its own network: even after a price war it earns more profit than the partnership, but it should plan for payback of about 4 years",
+        "Partner with KedaiMart: it has the lowest capex, so it is always the safer choice",
+        "Partner with KedaiMart, because a 30% revenue share is cheaper than paying rent",
+        "Don't enter: a price war makes both options unprofitable"
+      ],
+      "answer": 0,
+      "expectedMinutes": 3,
+      "explanation": "Build earns $4.68M even after a price war vs $3.54M for partnering, though payback stretches to about 4.3 years. Lowest capex isn't 'always safer': the partnership also carries the risk that LockIt signs KedaiMart exclusively. Both options stay profitable in a price war."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "Parcelo decides to build its own network. Which TWO risks should it watch most closely? Select 2.",
+      "options": [
+        "LockIt cuts its fee and Parcelo has to match it",
+        "Parcelo wins less than its 20% share target, so lockers sit under-used",
+        "LockIt signs an exclusive deal with KedaiMart",
+        "Singapore e-commerce growth slows",
+        "Lockers run out of capacity"
+      ],
+      "selectCount": 2,
+      "answer": [0, 1],
+      "expectedMinutes": 3,
+      "explanation": "With high fixed costs and capex, profit depends on fee and volume: a price war cuts profit by about $1.9M, and every point of share below 20% leaves lockers idle. The KedaiMart deal matters for the partnership, not for building. Singapore growth is a different market. At 19.2M parcels against 20M capacity, running out isn't the main worry."
+    },
+    {
+      "id": "q8",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain your recommendation on how Parcelo should enter.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["48", "build", "6.6", "4.68", "3.54", "price war", "payback", "share"],
+      "modelAnswer": "Enter by building our own network. The market is about $48M a year; building earns about $6.6M a year by year 3 (about $4.7M even if LockIt cuts fees) versus $3.5M from partnering. Payback is 3–4 years. The key risk is winning less than 20% share, so we should launch in a few districts first.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer sizes the market, compares the two options on profit and payback, and says how the decision holds up under the price war."
+    },
+    {
+      "id": "q9",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Parcelo's CEO asks: 'Should we enter the Klang Valley, and how?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "Yes, Parcelo should enter the Klang Valley by building its own locker network. The market is worth about $48M a year. Building 2,000 lockers earns about $6.6M a year by year 3, almost double the $3.5M from partnering with KedaiMart, and even if LockIt cuts fees to $0.40 we still earn about $4.7M, with payback of about four years. The main risk is winning less than our 20% target share, which would leave expensive lockers under-used. Next, we should launch in two or three dense districts, track parcels per locker, and only then roll out the full network.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (enter, by building), then 2–3 quantified points, then the risk and a concrete next step."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "ledgerly-growth",
+  "seedVersion": 1,
+  "title": "Ledgerly: Doubling Subscription Revenue",
+  "client": "Ledgerly",
+  "industry": "Software (SaaS)",
+  "summary": "An accounting-software company has stopped growing. Work out why, compare four growth options and test the CEO's goal of doubling revenue.",
+  "difficulty": "Hard",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Ledgerly, sells cloud accounting software to small businesses in Singapore on a monthly subscription. After years of growth, its customer count and revenue have been flat for two years, even though it keeps winning new customers.\n\nThe CEO wants to double annual recurring revenue (ARR) and has four ideas. She wants us to tell her which to pursue. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Ledgerly subscription data",
+      "kind": "line",
+      "categories": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "series": [
+        {
+          "name": "Customers at year end (thousand)",
+          "values": [
+            12,
+            16,
+            19,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "New customers won in year (thousand)",
+          "values": [
+            7,
+            7,
+            6.5,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "Customers lost in year (thousand)",
+          "values": [
+            2.5,
+            3,
+            3.5,
+            5,
+            6
+          ]
+        }
+      ],
+      "unit": "thousand",
+      "note": "Price: $50 per customer per month. Annual churn is now 30% of customers. Gross margin: 80% of revenue. ARR = customers × annual price."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Growth options (long-run steady state)",
+      "kind": "table",
+      "columns": [
+        "Option",
+        "Description",
+        "Key assumptions"
+      ],
+      "rows": [
+        [
+          "A. Reduce churn",
+          "Dedicated onboarding and support team",
+          "Churn falls from 30% to 20%; team costs $1.2M per year; still 6,000 new customers per year"
+        ],
+        [
+          "B. Payroll add-on",
+          "Sell a payroll module to existing customers",
+          "25% of today's 20,000 customers buy it at $20 per month; 80% gross margin"
+        ],
+        [
+          "C. Raise price 10%",
+          "Price rises to $55 per month",
+          "Churn rises from 30% to 33%; still 6,000 new customers per year"
+        ],
+        [
+          "D. Enter Indonesia",
+          "Launch a localised product in Jakarta",
+          "4,000 new customers per year at $30 per month; churn 40%; 70% gross margin; local team costs $3.0M per year"
+        ]
+      ],
+      "note": "In the long run, customer numbers settle where customers lost each year (customers × churn rate) equals new customers won: steady-state customers = new customers per year ÷ churn rate. Assume the options don't affect each other."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "New customers won and customers lost each year",
+        "Price per customer and gross margin",
+        "Expected impact and cost of each growth option",
+        "Number of small businesses in Singapore",
+        "Ratings of Ledgerly in app stores",
+        "Competitors' feature lists",
+        "Ledgerly's website traffic",
+        "Revenue per customer by industry"
+      ],
+      "selectCount": 3,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "expectedMinutes": 2,
+      "explanation": "Subscription revenue = customers × price, and customers depend on how many are won and lost. With price, margin and the options' economics you can model everything. Traps: the number of small businesses sizes the market but doesn't explain the stall. App ratings and competitors' features may explain churn later but come second. Website traffic is a weak proxy for new customers."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "customers",
+        "churn",
+        "new",
+        "price",
+        "margin",
+        "ARR",
+        "options"
+      ],
+      "modelAnswer": "ARR is customers times price, and customer numbers depend on how many we win and how many we lose. With price and margin we can turn customer changes into profit, and the option data lets us compare the four ideas.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer breaks ARR into customers × price and customers into won − lost, then ties each source to that tree."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "preamble": "Great. Ledgerly has shared five years of subscription data.",
+      "prompt": "Based on Exhibit 1, why has Ledgerly's customer count stopped growing?",
+      "exhibitIds": [
+        "ex1"
+      ],
+      "options": [
+        "Customers lost each year (30% of 20,000 = 6,000) now equal the new customers won each year",
+        "Ledgerly is winning fewer new customers than in 2021",
+        "The Singapore market for accounting software is saturated",
+        "Ledgerly's price is too high"
+      ],
+      "answer": 0,
+      "expectedMinutes": 3,
+      "explanation": "New wins dipped only slightly (7k to 6k), but losses climbed from 2.5k to 6k because churn is a percentage of a bigger base. At 30% churn, 20,000 × 30% = 6,000 lost = 6,000 won, so the base is stuck. Market saturation and price aren't supported by the data."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Which is the most effective way to structure the growth options?",
+      "options": [
+        "ARR = customers × price, where customers = new customers ÷ churn in the long run; then sort options by which lever they move (win, keep, price, upsell) and compare profit and cost",
+        "Rank the options by how many new customers each brings",
+        "Pick the option competitors are using",
+        "Choose the option with the lowest upfront cost"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "Breaking ARR into its levers shows that keeping customers can matter as much as winning them, which a new-customer ranking misses entirely."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "preamble": "The team has four growth options.",
+      "prompt": "Using Exhibit 2, what is the long-run annual PROFIT gain (gross profit minus option costs) from Option A, reducing churn? Give your answer in $ millions.",
+      "exhibitIds": [
+        "ex2"
+      ],
+      "answer": 3.6,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Steady-state customers = 6,000 ÷ 20% = 30,000, up 10,000. Extra ARR = 10,000 × $600 = $6.0M. Gross profit = 80% × $6.0M = $4.8M. Minus $1.2M team = $3.6M per year."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "What is the long-run change in ARR from Option C, the 10% price rise? Give your answer in $ millions (use a minus sign for a fall).",
+      "answer": 0,
+      "toleranceAbs": 0.05,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Steady-state customers = 6,000 ÷ 33% ≈ 18,182. ARR = 18,182 × $660 ≈ $12.0M, the same as today's 20,000 × $600 = $12.0M. The 10% price gain is cancelled out by the 10% smaller customer base. ARR change ≈ $0."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "prompt": "What is the long-run annual PROFIT impact of Option D, entering Indonesia? Give your answer in $ millions (use a minus sign for a loss).",
+      "answer": -0.48,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Steady-state customers = 4,000 ÷ 40% = 10,000. ARR = 10,000 × $30 × 12 = $3.6M. Gross profit = 70% × $3.6M = $2.52M. Minus $3.0M team = −$0.48M."
+    },
+    {
+      "id": "q6",
+      "type": "rank",
+      "prompt": "Rank the four options from HIGHEST to LOWEST long-run annual profit impact. Drag to reorder, then confirm.",
+      "options": [
+        "A. Reduce churn",
+        "B. Payroll add-on",
+        "C. Raise price 10%",
+        "D. Enter Indonesia"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expectedMinutes": 3,
+      "explanation": "A: +$3.6M. B: 5,000 × $20 × 12 = $1.2M ARR × 80% = +$0.96M. C: about $0 (ARR unchanged). D: −$0.48M. Order: A > B > C > D."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "The CEO wants to double ARR (+$12M). Which TWO statements are correct? Select 2.",
+      "options": [
+        "Even A, B and D together add only $10.8M of ARR, so none of these options doubles revenue",
+        "Fixing churn should come first, because every new customer Ledgerly wins also stays longer",
+        "Indonesia is attractive because it adds $3.6M of ARR",
+        "A price rise is the fastest way to double ARR",
+        "Doubling the number of new customers won each year would not change ARR in the long run"
+      ],
+      "selectCount": 2,
+      "answer": [
+        0,
+        1
+      ],
+      "expectedMinutes": 3,
+      "explanation": "A adds $6.0M ARR, B $1.2M and D $3.6M: $10.8M in total, short of $12M. Lower churn makes every acquisition worth more, so it comes first. Indonesia adds ARR but loses money. A price rise adds nothing in the long run. Doubling new customers would double steady-state customers (12,000 ÷ 30% = 40,000), so that last statement is false."
+    },
+    {
+      "id": "q8",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain your recommendation to the CEO.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": [
+        "churn",
+        "3.6",
+        "6",
+        "payroll",
+        "price",
+        "Indonesia",
+        "double",
+        "new customers"
+      ],
+      "modelAnswer": "Growth has stalled because churn now cancels out new wins. Ledgerly should cut churn first (+$6M ARR, +$3.6M profit) and add the payroll module (+$0.96M profit). A price rise gains nothing once extra churn is counted, and Indonesia loses money. Doubling ARR will also need more new customers once churn is fixed.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer names the root cause (churn), quantifies the winning options and is honest that the current options don't double ARR on their own."
+    },
+    {
+      "id": "q9",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Ledgerly's CEO asks: 'How do we get growing again, and can we double ARR?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "Ledgerly should fix churn before anything else. We've stalled because we lose 30% of customers a year, which now cancels out the 6,000 we win. Cutting churn to 20% grows our base to 30,000 customers, adding $6M of ARR and $3.6M of profit. The payroll add-on adds another $1M of profit. We should not raise prices, which gains nothing once churn rises, or enter Indonesia, which loses money. These options won't double ARR on their own; that will need more new customers once churn is fixed. The main risk is that onboarding doesn't cut churn as much as planned, so next we should pilot it with new customers this quarter and track 90-day churn.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (fix churn), then 2–3 quantified points, a clear answer on the doubling goal, then the risk and a concrete next step."
+    }
+  ]
+}

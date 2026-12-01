@@ -1,0 +1,198 @@
+{
+  "id": "lumo-cinemas",
+  "seedVersion": 1,
+  "title": "Lumo Cinemas: Falling Profits",
+  "client": "Lumo Cinemas",
+  "industry": "Leisure and entertainment",
+  "summary": "A cinema chain raised ticket prices, yet profit fell by two-thirds. Find out why and choose the fixes.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Lumo Cinemas, runs a chain of multiplex cinemas. It makes money from ticket sales and from food and beverage (F&B) such as popcorn and drinks. Last year Lumo raised ticket prices and launched a new booking app, but operating profit fell sharply.\n\nThe CEO wants to understand what drove the decline and how to fix it. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Lumo key figures, 2024 vs 2025",
+      "kind": "table",
+      "columns": ["Metric", "2024", "2025"],
+      "rows": [
+        ["Admissions (million)", "5.0", "4.5"],
+        ["Average ticket price ($)", "12", "13"],
+        ["F&B spend per admission ($)", "6", "5"],
+        ["Fees paid to film studios (% of ticket revenue)", "50%", "50%"],
+        ["F&B cost of goods (% of F&B revenue)", "25%", "25%"],
+        ["Fixed costs ($M)", "40", "42"]
+      ],
+      "note": "F&B menu prices were unchanged between 2024 and 2025."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Admissions and F&B spend by booking channel",
+      "kind": "table",
+      "columns": ["Channel", "Share of admissions 2024", "Share of admissions 2025", "F&B spend per admission"],
+      "rows": [
+        ["Booking app (new)", "20%", "60%", "$4.00"],
+        ["Box office counter", "80%", "40%", "$6.50"]
+      ],
+      "note": "The app sells tickets only. App customers walk straight to the screen and can buy F&B only if they queue at the counter."
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Initiatives under consideration",
+      "kind": "table",
+      "columns": ["Initiative", "Description"],
+      "rows": [
+        ["A. In-app F&B pre-order", "Add food and drink ordering to the app: F&B spend per app admission rises from $4.00 to $5.50. Running cost $0.5M per year (plus a one-off $1.5M build, ignore for run-rate)."],
+        ["B. Another ticket price rise", "Raise the average ticket price by $1: admissions fall by 5%. F&B spend per admission stays at $5."],
+        ["C. Overhead cut", "Cut fixed costs by 5% versus 2025."]
+      ],
+      "note": "Evaluate each initiative on its own against 2025 volumes and costs, on an annual run-rate basis."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Admissions and average ticket price, 2024 vs 2025",
+        "F&B revenue per admission and F&B costs, 2024 vs 2025",
+        "Studio fees and fixed costs, 2024 vs 2025",
+        "Box office takings of the top 10 films of 2025",
+        "Customer ratings of the new booking app",
+        "Number of screens per cinema",
+        "Cinema attendance trends in other countries",
+        "Ticket revenue by cinema, 2024 vs 2025"
+      ],
+      "selectCount": 3,
+      "answer": [0, 1, 2],
+      "expectedMinutes": 2,
+      "explanation": "Lumo has two revenue streams, so the profit tree needs volume and price for tickets, spend per head and costs for F&B, and the cost lines for both years. Traps: ticket revenue by cinema is a narrower cut of the first source. App ratings and top films may explain things later, but don't size the drop. Other countries' trends don't explain Lumo's numbers."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["tickets", "F&B", "admissions", "price", "cost", "fixed", "profit"],
+      "modelAnswer": "Profit comes from two streams, tickets and F&B, each driven by admissions and spend per admission, minus studio fees, F&B costs and fixed costs. Those three sources cover every driver for both years, so we can see which one moved.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer maps each source to a branch of the profit tree and notes that the business has two revenue streams with very different margins."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which of the following is the most effective way to structure the analysis?",
+      "options": [
+        "Split profit into ticket contribution and F&B contribution (each = admissions × spend × margin) plus fixed costs, and compare each year over year",
+        "Compare Lumo's ticket prices with competitors' ticket prices",
+        "Analyse which films drove the drop in admissions",
+        "Look at total revenue, since a revenue fall explains a profit fall"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "Splitting by stream matters here because the margins differ: Lumo keeps 50% of a ticket but 75% of F&B. Looking at total revenue hides this, because revenue fell only ~9% while profit fell ~67%."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. Lumo's finance team has shared two years of figures.",
+      "prompt": "Using Exhibit 1, what was Lumo's operating profit in 2025? Give your answer in $ millions.",
+      "exhibitIds": ["ex1"],
+      "answer": 4.125,
+      "toleranceAbs": 0.03,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Tickets: 4.5M × $13 = $58.5M revenue × 50% kept = $29.25M. F&B: 4.5M × $5 = $22.5M × 75% kept = $16.875M. Total contribution $46.125M − $42M fixed = $4.125M. (2024: $30M + $22.5M − $40M = $12.5M, so profit fell by $8.375M.)"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Which single driver contributed most to the $8.375M fall in profit?",
+      "options": [
+        "Lower F&B contribution",
+        "Lower ticket contribution",
+        "Higher fixed costs",
+        "Higher studio fees"
+      ],
+      "answer": 0,
+      "expectedMinutes": 3,
+      "explanation": "F&B contribution fell from $22.5M to $16.875M (−$5.625M). Ticket contribution fell only $0.75M ($30M to $29.25M) because the price rise almost offset lower admissions. Fixed costs rose $2M. Studio fees stayed at 50%. F&B is the problem, not tickets."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "preamble": "The CEO is surprised: F&B menu prices didn't change. The team has pulled data by booking channel.",
+      "prompt": "Based on Exhibit 2, which TWO factors explain why F&B spend per admission fell? Select 2.",
+      "exhibitIds": ["ex2"],
+      "options": [
+        "Many more customers now book through the app, and app customers spend much less on F&B",
+        "The app gives no way to buy F&B, so app customers skip the counter",
+        "Admissions fell from 5.0M to 4.5M",
+        "Higher ticket prices left customers with less money for snacks",
+        "Studio fees reduced the money available for F&B promotions"
+      ],
+      "selectCount": 2,
+      "answer": [0, 1],
+      "expectedMinutes": 3,
+      "explanation": "App share rose from 20% to 60%, and app customers spend $4.00 vs $6.50 at the counter: 0.2 × 4 + 0.8 × 6.5 = $6 in 2024; 0.6 × 4 + 0.4 × 6.5 = $5 in 2025. The mechanism is that the app skips the counter. Traps: fewer admissions lowers total F&B, not spend PER admission. The ticket-price theory isn't supported, because counter customers still spend $6.50."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "preamble": "The team has three initiatives on the table.",
+      "prompt": "Using Exhibit 3, what is the annual run-rate profit gain from Initiative A (in-app F&B pre-order)? Give your answer in $ millions.",
+      "exhibitIds": ["ex3"],
+      "answer": 2.5375,
+      "tolerancePct": 1,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "App admissions = 60% × 4.5M = 2.7M. Extra F&B spend = 2.7M × $1.50 = $4.05M revenue × 75% kept = $3.0375M. Minus $0.5M running cost = ~$2.54M per year."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "prompt": "What is the annual profit impact of Initiative B (another $1 ticket price rise)? Give your answer in $ millions (use a minus sign for a loss).",
+      "answer": -0.169,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "New admissions = 4.5M × 95% = 4.275M. Tickets: 4.275M × $14 × 50% = $29.925M. F&B: 4.275M × $5 × 75% = $16.031M. Total = $45.956M vs $46.125M today, about −$0.17M. The ticket gain is wiped out because each lost customer also takes $3.75 of high-margin F&B contribution with them."
+    },
+    {
+      "id": "q7",
+      "type": "rank",
+      "prompt": "Rank the three initiatives from HIGHEST to LOWEST annual profit impact. Drag to reorder, then confirm.",
+      "options": ["A. In-app F&B pre-order", "B. Another ticket price rise", "C. Overhead cut"],
+      "answer": [0, 2, 1],
+      "expectedMinutes": 2,
+      "explanation": "A: +$2.54M. C: 5% × $42M = +$2.1M. B: −$0.17M. Order: A > C > B."
+    },
+    {
+      "id": "q8",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain what drove the profit fall and what Lumo should do.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["F&B", "app", "5.6", "counter", "pre-order", "2.5", "price", "overhead"],
+      "modelAnswer": "Most of the $8.4M fall came from F&B (−$5.6M): the new app moved customers away from the counter, so spend per head fell from $6 to $5. Lumo should add F&B pre-order to the app (+$2.5M) and cut overheads (+$2.1M), but not raise ticket prices again, which loses money through lost F&B.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer names the root cause (channel shift to an app with no F&B), quantifies it and links the recommended fix directly to that cause."
+    },
+    {
+      "id": "q9",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Lumo's CEO asks: 'Why did our profit fall, and what should we do?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "Profit fell from $12.5M to $4.1M mainly because of F&B, not tickets. Our new app took 60% of bookings but sells no food, and app customers spend $4 on F&B versus $6.50 at the counter, costing $5.6M. We should add F&B pre-ordering to the app, worth about $2.5M a year, and cut overheads by 5% for another $2.1M. We should not raise ticket prices again, as lost F&B makes that loss-making. The main risk is that app customers won't pre-order as much as assumed, so next we should pilot pre-ordering in a few cinemas and track spend per app admission.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (the cause and the fix), then 2–3 quantified points, then the risk and a concrete next step."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "arcadia-pharmacy",
+  "seedVersion": 1,
+  "title": "Arcadia Pharmacy: Buy or Build?",
+  "client": "Arcadia Pharmacy",
+  "industry": "Healthcare retail",
+  "summary": "A pharmacy chain can buy a 40-store rival for $100M or open 40 stores itself. Value the target, size the synergies, including closing overlapping stores, and choose.",
+  "difficulty": "Hard",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Arcadia Pharmacy, runs 120 retail pharmacies. It wants to add about 40 stores to strengthen its buying power and coverage.\n\nThere are two ways to do it: buy QuickMeds, a 40-store rival whose owners are asking $100M, or open 40 new stores itself. The CEO wants to know which route creates more value. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: QuickMeds at a glance, 2025",
+      "kind": "table",
+      "columns": ["Metric", "Value"],
+      "rows": [
+        ["Stores", "40"],
+        ["Revenue per store", "$2.0M"],
+        ["Operating profit per store", "$0.2M"],
+        ["Cost of goods (% of revenue)", "70%"],
+        ["Asking price", "$100M"]
+      ],
+      "note": "Pharmacy chains have recently changed hands at about 10× operating profit. Use 10× for both standalone value and synergies."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Synergies identified by Arcadia's deal team (annual run-rate)",
+      "kind": "table",
+      "columns": ["Synergy", "Detail", "One-off cost"],
+      "rows": [
+        ["Purchasing", "Arcadia's supplier terms cut QuickMeds' cost of goods by 4%", "—"],
+        ["Head office", "Merge the two head offices: saves $1.5M per year", "$3.0M IT integration"],
+        ["Overlapping stores", "10 QuickMeds stores are within 300m of an Arcadia store. Close them: their profit is lost, but 60% of their revenue moves to the nearby Arcadia store, where Arcadia keeps 25% of revenue as contribution", "$0.5M per store closed"]
+      ],
+      "note": "One-off costs are paid once and are not repeated."
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: The build option and deal risks",
+      "kind": "text",
+      "body": "Build option: opening a new store costs $1.8M (fit-out, licence, opening stock). A new store takes three years to reach $0.2M operating profit; Arcadia's property team has found sites for only about 25 stores in the next three years.\n\nCompetition regulator: in the Tampines district, the combined chain would hold a 45% share of pharmacy sales. The regulator has reviewed deals above 40% before.\n\nStaff: QuickMeds' pharmacists are on one-year contracts, and pharmacists are in short supply.",
+      "note": "For the build option, value the mature stores at 10× operating profit."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "QuickMeds' store-level revenue and operating profit",
+        "Valuation multiples from recent pharmacy-chain deals",
+        "Cost and time to open a new Arcadia store",
+        "QuickMeds' customer satisfaction scores",
+        "Singapore population aged over 65",
+        "Arcadia's share price performance",
+        "Locations of QuickMeds' stores relative to Arcadia's",
+        "QuickMeds' total annual revenue"
+      ],
+      "selectCount": 3,
+      "answer": [0, 1, 2],
+      "expectedMinutes": 2,
+      "explanation": "Buy vs build needs the target's profit and a multiple (to value it) and the cost and time of building (the alternative). Store locations matter for synergies, so it is a reasonable fourth choice, but it doesn't help you value either route first. QuickMeds' total revenue is a less useful cut of the store-level data. Satisfaction scores and demographics don't value either route."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["value", "profit", "multiple", "build", "cost", "time", "compare", "price"],
+      "modelAnswer": "To compare buying with building I need what QuickMeds is worth (its profit times a market multiple) against the $100M price, and what it would cost and how long it would take to get the same 40 stores by opening them ourselves.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer frames the decision as a comparison of two routes and ties each source to one side of it."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which is the most effective way to structure the CEO's decision?",
+      "options": [
+        "Compare the value created by each route: (standalone value + net synergies − price) for buying vs (value of mature stores − cost to open them) for building, then weigh timing and risk",
+        "Buy QuickMeds if it is more profitable per store than Arcadia",
+        "Build, because organic growth avoids integration risk",
+        "Choose whichever route adds more revenue"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "Buy vs build is a comparison of value created by each route, plus timing and risk. 'Avoid integration risk' and 'more revenue' are single factors, not a decision test."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. QuickMeds' advisers have shared some figures.",
+      "prompt": "Using Exhibit 1, what is QuickMeds' standalone value? Give your answer in $ millions.",
+      "exhibitIds": ["ex1"],
+      "answer": 80,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 2,
+      "explanation": "Operating profit = 40 × $0.2M = $8M. Standalone value = 10 × $8M = $80M, so the $100M asking price is a $20M premium that synergies must cover."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "preamble": "Arcadia's deal team has identified three synergies.",
+      "prompt": "Using Exhibit 2, what are the total annual run-rate synergies? Give your answer in $ millions.",
+      "exhibitIds": ["ex2"],
+      "answer": 4.74,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "Purchasing: 70% × $80M = $56M cost of goods × 4% = $2.24M. Head office: $1.5M. Overlapping stores: lose 10 × $0.2M = $2.0M profit, but gain 10 × $2.0M × 60% × 25% = $3.0M at Arcadia, so net +$1.0M. Total = $4.74M. Trap: counting the $12M of transferred revenue, or forgetting the profit lost from closed stores."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "At the $100M asking price, how much value would buying QuickMeds create for Arcadia? Give your answer in $ millions.",
+      "answer": 19.4,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Synergy value = 10 × $4.74M = $47.4M. One-off costs = $3.0M IT + 10 × $0.5M closures = $8.0M. Value to Arcadia = $80M + $47.4M − $8.0M = $119.4M. Value created = $119.4M − $100M = $19.4M."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "preamble": "Arcadia's property team has costed the build option.",
+      "prompt": "Using Exhibit 3, if Arcadia could open all 40 stores, how much value would the build option create once the stores mature? Give your answer in $ millions.",
+      "exhibitIds": ["ex3"],
+      "answer": 8,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Mature value = 40 × $0.2M × 10 = $80M. Cost = 40 × $1.8M = $72M. Value created = $8M, and only after about three years. In practice it's worse: sites exist for only about 25 stores."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Which route should Arcadia take?",
+      "options": [
+        "Buy QuickMeds: it creates about $19M of value versus about $8M for building, arrives immediately, and building is limited to about 25 sites anyway",
+        "Build: it avoids paying a $20M premium over standalone value",
+        "Build: it has lower risk because there is no integration",
+        "Neither: the $100M asking price is above QuickMeds' standalone value"
+      ],
+      "answer": 0,
+      "expectedMinutes": 3,
+      "explanation": "Paying above standalone value is fine when synergies cover the premium: here they're worth $47.4M against a $20M premium. Building creates less value, more slowly, and can't reach 40 stores. Building has its own risks too: new stores may not hit target profit."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "Arcadia decides to buy QuickMeds. Based on Exhibit 3 and the synergies, which TWO risks most threaten the value of the deal? Select 2.",
+      "options": [
+        "The regulator forces Arcadia to sell stores in Tampines, where the combined share would be 45%",
+        "Fewer customers than the assumed 60% move to Arcadia when overlapping stores close",
+        "Arcadia's property team finds fewer sites than expected",
+        "Singapore's population ages faster than expected",
+        "QuickMeds' brand name is retired after the deal"
+      ],
+      "selectCount": 2,
+      "answer": [0, 1],
+      "expectedMinutes": 3,
+      "explanation": "The regulator could block or reshape the deal. Customer transfer drives the overlap synergy: at 30% transfer, closing stores gains only $1.5M against $2.0M of lost profit, so closing would destroy value. Sites matter for building, not buying. An ageing population helps pharmacies. Retiring the brand is a choice, not a threat."
+    },
+    {
+      "id": "q8",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why buying beats building here.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["19.4", "8", "synergies", "premium", "47", "sites", "time", "regulator"],
+      "modelAnswer": "Buying creates about $19M of value against about $8M for building: synergies worth $47M more than cover the $20M premium over standalone value. Buying also delivers 40 stores immediately, while building takes three years and only about 25 sites exist.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer compares value created by both routes and adds the timing and site constraints, rather than arguing from integration risk alone."
+    },
+    {
+      "id": "q9",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Arcadia's CEO asks: 'Should we buy QuickMeds or build our own stores?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "We should buy QuickMeds at the $100M asking price. On its own it's worth $80M, but purchasing, head-office and store-overlap synergies add about $4.7M a year, worth $47M, so the deal creates about $19M of value. Building 40 stores would create only about $8M, take three years, and we have sites for only about 25. The main risk is the competition regulator, since we would hold 45% of Tampines. Next, we should get early regulatory advice and be ready to sell a few Tampines stores if needed, and check that 60% of customers would really follow us when overlapping stores close.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (buy), then 2–3 quantified points comparing the two routes, then the main risk and a concrete next step."
+    }
+  ]
+}

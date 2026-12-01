@@ -1,0 +1,208 @@
+{
+  "id": "peakwell-acquisition",
+  "seedVersion": 1,
+  "title": "Peakwell Snacks: Acquiring Crunchwell",
+  "client": "Peakwell Snacks",
+  "industry": "Packaged food",
+  "summary": "A large snack maker is offered a fast-growing healthy-snack brand for $120M. Value the target, size the synergies and decide whether, and how, to buy.",
+  "difficulty": "Hard",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Peakwell Snacks, makes chips and biscuits sold through supermarkets across Southeast Asia, with about $600M in annual revenue. Its core categories are growing slowly.\n\nCrunchwell, a founder-led healthy-snack brand, has been put up for sale. The seller is asking $120M. Peakwell's CEO wants to know whether to buy Crunchwell, what the most Peakwell should pay is, and how the deal should be structured. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Crunchwell financials and market context",
+      "kind": "table",
+      "columns": ["Metric", "2023", "2024", "2025"],
+      "rows": [
+        ["Crunchwell revenue ($M)", "34", "42", "50"],
+        ["Crunchwell operating profit ($M)", "3.4", "4.6", "6.0"],
+        ["Healthy-snack category growth (%/yr)", "15", "15", "15"],
+        ["Peakwell core category growth (%/yr)", "2", "2", "2"]
+      ],
+      "note": "Recent snack-sector acquisitions were priced at 10–14× operating profit, with a median of 12×. Use 12× 2025 operating profit for Crunchwell's standalone value."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Synergy estimates from Peakwell's deal team (full run-rate, from year 2)",
+      "kind": "table",
+      "columns": ["Synergy", "Type", "Annual impact", "One-off cost"],
+      "rows": [
+        ["Procurement: Peakwell's scale cuts Crunchwell's $20M ingredient and packaging spend by 10%", "Cost", "Saving to be calculated", "—"],
+        ["Manufacturing: close Crunchwell's plant, move production to a Peakwell plant with spare capacity", "Cost", "$3.0M fixed-cost saving", "$6.0M closure cost"],
+        ["Sales: merge the two sales teams", "Cost", "$1.0M saving", "—"],
+        ["Distribution: list Crunchwell in 4,000 extra Peakwell supermarket accounts", "Revenue", "+$15M revenue at a 30% contribution margin", "—"],
+        ["IT and systems integration", "—", "—", "$4.0M"]
+      ],
+      "note": "Peakwell's board values synergies at 8× annual run-rate profit (lower than the deal multiple because of execution risk). In year 1, cost synergies reach 50% of run-rate and revenue synergies are zero. All one-off costs are expensed in year 1."
+    },
+    {
+      "id": "ex3",
+      "title": "Exhibit 3: Peakwell's acquisition track record and deal notes",
+      "kind": "text",
+      "body": "Track record: across Peakwell's last five acquisitions, it captured on average 90% of planned cost synergies but only 50% of planned revenue synergies.\n\nCustomer note: FreshCart, an online grocer, accounts for 20% of Crunchwell's revenue. FreshCart also stocks a private-label chip range that competes with Peakwell and has said it will 'review' Crunchwell's listings if Peakwell buys it.\n\nPeople note: Crunchwell's founder leads all new-product development and has said she will leave within a year of a sale.",
+      "note": "Use the track record for the risk-adjusted valuation in Question 7."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Crunchwell's revenue and operating profit trend",
+        "Prices (multiples) paid in recent comparable snack acquisitions",
+        "Where Peakwell's and Crunchwell's costs overlap: plants, procurement, sales teams",
+        "The size of the global healthy-snack market",
+        "Crunchwell's social media following and brand-awareness scores",
+        "Peakwell's share-price history over the last five years",
+        "Crunchwell's headcount by department",
+        "Peakwell's core category growth forecast"
+      ],
+      "selectCount": 3,
+      "answer": [0, 1, 2],
+      "expectedMinutes": 2,
+      "explanation": "The deal test is: standalone value + synergies − integration costs vs price. Crunchwell's profit and comparable multiples give standalone value; cost overlap gives synergies. Traps: headcount by department is a narrower slice of the cost-overlap data, so it wastes a slot. Brand awareness and global market size are interesting but don't value the deal. Peakwell's core growth explains WHY it wants to buy, but doesn't tell you what to pay."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["standalone", "value", "multiple", "synergies", "price", "profit", "cost", "overlap"],
+      "modelAnswer": "The question is whether Crunchwell is worth more to Peakwell than $120M. Its profit trend and comparable multiples give its standalone value; the cost overlap tells us the synergies that only Peakwell can capture, which is what would justify any premium over standalone value.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer links the sources to the deal test (standalone value, synergies, price) and says why the rejected sources don't change what Peakwell should pay."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which of the following is the most effective way to structure the decision?",
+      "options": [
+        "Compare Crunchwell's standalone value plus net synergies (after integration costs) with the $120M asking price",
+        "Buy Crunchwell if its revenue growth is faster than Peakwell's core business",
+        "Buy Crunchwell if it is profitable and its profit is growing",
+        "Compare Crunchwell's market share with that of its three largest competitors"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "An acquisition creates value only if what the target is worth to the buyer (standalone value + synergies − integration costs) exceeds the price. Faster growth and profitability are reasons to be interested, not tests of whether the price is right; a great company can still be a bad deal at the wrong price."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. The seller's advisers have shared Crunchwell's financials.",
+      "prompt": "Using Exhibit 1, what is Crunchwell's standalone value? Give your answer in $ millions.",
+      "exhibitIds": ["ex1"],
+      "answer": 72,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 2,
+      "explanation": "Standalone value = 12 × 2025 operating profit = 12 × $6.0M = $72M. The asking price of $120M is therefore a $48M premium over standalone value, and synergies must cover that premium."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "preamble": "Peakwell's deal team has estimated the synergies.",
+      "prompt": "Using Exhibit 2, what is the total annual run-rate PROFIT impact of all synergies? Give your answer in $ millions.",
+      "exhibitIds": ["ex2"],
+      "answer": 10.5,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Cost: procurement 10% × $20M = $2.0M + manufacturing $3.0M + sales $1.0M = $6.0M. Revenue: $15M × 30% contribution margin = $4.5M of profit. Total = $10.5M per year. Trap: adding the $15M revenue as if it were profit gives $21M."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "Assume Peakwell captures ONLY the cost synergies, in full. What is the maximum price Peakwell could pay without destroying value? Give your answer in $ millions.",
+      "answer": 110,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Value of cost synergies = $6.0M × 8 = $48M. One-off costs = $6.0M closure + $4.0M IT = $10M. Maximum price = $72M standalone + $48M − $10M = $110M, which is below the $120M asking price. The cost synergies alone do not justify the price; the deal depends on the revenue synergies."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "prompt": "What is the deal's incremental operating profit to Peakwell in year 1, including Crunchwell's own profit? Give your answer in $ millions (use a minus sign for a loss).",
+      "answer": -1.0,
+      "toleranceAbs": 0.05,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Year 1: Crunchwell's operating profit $6.0M + 50% of $6.0M cost synergies = $3.0M + revenue synergies $0 − one-off costs $10M = −$1.0M. Even a good deal can dilute profit in year 1, because one-off integration costs land before the synergies are fully captured."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "preamble": "Thank you. The deal team has shared Peakwell's acquisition track record and some notes from due diligence.",
+      "prompt": "Based on Exhibit 3, which TWO issues pose the biggest threat to the value of this deal? Select 2.",
+      "exhibitIds": ["ex3"],
+      "options": [
+        "FreshCart cutting Crunchwell's listings, putting part of its 20% revenue share at risk",
+        "Revenue synergies falling short, given Peakwell's 50% track record",
+        "Crunchwell's founder leaving, slowing new-product development",
+        "Peakwell's core categories continuing to grow at only 2%",
+        "Peakwell under-delivering on cost synergies, given its 90% track record"
+      ],
+      "selectCount": 2,
+      "answer": [0, 1],
+      "expectedMinutes": 3,
+      "explanation": "The deal only clears $120M if revenue synergies arrive (Question 4), and Peakwell historically captures just half of them. FreshCart is a dis-synergy: losing even half of its 20% share ($5M revenue) would erase a large part of the value. The founder leaving is a real but slower-acting risk. Peakwell's core growth is the reason to buy, not a threat to this deal's value, and a 90% cost-synergy record is strong."
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "prompt": "Adjust the synergies for Peakwell's track record in Exhibit 3. At the $120M asking price, how much value would the deal create for Peakwell? Give your answer in $ millions (use a minus sign if value is destroyed).",
+      "answer": 3.2,
+      "toleranceAbs": 0.1,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 5,
+      "explanation": "Cost synergies: 90% × $6.0M × 8 = $43.2M. Revenue synergies: 50% × $4.5M × 8 = $18.0M. Value to Peakwell = $72M + $43.2M + $18.0M − $10M = $123.2M. Value created = $123.2M − $120M = +$3.2M. That is a thin margin: a small FreshCart loss would wipe it out."
+    },
+    {
+      "id": "q8",
+      "type": "rank",
+      "preamble": "The CEO wants to compare ways of making the offer.",
+      "prompt": "Using the risk-adjusted value from Question 7, rank these offers from MOST to LEAST attractive for Peakwell. The seller has said it might accept any of them. Drag to reorder, then confirm.",
+      "options": [
+        "A. Pay $110M in cash upfront",
+        "B. Pay $95M upfront plus a $25M earn-out, paid only if Crunchwell hits its revenue target (estimated 50% likely)",
+        "C. Pay the full $120M asking price upfront",
+        "D. Walk away"
+      ],
+      "answer": [1, 0, 2, 3],
+      "expectedMinutes": 4,
+      "explanation": "Value to Peakwell is $123.2M. A: $123.2M − $110M = +$13.2M. B: expected price = $95M + 50% × $25M = $107.5M, so +$15.7M, and Peakwell only pays the extra if revenue performs, shifting risk to the seller. C: +$3.2M. D: $0. Order: B > A > C > D."
+    },
+    {
+      "id": "q9",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain whether Peakwell should pay the $120M asking price and why.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["standalone", "72", "synergies", "premium", "110", "revenue", "3.2", "earn-out", "risk"],
+      "modelAnswer": "Not as proposed. Crunchwell is worth $72M on its own, so $120M is a $48M premium. Cost synergies alone justify only $110M; the deal clears $120M only if uncertain revenue synergies arrive, leaving just +$3.2M on a risk-adjusted basis. Peakwell should offer around $95M upfront plus an earn-out tied to revenue.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer compares value with price (not just 'Crunchwell is profitable'), separates reliable cost synergies from uncertain revenue synergies, and turns that into a concrete offer."
+    },
+    {
+      "id": "q10",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Peakwell's CEO asks: 'Should we buy Crunchwell, and on what terms?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "We should buy Crunchwell, but not at $120M upfront. On its own it is worth about $72M. Cost synergies of $6M a year justify paying up to $110M; the rest of the asking price depends on revenue synergies, which Peakwell has historically only half delivered, leaving just $3M of value at $120M. I recommend offering $95M upfront plus a $25M earn-out tied to Crunchwell's revenue, worth about $16M to us. The main risk is FreshCart, 20% of Crunchwell's sales, cutting its listings. Next step: speak to FreshCart before signing and lock in a retention plan for the founder.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (buy, but on different terms), then 2–3 quantified points (standalone value, cost-synergy ceiling, risk-adjusted value), then the main risk and a concrete next step."
+    }
+  ]
+}

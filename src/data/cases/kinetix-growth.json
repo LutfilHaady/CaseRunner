@@ -1,0 +1,189 @@
+{
+  "id": "kinetix-growth",
+  "seedVersion": 1,
+  "title": "Kinetix Fitness: Growth Strategy",
+  "client": "Kinetix Fitness",
+  "industry": "Consumer services",
+  "summary": "A Singapore gym chain wants to grow revenue 50% in three years. Lay out the growth options, compare their profit and pick a plan.",
+  "difficulty": "Medium",
+  "durationMinutes": 35,
+  "intro": "Hi! I'm Ray, your case guide for today.\n\nOur client, Kinetix Fitness, runs 20 mid-priced gyms across Singapore. Membership has been flat for two years.\n\nThe CEO has promised the board 50% revenue growth within three years and has four ideas on the table. She wants us to tell her which growth options to pursue. Let's get started.",
+  "introExhibitIds": [],
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Exhibit 1: Kinetix operating data, 2025",
+      "kind": "table",
+      "columns": ["Metric", "Value"],
+      "rows": [
+        ["Number of gyms", "20"],
+        ["Capacity per gym (members)", "2,500"],
+        ["Average members per gym", "2,000"],
+        ["Membership fee", "$100 per month"],
+        ["Variable cost per member (towels, utilities, app)", "$20 per month"],
+        ["Fixed cost per gym (rent, staff, equipment)", "$1.5M per year"]
+      ],
+      "note": "Ignore head-office costs. All figures are annualised where needed."
+    },
+    {
+      "id": "ex2",
+      "title": "Exhibit 2: Growth options, year-3 run-rate",
+      "kind": "table",
+      "columns": ["Option", "Description", "Key assumptions"],
+      "rows": [
+        ["A. Fill existing gyms", "Referral programme and corporate memberships", "Average members rise from 2,000 to 2,300 per gym; extra marketing of $1.0M per year"],
+        ["B. Premium personal training", "Small-group and 1:1 coaching for existing members", "10% of current members buy it at $200 per month; trainer pay is 60% of training revenue"],
+        ["C. Expand to Kuala Lumpur", "Open 8 gyms in Malaysia", "1,500 members per gym at $70 per month; variable cost $15 per member per month; fixed cost $1.0M per gym per year; $2.0M capex per gym"],
+        ["D. Supplements e-shop", "Own-brand protein and supplements sold online", "$3.0M revenue at a 25% profit margin; $2.0M upfront investment"]
+      ],
+      "note": "Assume the options don't affect each other."
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1",
+      "type": "multi",
+      "prompt": "Before we dig in, which THREE of the following data sources would you request first? Select 3.",
+      "options": [
+        "Member numbers and capacity of each existing gym",
+        "Revenue and costs per member and per gym",
+        "Expected revenue, cost and investment for each growth option",
+        "Member satisfaction (NPS) scores by gym",
+        "Locations of competitors' gyms in Singapore",
+        "Size of the global fitness market",
+        "Singapore population by age group",
+        "Kinetix's monthly social media engagement"
+      ],
+      "selectCount": 3,
+      "answer": [0, 1, 2],
+      "expectedMinutes": 2,
+      "explanation": "To choose between growth options you need to know how much room the current gyms have (capacity vs members), the unit economics (revenue and cost per member and per gym), and what each option would add. Traps: NPS and competitor locations are relevant to how you'd grow, but they come after you've found which options are worth it. Global market size and age data are too broad to choose between four specific options."
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain why you chose those data sources.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["capacity", "members", "revenue", "cost", "profit", "options", "investment"],
+      "modelAnswer": "Capacity versus current members shows how much growth the existing gyms can absorb. Revenue and cost per member give the unit economics, so we can turn each option's revenue into profit. The option-level data lets us compare revenue, profit and investment side by side.",
+      "expectedMinutes": 2,
+      "explanation": "A strong answer ties each source to a step of the decision (room to grow, unit economics, comparing options) and says why the rejected sources don't help choose between options."
+    },
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which of the following is the most effective way to structure the growth options?",
+      "options": [
+        "Group them by existing vs new services and existing vs new markets, then compare each on incremental profit, investment and risk",
+        "Rank them by how much revenue each adds, since the target is a revenue target",
+        "Start with the option that has worked best for competitors in other countries",
+        "Survey members about which new services they would like"
+      ],
+      "answer": 0,
+      "expectedMinutes": 2,
+      "explanation": "Sorting options into existing vs new products and markets (the Ansoff matrix) gives a complete, non-overlapping set, and comparing on profit, investment and risk avoids chasing revenue that doesn't make money. Ranking by revenue alone is the trap this case is built around."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "preamble": "Great. Kinetix's finance team has shared its operating data.",
+      "prompt": "Using Exhibit 1, what is Kinetix's current annual operating profit? Give your answer in $ millions.",
+      "exhibitIds": ["ex1"],
+      "answer": 8.4,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Members = 20 × 2,000 = 40,000. Contribution per member = ($100 − $20) × 12 = $960 per year. Total contribution = 40,000 × $960 = $38.4M. Fixed costs = 20 × $1.5M = $30M. Operating profit = $8.4M. (Revenue = 40,000 × $1,200 = $48M, so the 50% target means +$24M.)"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "preamble": "The strategy team has put four growth options on the table.",
+      "prompt": "Using Exhibit 2, what is the year-3 incremental operating profit of Option A (fill existing gyms)? Give your answer in $ millions.",
+      "exhibitIds": ["ex2"],
+      "answer": 4.76,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Extra members = 300 × 20 = 6,000. Extra contribution = 6,000 × $960 = $5.76M. Minus $1.0M marketing = $4.76M. No new fixed costs are needed because the gyms are only at 80% of capacity (2,000 of 2,500); at 2,300 they are still below it."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "What is the year-3 incremental operating profit of Option C (Kuala Lumpur expansion)? Give your answer in $ millions (use a minus sign for a loss).",
+      "answer": -0.08,
+      "toleranceAbs": 0.02,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 4,
+      "explanation": "Members = 8 × 1,500 = 12,000. Revenue = 12,000 × $70 × 12 = $10.08M, the most of any option. Contribution = 12,000 × ($70 − $15) × 12 = $7.92M. Fixed costs = 8 × $1.0M = $8.0M. Profit = −$0.08M, and that's before $16M of capex. The biggest revenue option makes no money by year 3."
+    },
+    {
+      "id": "q5",
+      "type": "rank",
+      "prompt": "Rank the four options from HIGHEST to LOWEST year-3 incremental operating profit. Drag to reorder, then confirm.",
+      "options": [
+        "A. Fill existing gyms",
+        "B. Premium personal training",
+        "C. Expand to Kuala Lumpur",
+        "D. Supplements e-shop"
+      ],
+      "answer": [0, 1, 3, 2],
+      "expectedMinutes": 4,
+      "explanation": "A: +$4.76M. B: 4,000 members × $200 × 12 = $9.6M revenue × 40% kept after trainer pay = +$3.84M. D: $3.0M × 25% = +$0.75M. C: −$0.08M. Order: A > B > D > C. By revenue the order would be C ($10.08M) > B ($9.6M) > A ($7.2M) > D ($3.0M), almost the reverse."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "prompt": "If Kinetix pursues only Options A and B, how much incremental revenue is still missing versus the CEO's 50% revenue target? Give your answer in $ millions.",
+      "answer": 7.2,
+      "tolerancePct": 0.5,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "expectedMinutes": 3,
+      "explanation": "Target = 50% × $48M = +$24M. A adds 6,000 × $1,200 = $7.2M and B adds $9.6M, so $16.8M in total. Gap = $24M − $16.8M = $7.2M. Only Option C ($10.08M) is big enough to close it; D ($3.0M) is not."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "preamble": "The CEO is reluctant to miss the target she gave the board.",
+      "prompt": "Which TWO statements best describe the choice she faces? Select 2.",
+      "options": [
+        "Hitting the revenue target requires the Kuala Lumpur expansion, which adds revenue but no profit by year 3 and needs $16M of capex",
+        "A and B together add about $8.6M of profit, roughly doubling current profit, with no new capex, so the target may be better framed around profit",
+        "Kuala Lumpur is the best option because it adds the most revenue and opens a new country",
+        "The supplements e-shop can close the remaining revenue gap on its own",
+        "Kinetix should raise its membership fee by 50% to hit the target without new initiatives"
+      ],
+      "selectCount": 2,
+      "answer": [0, 1],
+      "expectedMinutes": 3,
+      "explanation": "The real trade-off is revenue target vs profit. KL closes the revenue gap but earns −$0.08M by year 3 and ties up $16M. A + B add $4.76M + $3.84M = $8.6M, roughly doubling today's $8.4M profit. D adds only $3.0M against a $7.2M gap. A 50% price rise ignores how many members would leave."
+    },
+    {
+      "id": "q8",
+      "type": "text",
+      "prompt": "In 2–3 lines, explain your recommendation to the CEO on which options to pursue.",
+      "minWords": 15,
+      "maxWords": 80,
+      "keywords": ["profit", "revenue", "4.76", "3.84", "8.6", "capex", "Kuala Lumpur", "target"],
+      "modelAnswer": "Pursue A and B now: together they add about $8.6M of profit, roughly doubling current profit, with no capex. They reach $16.8M of the $24M revenue target. KL would close the gap but loses money by year 3 and needs $16M, so the board target should be reframed around profit, with KL revisited once a pilot gym proves the economics.",
+      "expectedMinutes": 3,
+      "explanation": "A strong answer leads with which options to pursue, quantifies the profit vs revenue trade-off and deals with the target the CEO has already promised rather than ignoring it."
+    },
+    {
+      "id": "q9",
+      "type": "video",
+      "preamble": "Thank you, that's the end of the written part of the case. One last task.",
+      "prompt": "Kinetix's CEO asks: 'How should we grow, and what do I tell the board?' In 60 seconds, give your recommendation with supporting numbers, the main risk and a next step.",
+      "prepSeconds": 60,
+      "recordSeconds": 60,
+      "modelAnswer": "Kinetix should grow by filling its existing gyms and launching premium personal training, and hold off on Kuala Lumpur. Filling gyms adds about $4.8M of profit and personal training about $3.8M, together roughly doubling today's $8.4M profit with no capex. They deliver $16.8M of the $24M revenue target. Kuala Lumpur would close the gap but loses money by year 3 and needs $16M of capex, so I'd tell the board we're targeting profit growth rather than revenue. The main risk is that only 10% of members buy training, so next we should pilot it in three gyms and track take-up before rolling it out.",
+      "expectedMinutes": 0,
+      "explanation": "Answer first (which options), then 2–3 quantified points, a clear answer on the revenue target, the main risk and a concrete next step."
+    }
+  ]
+}

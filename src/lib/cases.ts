@@ -2,12 +2,18 @@ import velora from "@/data/cases/velora-ebikes.json";
 import clearflow from "@/data/cases/clearflow-filters.json";
 import skylark from "@/data/cases/skylark-route.json";
 import kopico from "@/data/cases/kopico-rtd.json";
+import peakwell from "@/data/cases/peakwell-acquisition.json";
+import kinetix from "@/data/cases/kinetix-growth.json";
+import lumo from "@/data/cases/lumo-cinemas.json";
+import parcelo from "@/data/cases/parcelo-lockers.json";
+import arcadia from "@/data/cases/arcadia-pharmacy.json";
+import ledgerly from "@/data/cases/ledgerly-growth.json";
 import drill1 from "@/data/cases/drill-1-fundamentals.json";
 import drill2 from "@/data/cases/drill-2-multistep.json";
 import drill3 from "@/data/cases/drill-3-exhibit.json";
 import type { CaseDef, PublicCase, PublicQuestion, Question } from "./types";
 
-export const SEED_CASES: CaseDef[] = [velora, clearflow, skylark, kopico, drill1, drill2, drill3] as unknown as CaseDef[]
+export const SEED_CASES: CaseDef[] = [velora, clearflow, skylark, kopico, peakwell, kinetix, lumo, parcelo, arcadia, ledgerly, drill1, drill2, drill3] as unknown as CaseDef[]
 
 export const isDrill = (c: Pick<CaseDef, "kind">) => c.kind === "drill";;
 

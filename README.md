@@ -29,7 +29,7 @@ Requires Node 20+ and a desktop browser.
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only key. All DB and storage access goes through Next.js route handlers |
 | `ADMIN_EMAILS` | Comma-separated emails allowed to use `/admin` |
 
-3. Run `npm run seed` to load the 3 practice cases.
+3. Run `npm run seed` to load the practice cases and maths drills.
 4. Run `npm run dev` and create an account with email and password. If email confirmation is on in Supabase Auth, confirm the email first.
 
 RLS is enabled with **no policies**, so the anon key can't read anything. The browser never sees correct answers, and every row is checked against the signed-in user on the server.
@@ -83,7 +83,7 @@ src/
   lib/grading.ts       grading + numeric parser
   lib/store/           Store interface: local JSON implementation + Supabase implementation
   lib/llm.ts           optional Claude grading (structured JSON output)
-  data/cases/          3 original seed cases
+  data/cases/          original seed cases (profitability, market entry, M&A, growth, new product) + maths drills
 supabase/schema.sql    tables, RLS
 scripts/seed.mjs       seeds cases into Supabase
 ```
