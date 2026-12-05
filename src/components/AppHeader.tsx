@@ -17,6 +17,12 @@ export function AppHeader({ user }: { user: User }) {
           <Link href="/live" className="text-gray-600 hover:text-cr-ink">
             Live cases
           </Link>
+          <Link href="/fit" className="text-gray-600 hover:text-cr-ink">
+            Fit
+          </Link>
+          <Link href="/sprints" className="text-gray-600 hover:text-cr-ink">
+            Sprints
+          </Link>
           {user.isAdmin && (
             <Link href="/admin" className="text-gray-600 hover:text-cr-ink">
               Admin
