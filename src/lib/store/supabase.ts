@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL } from "../config";
 import type { Answer, Attempt, CaseDef, Exhibit, ProctorEvent, Question, VideoRecording } from "../types";
-import type { Store } from "./types";
+import type { Doc, Store } from "./types";
 
 // Server-only store backed by Supabase Postgres, using the service-role key.
 // The browser never queries these tables directly (RLS is enabled with no policies),
@@ -171,6 +171,28 @@ const QUESTION_BASE_KEYS = new Set(["id", "type", "prompt", "preamble", "exhibit
 // ---------- store ----------
 
 export const supabaseStore: Store = {
+  async listDocs<T extends Doc>(kind: string, userId: string) {
+    const rows = check(await db().from("documents").select("data").eq("kind", kind).eq("user_id", userId).order("created_at"));
+    return (rows as { data: T }[]).map((r) => r.data);
+  },
+  async getDoc<T extends Doc>(kind: string, id: string) {
+    const row = check(await db().from("documents").select("data").eq("kind", kind).eq("id", id).maybeSingle());
+    return (row as { data: T } | null)?.data ?? null;
+  },
+  async putDoc(kind, doc) {
+    check(await db().from("documents").upsert({ kind, id: doc.id, user_id: doc.userId, data: doc }));
+  },
+  async deleteDoc(kind, id) {
+    check(await db().from("documents").delete().eq("kind", kind).eq("id", id));
+  },
+  async updateDoc<T extends Doc>(kind: string, id: string, fn: (doc: T) => void) {
+    const doc = await this.getDoc<T>(kind, id);
+    if (!doc) return null;
+    fn(doc);
+    await this.putDoc(kind, doc);
+    return doc;
+  },
+
   async listCases() {
     const [cases, ex, qs] = await Promise.all([
       db().from("cases").select("*").order("created_at"),

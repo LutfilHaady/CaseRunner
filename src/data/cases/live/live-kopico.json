@@ -1,0 +1,344 @@
+{
+  "id": "live-kopico",
+  "mode": "live",
+  "seedVersion": 1,
+  "targetMinutes": 28,
+  "title": "KopiCo: Bottled Coffee Launch",
+  "industry": "Food & beverage",
+  "type": "New product",
+  "difficulty": "Medium",
+  "prompt": "Our client, KopiCo, runs 50 cafés across Singapore. The CEO is considering launching bottled ready-to-drink coffee in supermarkets in 2026 and wants to know whether the launch is worth it.",
+  "clarifications": [
+    {
+      "triggers": [
+        "objective",
+        "goal",
+        "success",
+        "target",
+        "payback"
+      ],
+      "answer": "Success means higher total company profit, with the upfront investment paid back within 3 years."
+    },
+    {
+      "triggers": [
+        "timeline",
+        "when",
+        "time frame",
+        "horizon"
+      ],
+      "answer": "The CEO wants a decision for a 2026 launch."
+    },
+    {
+      "triggers": [
+        "channel",
+        "currently sell",
+        "today",
+        "business model"
+      ],
+      "answer": "KopiCo sells only through its own 50 cafés today. It has never sold through supermarkets."
+    },
+    {
+      "triggers": [
+        "geography",
+        "country",
+        "region",
+        "singapore"
+      ],
+      "answer": "Singapore only for now."
+    },
+    {
+      "triggers": [
+        "product",
+        "bottled",
+        "format"
+      ],
+      "answer": "A single bottled coffee product line sold in supermarkets."
+    }
+  ],
+  "interviewerGuide": {
+    "idealStructure": [
+      "Market: size, growth, achievable share",
+      "Unit economics: price, retailer cut, cost per bottle",
+      "Cannibalisation of café profit",
+      "Investment and payback",
+      "Risks and capability: supermarket distribution, brand"
+    ],
+    "hypothesisHint": "Bottles look profitable on their own; the question is how much café profit they destroy.",
+    "pushbacks": [
+      "Why would customers who love your cafés stop visiting because of a bottle?",
+      "Your 5% share sounds made up. What if it is 3%?",
+      "The CEO is excited about this. Are you really telling them no?"
+    ],
+    "nudges": [
+      "Start from what one bottle earns KopiCo.",
+      "Think about where bottle buyers come from. Does anything the client already earns go down?",
+      "Compare the net annual gain with the upfront investment."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Market data",
+      "unlockTriggers": [
+        "market",
+        "market size",
+        "growth",
+        "demand",
+        "share",
+        "volume"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Singapore RTD coffee market, 2025",
+            "50M bottles a year"
+          ],
+          [
+            "Market growth",
+            "8% a year"
+          ],
+          [
+            "KopiCo target share in 2026",
+            "5%"
+          ]
+        ]
+      },
+      "expectedInsight": "A 2026 market of 54M bottles gives KopiCo about 2.7M bottles."
+    },
+    {
+      "id": "ex2",
+      "title": "Unit economics per bottle",
+      "unlockTriggers": [
+        "price",
+        "cost",
+        "margin",
+        "unit economics",
+        "retailer",
+        "per bottle"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Retail price per bottle",
+            "$3.00"
+          ],
+          [
+            "Supermarket's cut",
+            "30% of retail price"
+          ],
+          [
+            "Production and distribution cost",
+            "$1.20 per bottle"
+          ]
+        ]
+      },
+      "expectedInsight": "KopiCo keeps $2.10 and earns $0.90 a bottle."
+    },
+    {
+      "id": "ex3",
+      "title": "Café sales and customer survey",
+      "unlockTriggers": [
+        "cannibal",
+        "café",
+        "cafe",
+        "survey",
+        "switch",
+        "existing sales"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "KopiCo café cups sold a year",
+            "6M"
+          ],
+          [
+            "Average price per cup",
+            "$5.50"
+          ],
+          [
+            "Contribution margin per cup",
+            "60%"
+          ],
+          [
+            "Share of café cups customers say bottles would replace",
+            "10%"
+          ]
+        ],
+        "note": "Bottled volume already includes buyers who switch from cafés."
+      },
+      "expectedInsight": "Cannibalisation costs about $2.0M, most of the bottled profit."
+    },
+    {
+      "id": "ex4",
+      "title": "Launch investment",
+      "unlockTriggers": [
+        "investment",
+        "upfront",
+        "capex",
+        "launch cost",
+        "fixed cost",
+        "equipment"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Bottling equipment and launch marketing (one-off)",
+            "$2.25M"
+          ]
+        ]
+      },
+      "expectedInsight": "Payback of 5 years misses the 3-year bar."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "math",
+      "afterExhibit": "ex2",
+      "ask": "What is KopiCo's profit per bottle?",
+      "answer": 0.9,
+      "unit": "$",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "KopiCo receives 70% × $3.00 = $2.10",
+        "$2.10 − $1.20 = $0.90"
+      ],
+      "soWhat": "Positive unit margin, so size matters next."
+    },
+    {
+      "id": "q2",
+      "stage": "math",
+      "afterExhibit": "ex1",
+      "ask": "What total bottled-coffee profit would KopiCo make in 2026? (You will need the profit per bottle.)",
+      "answer": 2.43,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "2026 market = 50M × 1.08 = 54M bottles",
+        "KopiCo volume = 5% × 54M = 2.7M",
+        "2.7M × $0.90 = $2.43M"
+      ],
+      "soWhat": "Looks attractive before cannibalisation."
+    },
+    {
+      "id": "q3",
+      "stage": "math",
+      "afterExhibit": "ex3",
+      "ask": "What is the net annual profit impact of the launch after lost café profit?",
+      "answer": 0.45,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Lost cups = 10% × 6M = 0.6M",
+        "Contribution per cup = 60% × $5.50 = $3.30",
+        "Lost profit = $1.98M",
+        "$2.43M − $1.98M = $0.45M"
+      ],
+      "soWhat": "Cannibalisation removes over 80% of the gain."
+    },
+    {
+      "id": "q4",
+      "stage": "math",
+      "afterExhibit": "ex4",
+      "ask": "How many years to pay back the investment?",
+      "answer": 5,
+      "unit": "years",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "$2.25M ÷ $0.45M = 5 years"
+      ],
+      "soWhat": "Fails the 3-year bar as it stands."
+    },
+    {
+      "id": "b1",
+      "stage": "brainstorm",
+      "ask": "How could KopiCo reduce cannibalisation while still entering the bottled coffee market?",
+      "idealBuckets": [
+        "Product: distinct flavour, size or sub-brand",
+        "Channel: sell where there are no KopiCo cafés",
+        "Price and occasion: at-home multipacks",
+        "Customer: target non-café drinkers"
+      ],
+      "solutionSteps": [],
+      "timerSec": 120
+    }
+  ],
+  "synthesis": {
+    "timerSec": 60,
+    "modelAnswer": "Don't launch at full scale yet; pilot first. Bottles would make about $2.4M a year, but about $2.0M of that is lost café profit, leaving $0.45M and a 5-year payback on $2.25M against a 3-year bar. The key risk is that switching is higher than surveyed. Next step: a three-month pilot in supermarkets away from KopiCo cafés, measuring actual switching.",
+    "mustInclude": [
+      "A clear yes/no/not yet",
+      "Net gain of about $0.45M after cannibalisation",
+      "5-year payback",
+      "A key risk",
+      "A next step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "Structure",
+      "scale": 5,
+      "anchors": {
+        "1": "No clear structure, or a memorised framework pasted on",
+        "3": "Sensible buckets with some overlap or gaps",
+        "5": "MECE, tailored to this client, with a hypothesis and a stated starting point"
+      }
+    },
+    {
+      "dim": "Driving the case",
+      "scale": 5,
+      "anchors": {
+        "1": "Waited to be led",
+        "3": "Asked for data but not always saying why",
+        "5": "Said what they needed and why, in a logical order, and proposed each next step"
+      }
+    },
+    {
+      "dim": "Quantitative",
+      "scale": 5,
+      "anchors": {
+        "1": "Wrong or silent maths",
+        "3": "Right answers with weak set-up or no sense check",
+        "5": "Set-up said first, clean working, units and a sense check, then the so-what"
+      }
+    },
+    {
+      "dim": "Business judgement and creativity",
+      "scale": 5,
+      "anchors": {
+        "1": "Generic ideas",
+        "3": "Some relevant ideas, loosely grouped",
+        "5": "Specific ideas in clear buckets, prioritised, with risks"
+      }
+    },
+    {
+      "dim": "Synthesis and communication",
+      "scale": 5,
+      "anchors": {
+        "1": "Rambled or recapped the process",
+        "3": "Gave an answer but thin on numbers or next steps",
+        "5": "Answer first, 2-3 numbers, key risk and next step within 60 seconds"
+      }
+    }
+  ]
+}

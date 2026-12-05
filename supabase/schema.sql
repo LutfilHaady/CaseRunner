@@ -104,6 +104,17 @@ create table if not exists public.video_recordings (
   created_at timestamptz not null default now()
 );
 
+-- Live-mode attempts and fit stories (one JSON document each)
+create table if not exists public.documents (
+  kind text not null,
+  id text not null,
+  user_id text not null,
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  primary key (kind, id)
+);
+alter table public.documents enable row level security;
+
 alter table public.profiles enable row level security;
 alter table public.cases enable row level security;
 alter table public.exhibits enable row level security;

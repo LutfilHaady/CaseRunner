@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { SEED_CASES } from "../cases";
 import type { Answer, Attempt, CaseDef, ProctorEvent, VideoRecording } from "../types";
-import type { Store } from "./types";
+import type { Doc, Store } from "./types";
 
 // Local-mode store: a single JSON file under .data/.
 // Writes are serialised through a promise chain so concurrent requests don't clobber each other.
@@ -13,6 +13,8 @@ type DB = {
   answers: Answer[];
   events: ProctorEvent[];
   videos: VideoRecording[];
+  /** Added for live mode; absent in older db.json files */
+  docs?: { kind: string; data: Doc }[];
 };
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -74,6 +76,29 @@ const write = <T>(fn: (db: DB) => T) =>
   });
 
 export const localStore: Store = {
+  listDocs: <T extends Doc>(kind: string, userId: string) =>
+    read((db) => (db.docs ?? []).filter((d) => d.kind === kind && d.data.userId === userId).map((d) => d.data as T)),
+  getDoc: <T extends Doc>(kind: string, id: string) =>
+    read((db) => ((db.docs ?? []).find((d) => d.kind === kind && d.data.id === id)?.data ?? null) as T | null),
+  putDoc: (kind, doc) =>
+    write((db) => {
+      const docs = (db.docs ??= []);
+      const i = docs.findIndex((d) => d.kind === kind && d.data.id === doc.id);
+      if (i >= 0) docs[i] = { kind, data: doc };
+      else docs.push({ kind, data: doc });
+    }),
+  deleteDoc: (kind, id) =>
+    write((db) => {
+      db.docs = (db.docs ?? []).filter((d) => !(d.kind === kind && d.data.id === id));
+    }),
+  updateDoc: <T extends Doc>(kind: string, id: string, fn: (doc: T) => void) =>
+    write((db) => {
+      const found = (db.docs ?? []).find((d) => d.kind === kind && d.data.id === id)?.data as T | undefined;
+      if (!found) return null;
+      fn(found);
+      return found;
+    }),
+
   listCases: () => read((db) => db.cases),
   getCase: (id) => read((db) => db.cases.find((c) => c.id === id) ?? null),
   upsertCase: (c) =>

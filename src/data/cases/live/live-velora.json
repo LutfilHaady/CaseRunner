@@ -1,0 +1,353 @@
+{
+  "id": "live-velora",
+  "mode": "live",
+  "seedVersion": 1,
+  "targetMinutes": 28,
+  "title": "Velora E-Bikes: Profit Turnaround",
+  "industry": "Consumer durables",
+  "type": "Profitability",
+  "difficulty": "Medium",
+  "prompt": "Our client, Velora, is a European maker of premium e-bikes sold through independent bike shops and its own website. It sold more bikes in 2025 than in 2024, yet swung from a healthy operating profit to a loss. The CEO wants to know why, and how to return to profit within 18 months.",
+  "clarifications": [
+    {
+      "triggers": [
+        "objective",
+        "goal",
+        "target",
+        "success"
+      ],
+      "answer": "Return to operating profit within 18 months. There is no specific profit target."
+    },
+    {
+      "triggers": [
+        "product",
+        "model",
+        "range",
+        "portfolio"
+      ],
+      "answer": "Three model lines: Urban (entry), Trail (mid) and Cargo (premium)."
+    },
+    {
+      "triggers": [
+        "geography",
+        "channel",
+        "market",
+        "where"
+      ],
+      "answer": "Europe, through independent bike shops and Velora's website."
+    },
+    {
+      "triggers": [
+        "competitor",
+        "industry",
+        "list price"
+      ],
+      "answer": "As far as we know, this is specific to Velora. List prices did not change in 2025."
+    }
+  ],
+  "interviewerGuide": {
+    "idealStructure": [
+      "Revenue: units by model (mix), list price, discounts",
+      "Variable cost per bike",
+      "Fixed costs",
+      "Then solutions: price, cost, new products, with their risks"
+    ],
+    "hypothesisHint": "Volume is up, so look at price realised per bike and the model mix.",
+    "pushbacks": [
+      "Volume went up. Isn't discounting working?",
+      "Why not just launch the new premium model and grow out of this?",
+      "Dealers will walk if you stop promotions. Then what?"
+    ],
+    "nudges": [
+      "Split profit into price, volume, variable cost and fixed cost for both years.",
+      "List prices did not change. How else can average price fall?",
+      "Compare each turnaround option on year-1 profit."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Key financials",
+      "unlockTriggers": [
+        "financial",
+        "profit and loss",
+        "p&l",
+        "price",
+        "cost",
+        "revenue",
+        "units"
+      ],
+      "table": {
+        "columns": [
+          "Metric",
+          "2024",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Units sold",
+            "50,000",
+            "55,000"
+          ],
+          [
+            "Average selling price ($ per bike)",
+            "2,000",
+            "1,800"
+          ],
+          [
+            "Variable cost ($ per bike)",
+            "1,300",
+            "1,350"
+          ],
+          [
+            "Fixed operating costs ($M)",
+            "25.0",
+            "27.0"
+          ]
+        ]
+      },
+      "expectedInsight": "Price per bike fell $200, the largest driver of the $12.25M swing."
+    },
+    {
+      "id": "ex2",
+      "title": "Unit sales by model line (thousands)",
+      "unlockTriggers": [
+        "model",
+        "mix",
+        "product line",
+        "segment",
+        "breakdown by model"
+      ],
+      "table": {
+        "columns": [
+          "Model",
+          "2024",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Urban (entry)",
+            20,
+            30
+          ],
+          [
+            "Trail (mid)",
+            20,
+            18
+          ],
+          [
+            "Cargo (premium)",
+            10,
+            7
+          ]
+        ],
+        "note": "List prices were unchanged."
+      },
+      "expectedInsight": "Mix shifted to cheaper Urban bikes; discounting is the other likely cause."
+    },
+    {
+      "id": "ex3",
+      "title": "Turnaround initiatives",
+      "unlockTriggers": [
+        "initiative",
+        "option",
+        "turnaround",
+        "discount",
+        "improve",
+        "levers"
+      ],
+      "table": {
+        "columns": [
+          "Initiative",
+          "Effect vs 2025"
+        ],
+        "rows": [
+          [
+            "A. End blanket dealer promotions",
+            "Price +$100 per bike; volume −3,000"
+          ],
+          [
+            "B. Consolidate suppliers",
+            "Variable cost −$40 per bike"
+          ],
+          [
+            "C. Cut overhead",
+            "Fixed costs −5%"
+          ]
+        ],
+        "note": "Evaluate each on its own."
+      },
+      "expectedInsight": "Price discipline is the largest lever."
+    },
+    {
+      "id": "ex4",
+      "title": "Cargo Pro launch proposal",
+      "unlockTriggers": [
+        "cargo pro",
+        "new product",
+        "new model",
+        "launch"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "One-off investment (year 1)",
+            "$3.0M"
+          ],
+          [
+            "Contribution per bike",
+            "$450"
+          ],
+          [
+            "60% chance",
+            "8,000 units"
+          ],
+          [
+            "40% chance",
+            "2,000 units"
+          ]
+        ]
+      },
+      "expectedInsight": "Expected year-1 value is negative."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "math",
+      "afterExhibit": "ex1",
+      "ask": "What was operating profit in 2025?",
+      "answer": -2.25,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Contribution per bike = $1,800 − $1,350 = $450",
+        "55,000 × $450 = $24.75M",
+        "$24.75M − $27.0M = −$2.25M"
+      ],
+      "soWhat": "2024 was +$10M, so the swing is $12.25M."
+    },
+    {
+      "id": "q2",
+      "stage": "math",
+      "afterExhibit": "ex1",
+      "ask": "At 2025 prices and costs, how many bikes must Velora sell to break even?",
+      "answer": 60000,
+      "unit": "units",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "$27.0M ÷ $450 = 60,000"
+      ],
+      "soWhat": "9% above current volume."
+    },
+    {
+      "id": "q3",
+      "stage": "math",
+      "afterExhibit": "ex3",
+      "ask": "What is the year-1 profit gain from ending blanket promotions (initiative A)?",
+      "answer": 3.85,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "New contribution per bike = $550",
+        "New volume = 52,000",
+        "52,000 × $550 = $28.6M; minus $24.75M = $3.85M"
+      ],
+      "soWhat": "Alone it turns the loss into a profit."
+    },
+    {
+      "id": "q4",
+      "stage": "math",
+      "afterExhibit": "ex4",
+      "ask": "What is the expected incremental profit of Cargo Pro in year 1?",
+      "answer": -0.48,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Expected units = 0.6 × 8,000 + 0.4 × 2,000 = 5,600",
+        "5,600 × $450 = $2.52M",
+        "$2.52M − $3.0M = −$0.48M"
+      ],
+      "soWhat": "Do not launch now."
+    },
+    {
+      "id": "b1",
+      "stage": "brainstorm",
+      "ask": "What could go wrong with ending dealer promotions, and how would you protect against it?",
+      "idealBuckets": [
+        "Dealers: shelf space, incentives, sell-through targets",
+        "Customers: higher price sensitivity than assumed",
+        "Competitors: price responses",
+        "Execution: phased pilot and tracking"
+      ],
+      "solutionSteps": [],
+      "timerSec": 120
+    }
+  ],
+  "synthesis": {
+    "timerSec": 60,
+    "modelAnswer": "Fix price first and cost second, and hold Cargo Pro. Ending blanket discounting adds about $3.9M, supplier consolidation about $2.1M on the lower volume and a 5% overhead cut $1.35M, together about $7.3M, turning the $2.25M loss into about $5M profit. The key risk is losing more volume if dealers switch brands, so pilot the new pricing with a set of dealers and track sell-through weekly.",
+    "mustInclude": [
+      "The cause: price and mix",
+      "Pricing as the first action with about $3.9M",
+      "Do not launch Cargo Pro now",
+      "A key risk",
+      "A next step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "Structure",
+      "scale": 5,
+      "anchors": {
+        "1": "No clear structure, or a memorised framework pasted on",
+        "3": "Sensible buckets with some overlap or gaps",
+        "5": "MECE, tailored to this client, with a hypothesis and a stated starting point"
+      }
+    },
+    {
+      "dim": "Driving the case",
+      "scale": 5,
+      "anchors": {
+        "1": "Waited to be led",
+        "3": "Asked for data but not always saying why",
+        "5": "Said what they needed and why, in a logical order, and proposed each next step"
+      }
+    },
+    {
+      "dim": "Quantitative",
+      "scale": 5,
+      "anchors": {
+        "1": "Wrong or silent maths",
+        "3": "Right answers with weak set-up or no sense check",
+        "5": "Set-up said first, clean working, units and a sense check, then the so-what"
+      }
+    },
+    {
+      "dim": "Business judgement and creativity",
+      "scale": 5,
+      "anchors": {
+        "1": "Generic ideas",
+        "3": "Some relevant ideas, loosely grouped",
+        "5": "Specific ideas in clear buckets, prioritised, with risks"
+      }
+    },
+    {
+      "dim": "Synthesis and communication",
+      "scale": 5,
+      "anchors": {
+        "1": "Rambled or recapped the process",
+        "3": "Gave an answer but thin on numbers or next steps",
+        "5": "Answer first, 2-3 numbers, key risk and next step within 60 seconds"
+      }
+    }
+  ]
+}

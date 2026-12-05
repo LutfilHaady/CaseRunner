@@ -1,6 +1,16 @@
 import type { Answer, Attempt, CaseDef, ProctorEvent, VideoRecording } from "../types";
 
+/** A schemaless per-user record (live attempts, fit stories). */
+export type Doc = { id: string; userId: string };
+
 export interface Store {
+  listDocs<T extends Doc>(kind: string, userId: string): Promise<T[]>;
+  getDoc<T extends Doc>(kind: string, id: string): Promise<T | null>;
+  putDoc<T extends Doc>(kind: string, doc: T): Promise<void>;
+  deleteDoc(kind: string, id: string): Promise<void>;
+  /** Read-modify-write one record. `fn` mutates it; returns the saved record, or null if missing. */
+  updateDoc<T extends Doc>(kind: string, id: string, fn: (doc: T) => void): Promise<T | null>;
+
   listCases(): Promise<CaseDef[]>;
   getCase(id: string): Promise<CaseDef | null>;
   upsertCase(c: CaseDef): Promise<void>;

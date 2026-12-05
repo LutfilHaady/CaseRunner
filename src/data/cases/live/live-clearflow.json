@@ -1,0 +1,371 @@
+{
+  "id": "live-clearflow",
+  "mode": "live",
+  "seedVersion": 1,
+  "targetMinutes": 28,
+  "title": "ClearFlow: Entering Varnland",
+  "industry": "Consumer goods",
+  "type": "Market entry",
+  "difficulty": "Medium",
+  "prompt": "Our client, ClearFlow, sells water-filter pitchers and replacement cartridges. It is considering entering Varnland, a country where it has no presence. Leadership wants to know how big the opportunity is, how to go to market and whether to launch.",
+  "clarifications": [
+    {
+      "triggers": [
+        "objective",
+        "goal",
+        "target",
+        "success"
+      ],
+      "answer": "Operating profit of at least $4M a year by year 3."
+    },
+    {
+      "triggers": [
+        "business model",
+        "make money",
+        "revenue",
+        "profit pool"
+      ],
+      "answer": "The pitcher is sold near cost. Almost all profit comes from replacement cartridges."
+    },
+    {
+      "triggers": [
+        "population",
+        "how many people"
+      ],
+      "answer": "Varnland has 60 million people."
+    },
+    {
+      "triggers": [
+        "acquisition",
+        "acquire",
+        "partner",
+        "entry mode"
+      ],
+      "answer": "Organic entry only; no acquisitions under consideration."
+    }
+  ],
+  "interviewerGuide": {
+    "idealStructure": [
+      "Market size: households × penetration × cartridges × price",
+      "Competition and customers",
+      "Go-to-market: channel economics and reach",
+      "Economics: share, margin, fixed costs",
+      "Risks and phasing"
+    ],
+    "hypothesisHint": "The market is probably large enough; channel choice and launch spend decide profitability.",
+    "pushbacks": [
+      "Rural households have water too. Why ignore them?",
+      "Why not do subscription only? It owns the customer.",
+      "Marketing says the campaign is essential. Convince them."
+    ],
+    "nudges": [
+      "Build the market up from households.",
+      "Compare channels on contribution per unit and on how much volume flows through them.",
+      "Test any extra spend on expected profit."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Varnland market data",
+      "unlockTriggers": [
+        "market",
+        "market size",
+        "household",
+        "penetration",
+        "usage",
+        "population"
+      ],
+      "table": {
+        "columns": [
+          "Metric",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Population",
+            "60 million"
+          ],
+          [
+            "Average household size",
+            "2.5"
+          ],
+          [
+            "Urban share of households",
+            "70%"
+          ],
+          [
+            "Urban households using a filter pitcher",
+            "25%"
+          ],
+          [
+            "Rural households using one",
+            "about 0%"
+          ],
+          [
+            "Cartridges per household a year",
+            "6"
+          ],
+          [
+            "Retail price per cartridge",
+            "$8"
+          ]
+        ]
+      },
+      "expectedInsight": "About $200M a year at retail."
+    },
+    {
+      "id": "ex2",
+      "title": "Channel economics (unit cost $2.40, retail $8)",
+      "unlockTriggers": [
+        "channel",
+        "distribution",
+        "retailer",
+        "go to market",
+        "margin",
+        "how to sell"
+      ],
+      "table": {
+        "columns": [
+          "Channel",
+          "Share of category",
+          "Channel take",
+          "Other cost per unit"
+        ],
+        "rows": [
+          [
+            "Supermarkets",
+            "50%",
+            "30%",
+            "none"
+          ],
+          [
+            "Online marketplace",
+            "25%",
+            "15%",
+            "$0.80 shipping"
+          ],
+          [
+            "Direct subscription",
+            "5%",
+            "none",
+            "$2.30"
+          ],
+          [
+            "Pharmacies",
+            "20%",
+            "35%",
+            "none"
+          ]
+        ]
+      },
+      "expectedInsight": "Supermarkets and online give the largest profit pools."
+    },
+    {
+      "id": "ex3",
+      "title": "Year-3 plan",
+      "unlockTriggers": [
+        "our share",
+        "market share",
+        "fixed cost",
+        "operating cost",
+        "contribution",
+        "profit",
+        "economics"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Target share of market value, year 3",
+            "10%"
+          ],
+          [
+            "Contribution margin (of retail value)",
+            "55%"
+          ],
+          [
+            "Fixed operating costs a year",
+            "$6M"
+          ]
+        ]
+      },
+      "expectedInsight": "About $5M profit, above the $4M bar."
+    },
+    {
+      "id": "ex4",
+      "title": "Proposed launch campaign",
+      "unlockTriggers": [
+        "campaign",
+        "marketing",
+        "advertis",
+        "launch plan"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Campaign cost a year",
+            "$4M"
+          ],
+          [
+            "50% chance",
+            "12% share"
+          ],
+          [
+            "30% chance",
+            "8% share"
+          ],
+          [
+            "20% chance",
+            "4% share"
+          ]
+        ],
+        "note": "Margin stays at 55%."
+      },
+      "expectedInsight": "Expected profit falls to about $0.2M."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "math",
+      "afterExhibit": "ex1",
+      "ask": "What is the annual cartridge market at retail prices?",
+      "answer": 201.6,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Households = 60M ÷ 2.5 = 24M",
+        "Urban filtering = 24M × 70% × 25% = 4.2M",
+        "4.2M × 6 × $8 = $201.6M"
+      ],
+      "soWhat": "A large, recurring market."
+    },
+    {
+      "id": "q2",
+      "stage": "math",
+      "afterExhibit": "ex2",
+      "ask": "What is ClearFlow's contribution per cartridge in the online marketplace?",
+      "answer": 3.6,
+      "unit": "$",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "$8 × 85% = $6.80",
+        "$6.80 − $0.80 − $2.40 = $3.60"
+      ],
+      "soWhat": "Highest per unit, though supermarkets have more volume."
+    },
+    {
+      "id": "q3",
+      "stage": "math",
+      "afterExhibit": "ex3",
+      "ask": "What operating profit would ClearFlow make in year 3?",
+      "answer": 5.088,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "10% × $201.6M = $20.16M",
+        "× 55% = $11.09M",
+        "− $6M = $5.09M"
+      ],
+      "soWhat": "Clears the $4M bar."
+    },
+    {
+      "id": "q4",
+      "stage": "math",
+      "afterExhibit": "ex4",
+      "ask": "What is expected year-3 operating profit with the campaign?",
+      "answer": 0.201,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 1,
+      "solutionSteps": [
+        "Expected share = 0.5×12 + 0.3×8 + 0.2×4 = 9.2%",
+        "9.2% × $201.6M × 55% = $10.2M",
+        "− $10M fixed = $0.2M"
+      ],
+      "soWhat": "Reject the campaign."
+    },
+    {
+      "id": "b1",
+      "stage": "brainstorm",
+      "ask": "What are ways ClearFlow could build awareness in Varnland without a $4M campaign?",
+      "idealBuckets": [
+        "Retail: in-store demos, shelf placement",
+        "Partners: appliance brands, utilities",
+        "Digital: marketplace promotions, reviews",
+        "Product: trial bundles with the pitcher"
+      ],
+      "solutionSteps": [],
+      "timerSec": 120
+    }
+  ],
+  "synthesis": {
+    "timerSec": 60,
+    "modelAnswer": "Enter, through supermarkets and the online marketplace, without the $4M campaign. The market is about $200M a year; a 10% share gives about $5M operating profit, above the $4M bar, while the campaign cuts expected profit to about $0.2M. The key risk is repurchase below plan, so run a regional pilot tracking cartridge repurchases before scaling.",
+    "mustInclude": [
+      "Enter, with the channels named",
+      "Market of about $200M",
+      "About $5M year-3 profit",
+      "Reject the campaign",
+      "A risk and a next step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "Structure",
+      "scale": 5,
+      "anchors": {
+        "1": "No clear structure, or a memorised framework pasted on",
+        "3": "Sensible buckets with some overlap or gaps",
+        "5": "MECE, tailored to this client, with a hypothesis and a stated starting point"
+      }
+    },
+    {
+      "dim": "Driving the case",
+      "scale": 5,
+      "anchors": {
+        "1": "Waited to be led",
+        "3": "Asked for data but not always saying why",
+        "5": "Said what they needed and why, in a logical order, and proposed each next step"
+      }
+    },
+    {
+      "dim": "Quantitative",
+      "scale": 5,
+      "anchors": {
+        "1": "Wrong or silent maths",
+        "3": "Right answers with weak set-up or no sense check",
+        "5": "Set-up said first, clean working, units and a sense check, then the so-what"
+      }
+    },
+    {
+      "dim": "Business judgement and creativity",
+      "scale": 5,
+      "anchors": {
+        "1": "Generic ideas",
+        "3": "Some relevant ideas, loosely grouped",
+        "5": "Specific ideas in clear buckets, prioritised, with risks"
+      }
+    },
+    {
+      "dim": "Synthesis and communication",
+      "scale": 5,
+      "anchors": {
+        "1": "Rambled or recapped the process",
+        "3": "Gave an answer but thin on numbers or next steps",
+        "5": "Answer first, 2-3 numbers, key risk and next step within 60 seconds"
+      }
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "id": "live-aircon",
+  "mode": "live",
+  "seedVersion": 1,
+  "targetMinutes": 28,
+  "title": "CoolCare: Aircon Servicing in Singapore",
+  "industry": "Home services",
+  "type": "Market sizing",
+  "difficulty": "Medium",
+  "prompt": "Our client, CoolCare, is a facilities company considering a residential air-conditioner servicing business in Singapore. How large is the annual market, and should it enter?",
+  "clarifications": [
+    {
+      "triggers": [
+        "scope",
+        "include",
+        "repair",
+        "installation",
+        "residential",
+        "commercial"
+      ],
+      "answer": "Routine servicing of home aircon units only. Exclude installation, repairs and commercial buildings."
+    },
+    {
+      "triggers": [
+        "objective",
+        "goal",
+        "target",
+        "success"
+      ],
+      "answer": "At least $5M annual revenue by year 3, at a 15% operating margin or better."
+    },
+    {
+      "triggers": [
+        "unit",
+        "value",
+        "dollar",
+        "revenue or"
+      ],
+      "answer": "Annual market value in dollars."
+    },
+    {
+      "triggers": [
+        "client",
+        "capabilit",
+        "today",
+        "experience"
+      ],
+      "answer": "CoolCare services offices today and has no household brand."
+    }
+  ],
+  "interviewerGuide": {
+    "idealStructure": [
+      "Households in Singapore",
+      "× share with aircon",
+      "× share using professional servicing",
+      "× units per household × services a year × price per unit",
+      "Then: achievable share, capacity, economics, competition"
+    ],
+    "hypothesisHint": "A market of roughly $100M+ a year, where 5% would meet the target; the constraint is likely technicians.",
+    "pushbacks": [
+      "Why households and not population?",
+      "How would you sense-check that number?",
+      "Fragmented markets are fragmented for a reason. Why would you win?"
+    ],
+    "nudges": [
+      "Start from the number of households. Roughly how many people live in each?",
+      "Not every household pays a professional.",
+      "To judge entry, check whether the share needed is realistic and whether you can staff it."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Household anchors",
+      "unlockTriggers": [
+        "household",
+        "population",
+        "how many home"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Population",
+            "6.1 million"
+          ],
+          [
+            "Resident households",
+            "about 1.49 million"
+          ],
+          [
+            "Average household size",
+            "about 3"
+          ]
+        ],
+        "note": "Use resident households."
+      },
+      "expectedInsight": "Households are the right unit for this market."
+    },
+    {
+      "id": "ex2",
+      "title": "Aircon ownership and servicing habits",
+      "unlockTriggers": [
+        "ownership",
+        "penetration",
+        "have aircon",
+        "unit",
+        "frequency",
+        "how often",
+        "price",
+        "fee",
+        "professional"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value (case assumption)"
+        ],
+        "rows": [
+          [
+            "Households with aircon",
+            "80%"
+          ],
+          [
+            "Of those, using professional servicing",
+            "75%"
+          ],
+          [
+            "Units per household",
+            "3"
+          ],
+          [
+            "Services a year",
+            "2"
+          ],
+          [
+            "Price per unit per service",
+            "$25"
+          ]
+        ]
+      },
+      "expectedInsight": "About $134M a year."
+    },
+    {
+      "id": "ex3",
+      "title": "Operating assumptions",
+      "unlockTriggers": [
+        "technician",
+        "capacity",
+        "visit",
+        "competit",
+        "share",
+        "staff",
+        "margin",
+        "cost"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Value (case assumption)"
+        ],
+        "rows": [
+          [
+            "Realistic year-3 share",
+            "5%"
+          ],
+          [
+            "Visits per technician per day",
+            "5"
+          ],
+          [
+            "Working days a year",
+            "250"
+          ],
+          [
+            "Expected operating margin at scale",
+            "18%"
+          ],
+          [
+            "Competition",
+            "many small firms, none above 5%"
+          ]
+        ],
+        "note": "One visit covers all units in one home."
+      },
+      "expectedInsight": "Target is reachable but needs about 70 technicians."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "math",
+      "afterExhibit": "ex2",
+      "ask": "What is the annual market for routine home aircon servicing?",
+      "answer": 134.1,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "1.49M × 80% = 1.192M households with aircon",
+        "× 75% = 0.894M paying",
+        "× 3 units × 2 × $25 = $150 a household",
+        "0.894M × $150 = $134.1M"
+      ],
+      "soWhat": "Sense check: about $90 per resident household a year."
+    },
+    {
+      "id": "q2",
+      "stage": "math",
+      "afterExhibit": "ex3",
+      "ask": "What revenue would a 5% share give?",
+      "answer": 6.705,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "5% × $134.1M = $6.7M"
+      ],
+      "soWhat": "Above the $5M bar."
+    },
+    {
+      "id": "q3",
+      "stage": "math",
+      "afterExhibit": "ex3",
+      "ask": "How many technicians are needed to serve that share? (Round up.)",
+      "answer": 72,
+      "unit": "technicians",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Visits = 0.894M × 2 × 5% = 89,400",
+        "Per technician = 5 × 250 = 1,250",
+        "89,400 ÷ 1,250 = 71.5, so 72"
+      ],
+      "soWhat": "Hiring is the practical constraint."
+    },
+    {
+      "id": "b1",
+      "stage": "brainstorm",
+      "ask": "How could CoolCare win households away from small incumbents?",
+      "idealBuckets": [
+        "Offer: subscription plans, guarantees",
+        "Convenience: app booking, evening slots",
+        "Partners: condo management, developers, retailers",
+        "Trust: transparent pricing, trained technicians"
+      ],
+      "solutionSteps": [],
+      "timerSec": 120
+    }
+  ],
+  "synthesis": {
+    "timerSec": 60,
+    "modelAnswer": "Enter, in stages. The market is about $134M a year and fragmented, so a 5% share gives about $6.7M revenue at an expected 18% margin, above both bars. The key risk is hiring about 70 technicians, so start with a pilot in a few condo estates and test recruitment and retention before scaling.",
+    "mustInclude": [
+      "Market of about $134M",
+      "A clear recommendation",
+      "$6.7M revenue at 5% share",
+      "Technician constraint",
+      "A next step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "Structure",
+      "scale": 5,
+      "anchors": {
+        "1": "No clear structure, or a memorised framework pasted on",
+        "3": "Sensible buckets with some overlap or gaps",
+        "5": "MECE, tailored to this client, with a hypothesis and a stated starting point"
+      }
+    },
+    {
+      "dim": "Driving the case",
+      "scale": 5,
+      "anchors": {
+        "1": "Waited to be led",
+        "3": "Asked for data but not always saying why",
+        "5": "Said what they needed and why, in a logical order, and proposed each next step"
+      }
+    },
+    {
+      "dim": "Quantitative",
+      "scale": 5,
+      "anchors": {
+        "1": "Wrong or silent maths",
+        "3": "Right answers with weak set-up or no sense check",
+        "5": "Set-up said first, clean working, units and a sense check, then the so-what"
+      }
+    },
+    {
+      "dim": "Business judgement and creativity",
+      "scale": 5,
+      "anchors": {
+        "1": "Generic ideas",
+        "3": "Some relevant ideas, loosely grouped",
+        "5": "Specific ideas in clear buckets, prioritised, with risks"
+      }
+    },
+    {
+      "dim": "Synthesis and communication",
+      "scale": 5,
+      "anchors": {
+        "1": "Rambled or recapped the process",
+        "3": "Gave an answer but thin on numbers or next steps",
+        "5": "Answer first, 2-3 numbers, key risk and next step within 60 seconds"
+      }
+    }
+  ]
+}

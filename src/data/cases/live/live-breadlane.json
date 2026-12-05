@@ -1,0 +1,311 @@
+{
+  "id": "live-breadlane",
+  "mode": "live",
+  "seedVersion": 1,
+  "targetMinutes": 28,
+  "title": "BreadLane: Bakery Chain Losses",
+  "industry": "Food retail",
+  "type": "Profitability",
+  "difficulty": "Medium",
+  "prompt": "Our client, BreadLane, is a neighbourhood bakery chain in Singapore. It opened more outlets last year and revenue grew, but it slipped from profit into a loss. The CEO wants to know why and what to do.",
+  "clarifications": [
+    {
+      "triggers": [
+        "objective",
+        "goal",
+        "target",
+        "success"
+      ],
+      "answer": "Return to at least $1M operating profit within 12 months."
+    },
+    {
+      "triggers": [
+        "how many outlet",
+        "number of outlet",
+        "store count",
+        "expansion",
+        "new outlet"
+      ],
+      "answer": "BreadLane had 40 outlets in 2024 and opened 10 more at the start of 2025."
+    },
+    {
+      "triggers": [
+        "business model",
+        "product",
+        "sell",
+        "channel"
+      ],
+      "answer": "Walk-in bakery outlets selling bread, pastries and coffee. No wholesale or delivery business."
+    },
+    {
+      "triggers": [
+        "competitor",
+        "industry",
+        "market"
+      ],
+      "answer": "Competitors report stable results; the problem appears specific to BreadLane."
+    }
+  ],
+  "interviewerGuide": {
+    "idealStructure": [
+      "Revenue: outlets × customers per outlet × spend × days",
+      "Gross margin: ingredients and wastage",
+      "Fixed costs: per outlet and head office",
+      "Split old versus new outlets",
+      "Actions and risks"
+    ],
+    "hypothesisHint": "Revenue rose with outlet count, so look at performance per outlet, especially the new ones.",
+    "pushbacks": [
+      "New outlets always take time. Why not just wait?",
+      "Closing outlets looks like failure. Is there another way?",
+      "Is it fair to blame wastage on the stores?"
+    ],
+    "nudges": [
+      "Look at the numbers per outlet, not only in total.",
+      "Are the 10 new outlets different from the 40 older ones?",
+      "Gross margin moved too. What is inside it?"
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "title": "Company figures",
+      "unlockTriggers": [
+        "financial",
+        "p&l",
+        "revenue",
+        "fixed cost",
+        "customers per outlet",
+        "profit"
+      ],
+      "table": {
+        "columns": [
+          "Metric (annual)",
+          "2024",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Outlets",
+            40,
+            50
+          ],
+          [
+            "Average daily customers per outlet",
+            250,
+            220
+          ],
+          [
+            "Average spend per customer",
+            "$8",
+            "$8"
+          ],
+          [
+            "Gross margin",
+            "65%",
+            "60%"
+          ],
+          [
+            "Fixed cost per outlet",
+            "$350k",
+            "$360k"
+          ],
+          [
+            "Head office cost",
+            "$2.0M",
+            "$2.0M"
+          ]
+        ],
+        "note": "360 trading days a year."
+      },
+      "expectedInsight": "Traffic per outlet and gross margin both fell."
+    },
+    {
+      "id": "ex2",
+      "title": "Old versus new outlets, 2025",
+      "unlockTriggers": [
+        "new outlet",
+        "old outlet",
+        "by outlet",
+        "cohort",
+        "location",
+        "store performance"
+      ],
+      "table": {
+        "columns": [
+          "Group",
+          "Outlets",
+          "Daily customers per outlet"
+        ],
+        "rows": [
+          [
+            "Existing (opened before 2025)",
+            40,
+            240
+          ],
+          [
+            "New (opened 2025)",
+            10,
+            140
+          ]
+        ],
+        "note": "Fixed cost $360k and gross margin 60% for both groups."
+      },
+      "expectedInsight": "New outlets run well below breakeven."
+    },
+    {
+      "id": "ex3",
+      "title": "Gross margin detail",
+      "unlockTriggers": [
+        "gross margin",
+        "cogs",
+        "ingredient",
+        "wastage",
+        "waste",
+        "variable cost"
+      ],
+      "table": {
+        "columns": [
+          "Share of revenue",
+          "2024",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Ingredients",
+            "33%",
+            "36%"
+          ],
+          [
+            "Unsold goods thrown away",
+            "2%",
+            "4%"
+          ]
+        ],
+        "note": "New outlets bake the same daily quantity as existing ones."
+      },
+      "expectedInsight": "Wastage doubled because new outlets bake to the old traffic level."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "math",
+      "afterExhibit": "ex1",
+      "ask": "What was operating profit in 2025?",
+      "answer": -0.992,
+      "unit": "$M",
+      "unitScale": 1000000,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Revenue = 50 × 220 × $8 × 360 = $31.68M",
+        "Gross profit = 60% = $19.008M",
+        "Fixed = 50 × $0.36M + $2.0M = $20.0M",
+        "Profit = −$0.99M"
+      ],
+      "soWhat": "2024 was +$2.72M."
+    },
+    {
+      "id": "q2",
+      "stage": "math",
+      "afterExhibit": "ex2",
+      "ask": "How much operating profit or loss does one new outlet make a year, before head office? (Answer in $, negative for a loss.)",
+      "answer": -118080,
+      "unit": "$",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Revenue = 140 × $8 × 360 = $403,200",
+        "× 60% = $241,920",
+        "− $360,000 = −$118,080"
+      ],
+      "soWhat": "The 10 new outlets lose about $1.2M, more than the whole company loss."
+    },
+    {
+      "id": "q3",
+      "stage": "math",
+      "afterExhibit": "ex2",
+      "ask": "How many daily customers does an outlet need to break even at 60% gross margin?",
+      "answer": 208.33,
+      "unit": "customers",
+      "unitScale": 1,
+      "tolerance": 0.5,
+      "solutionSteps": [
+        "Annual gross profit per daily customer = $8 × 60% × 360 = $1,728",
+        "$360,000 ÷ $1,728 = 208"
+      ],
+      "soWhat": "New outlets need about 50% more traffic."
+    },
+    {
+      "id": "b1",
+      "stage": "brainstorm",
+      "ask": "What could BreadLane do to fix the new outlets and the margin?",
+      "idealBuckets": [
+        "Traffic: marketing, product range, opening hours",
+        "Cost: renegotiate rent, smaller format",
+        "Waste: bake to demand, end-of-day discounts",
+        "Portfolio: close or relocate the weakest sites"
+      ],
+      "solutionSteps": [],
+      "timerSec": 120
+    }
+  ],
+  "synthesis": {
+    "timerSec": 60,
+    "modelAnswer": "The loss comes from the 10 new outlets and a weaker gross margin. Each new outlet loses about $120k, about $1.2M in total, because traffic of 140 a day is far below the 208 needed. Fix or exit the weakest new sites within two quarters and bring wastage back down by baking to demand; restoring margin on the rest is worth well over $1M. The key risk is lease exit costs, so review each lease and daily traffic trend first.",
+    "mustInclude": [
+      "New outlets as the cause",
+      "About $1.2M lost by new outlets",
+      "An action on margin or wastage",
+      "A key risk",
+      "A next step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "Structure",
+      "scale": 5,
+      "anchors": {
+        "1": "No clear structure, or a memorised framework pasted on",
+        "3": "Sensible buckets with some overlap or gaps",
+        "5": "MECE, tailored to this client, with a hypothesis and a stated starting point"
+      }
+    },
+    {
+      "dim": "Driving the case",
+      "scale": 5,
+      "anchors": {
+        "1": "Waited to be led",
+        "3": "Asked for data but not always saying why",
+        "5": "Said what they needed and why, in a logical order, and proposed each next step"
+      }
+    },
+    {
+      "dim": "Quantitative",
+      "scale": 5,
+      "anchors": {
+        "1": "Wrong or silent maths",
+        "3": "Right answers with weak set-up or no sense check",
+        "5": "Set-up said first, clean working, units and a sense check, then the so-what"
+      }
+    },
+    {
+      "dim": "Business judgement and creativity",
+      "scale": 5,
+      "anchors": {
+        "1": "Generic ideas",
+        "3": "Some relevant ideas, loosely grouped",
+        "5": "Specific ideas in clear buckets, prioritised, with risks"
+      }
+    },
+    {
+      "dim": "Synthesis and communication",
+      "scale": 5,
+      "anchors": {
+        "1": "Rambled or recapped the process",
+        "3": "Gave an answer but thin on numbers or next steps",
+        "5": "Answer first, 2-3 numbers, key risk and next step within 60 seconds"
+      }
+    }
+  ]
+}
