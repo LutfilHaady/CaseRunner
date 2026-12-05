@@ -20,6 +20,8 @@ export function Sprint() {
 
   useEffect(() => {
     try {
+      // localStorage only exists in the browser, so it has to be read after mount
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPast(JSON.parse(localStorage.getItem(KEY) ?? "[]"));
     } catch {
       // no history available

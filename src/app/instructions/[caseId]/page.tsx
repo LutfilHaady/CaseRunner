@@ -34,23 +34,23 @@ export default async function Instructions({ params }: { params: Promise<{ caseI
   return (
     <div className="min-h-screen">
       <AppHeader user={user} />
-      <main className="mx-auto max-w-3xl px-6 py-10">
-        <div className="text-[12px] font-medium uppercase tracking-wide text-cr-teal">Instructions</div>
+      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <div className="text-[12px] font-medium uppercase tracking-wide text-muted">Instructions</div>
         <h1 className="mt-1 text-2xl font-semibold">{c.title}</h1>
-        <div className="mt-6 divide-y divide-gray-100 rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+        <div className="mt-6 divide-y divide-line rounded-xl bg-card">
           {rules.map(([k, val]) => (
-            <div key={k} className="grid grid-cols-[150px_1fr] gap-4 px-6 py-4 text-[14px]">
+            <div key={k} className="grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4 px-4 sm:px-6 py-4 text-[14px]">
               <div className="font-semibold">{k}</div>
-              <div className="text-gray-600">{val}</div>
+              <div className="text-muted">{val}</div>
             </div>
           ))}
         </div>
-        <div className="mt-6 rounded-xl bg-amber-50 px-5 py-4 text-[13.5px] text-amber-900 ring-1 ring-amber-200">
+        <div className="mt-6 rounded-xl bg-canvas px-5 py-4 text-[13.5px] text-ink ring-1 ring-line">
           As in the real format, no score is shown at the end. Open <b>Review mode</b> from your dashboard afterwards to see scores and worked
           solutions.
         </div>
         <div className="mt-8 flex justify-end gap-3">
-          <Link href="/dashboard" className="rounded-full px-5 py-2.5 text-[14px] font-medium text-gray-600 hover:bg-gray-100">
+          <Link href="/dashboard" className="rounded-lg px-5 py-2.5 text-[14px] font-medium text-muted hover:bg-canvas">
             Cancel
           </Link>
           <StartButton caseId={c.id} />

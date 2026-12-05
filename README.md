@@ -1,6 +1,6 @@
 # CaseRunner
 
-A personal-practice simulator for chatbot-led online case assessments: one business case per sitting, 8–10 sequential questions on a 35-minute server-side timer, then a final 60-second spoken recommendation. No webcam or microphone needed. All branding and cases are original.
+A personal-practice simulator for chatbot-led online case assessments: one business case per sitting, 8–10 sequential questions on a 35-minute server-side timer, then a final 60-second spoken recommendation. No webcam or microphone needed for the online format; live mode (below) uses the microphone if you allow it. All branding and cases are original.
 
 ## Quick start (local mode, no accounts needed)
 
@@ -16,6 +16,33 @@ Open http://localhost:3000, enter a name, pick a case. With no environment varia
 - The seed cases and maths drills in `src/data/cases/*.json` are copied into the store on first run. New seeds, and seeds whose `seedVersion` is bumped, are merged in automatically on the next load.
 
 Requires Node 20+ and a desktop browser.
+
+## Live mode (in-person interview practice)
+
+Open **Live cases** (`/live`). About 28 minutes, pen and paper, no calculator.
+
+Stages: prompt → clarifying questions → 60–90 s paper structuring (screen locked) → say your structure → ask for data and do the maths → 2-minute brainstorm → 60-second synthesis → debrief.
+
+- **Candidate-led** (default): exhibits unlock only when your request matches their triggers. **Directive**: questions come in order and exhibits are handed over with them.
+- A **nudge** shows a hint, is logged and costs 5 points of your self-score.
+- Spoken stages are recorded (`.data/audio/`). The optional live transcript uses the browser's speech recognition (Chrome/Edge), which sends audio to the browser vendor. Untick it to keep audio local. Browsers often drop "um", so filler counts are a minimum.
+- The debrief has playback, stage times, long silences, filler words and a 1–5 rubric. Each finished attempt is exported to `answer-exports/` with transcripts, timings, scores, nudges, rubric and model answers.
+- **With a partner:** they open **Interviewer sheet** (`/interview/<caseId>?role=interviewer`) on another screen or print it; you run the case. The sheet has every answer, so don't open it yourself. The role flag only prevents accidents; it is not access control.
+
+Cases live in `src/data/cases/live/*.json` (schema: `src/lib/live/types.ts`) and are read directly, not copied into the store. Register a new one in `src/lib/live/cases.ts`. Numeric answers use the same parser as online cases, with 0.5% tolerance by default.
+
+Also:
+
+- **Fit** (`/fit`): story bank plus a probe drill with "I" vs "we", number and learning checks.
+- **Sprints** (`/sprints`): ten maths items against a 95% accuracy target. History stays in this browser.
+
+Tests: `npm test` (needs Node 22.18+).
+
+In Supabase mode, rerun `supabase/schema.sql` to create the `documents` table. Audio is still written to local disk, so recording playback needs a persistent filesystem.
+
+## Design
+
+Colour and font tokens are CSS variables in `src/app/globals.css`. Headings use Cormorant Garamond, body text Inter, numbers JetBrains Mono, all through `next/font`.
 
 ## Supabase mode
 
@@ -90,7 +117,7 @@ scripts/seed.mjs       seeds cases into Supabase
 
 ## Notes
 
-- Desktop-first: the test screen has a minimum width of 1024 px and is laid out for 1366×768 and 1920×1080.
+- The online test screen is laid out for desktop and collapses to one column below 768 px.
 - The `video` question type and `video_recordings` table keep their names from the original video design; they now hold the spoken recommendation's timing and notes.
 
 ## Answer exports (for feedback in Claude)

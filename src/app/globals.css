@@ -1,17 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --cr-bg: #eef1f4;
-  --cr-sidebar: #2a2c30;
-  --cr-sidebar-2: #34373c;
-  --cr-teal: #13a3a0;
-  --cr-blue: #2f6fe4;
-  --cr-green: #21a35b;
-  --cr-bubble: #eef0f3;
-  --cr-ink: #1d2125;
-  --cr-muted: #6b7280;
-}
-
 /* Design tokens (see README "Design") */
 :root {
   --canvas: #faf9f5;
@@ -26,6 +14,12 @@
   --line: #e0d9cc;
   --success: #3f6b4a;
   --danger: #a23b2a;
+  --chart-1: #e8e0d0;
+  --chart-2: #cc785c;
+  --chart-3: #8fb3a3;
+  --chart-4: #d9b36c;
+  --chart-5: #9a95b8;
+  --chart-ref: #e39a80;
 }
 
 @theme inline {
@@ -60,23 +54,48 @@
 }
 
 @theme inline {
-  --color-cr-bg: var(--cr-bg);
-  --color-cr-sidebar: var(--cr-sidebar);
-  --color-cr-sidebar-2: var(--cr-sidebar-2);
-  --color-cr-teal: var(--cr-teal);
-  --color-cr-blue: var(--cr-blue);
-  --color-cr-green: var(--cr-green);
-  --color-cr-bubble: var(--cr-bubble);
-  --color-cr-ink: var(--cr-ink);
-  --color-cr-muted: var(--cr-muted);
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body-face), system-ui, sans-serif;
+  --font-heading: var(--font-heading-face), Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
 html,
 body {
-  background: var(--cr-bg);
-  color: var(--cr-ink);
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-sans);
+}
+
+/* Unlayered on purpose: these win over per-element weight utilities */
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.tabular-nums {
+  font-family: var(--font-mono);
+}
+
+/* Tap targets */
+@media (max-width: 767px) {
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  summary {
+    min-height: 40px;
+  }
+}
+
+/* Dark surfaces print as plain paper */
+@media print {
+  :root {
+    --canvas: #ffffff;
+    --card: #ffffff;
+    --surface-dark: #ffffff;
+    --surface-dark-2: #eeeeee;
+    --on-dark: #141413;
+  }
 }
 
 /* Typing indicator */
@@ -95,10 +114,10 @@ body {
 .cr-fade-in { animation: cr-fade-in 0.25s ease-out; }
 
 @keyframes cr-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
-  100% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
 }
 .cr-recording { animation: cr-pulse-ring 1.2s infinite; }
 
 .cr-scroll::-webkit-scrollbar { width: 8px; }
-.cr-scroll::-webkit-scrollbar-thumb { background: #cfd5db; border-radius: 8px; }
+.cr-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }

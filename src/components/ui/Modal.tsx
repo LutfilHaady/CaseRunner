@@ -25,11 +25,11 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-dark/55 p-4"
       onMouseDown={(e) => closable && e.target === e.currentTarget && onClose?.()}
     >
       <div
-        className={`cr-fade-in relative max-h-[92vh] w-full overflow-auto rounded-2xl shadow-2xl ${dark ? "bg-[#1f2124] text-white" : "bg-white"}`}
+        className={`cr-fade-in relative max-h-[92vh] w-full overflow-auto rounded-xl ${dark ? "bg-surface-dark text-on-dark" : "bg-card"}`}
         style={{ maxWidth: width }}
         role="dialog"
         aria-modal
@@ -37,7 +37,7 @@ export function Modal({
         {closable && onClose && (
           <button
             onClick={onClose}
-            className={`absolute right-3 top-3 rounded-full p-1.5 ${dark ? "text-gray-300 hover:bg-white/10" : "text-gray-500 hover:bg-gray-100"}`}
+            className={`absolute right-3 top-3 rounded-full p-1.5 ${dark ? "text-on-dark/70 hover:bg-on-dark/10" : "text-muted hover:bg-canvas"}`}
             aria-label="Close"
             type="button"
           >
@@ -73,15 +73,15 @@ export function ConfirmDialog({
     <Modal open={open} onClose={onCancel} width={440}>
       <div className="p-6">
         <h2 className="text-lg font-semibold">{title}</h2>
-        <div className="mt-2 text-sm text-gray-600">{body}</div>
+        <div className="mt-2 text-sm text-muted">{body}</div>
         <div className="mt-6 flex justify-end gap-2">
-          <button onClick={onCancel} className="rounded-full px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" type="button">
+          <button onClick={onCancel} className="rounded-lg px-4 py-2 text-sm font-medium text-muted hover:bg-canvas" type="button">
             Cancel
           </button>
           <button
             onClick={onConfirm}
             disabled={busy}
-            className="rounded-full bg-cr-green px-5 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+            className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-on-dark hover:bg-primary-active disabled:opacity-60"
             type="button"
           >
             {busy ? "Submitting…" : confirmLabel}

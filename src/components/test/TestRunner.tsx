@@ -173,11 +173,11 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
 
   if (!state || !c) {
     return (
-      <div className="flex h-screen items-center justify-center text-sm text-gray-500">
+      <div className="flex h-screen items-center justify-center text-sm text-muted">
         {error ? (
           <div className="text-center">
-            <p className="text-red-600">{error}</p>
-            <Link href="/dashboard" className="mt-3 inline-block text-cr-blue hover:underline">
+            <p className="text-danger">{error}</p>
+            <Link href="/dashboard" className="mt-3 inline-block text-ink hover:underline">
               Back to dashboard
             </Link>
           </div>
@@ -264,10 +264,10 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
         <BotMessage key={`q-${q.id}`} header={`Question ${i + 1}`} at={prevAt} wide={isActive && q.type === "rank"}>
           <Paragraphs text={q.prompt} />
           {isActive && q.type === "numeric" && q.unit && (
-            <p className="mt-2 text-[12px] text-cr-muted">Type your answer below (unit: {q.unit}).</p>
+            <p className="mt-2 text-[12px] text-muted">Type your answer below (unit: {q.unit}).</p>
           )}
           {isActive && q.type === "text" && (
-            <p className="mt-2 text-[12px] text-cr-muted">
+            <p className="mt-2 text-[12px] text-muted">
               Type your answer below{q.maxWords ? ` (max ${q.maxWords} words)` : ""}.
             </p>
           )}
@@ -317,7 +317,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
           <Paragraphs text={videoQ.prompt} />
           {status === "video" && (
             <>
-              <p className="mt-2 text-[13px] text-cr-muted">
+              <p className="mt-2 text-[13px] text-muted">
                 You have {Math.round(videoQ.prepSeconds / 60)} minutes to prepare (use your scratch paper), then {videoQ.recordSeconds}{" "}
                 seconds to say your recommendation out loud. The speaking window opens automatically when preparation time ends. You only get
                 one attempt.
@@ -327,7 +327,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
                   setAutoStart(false);
                   setRecorderOpen(true);
                 }}
-                className="mt-3 rounded-full bg-cr-blue px-5 py-2 text-[13.5px] font-semibold text-white hover:brightness-110"
+                className="mt-3 rounded-lg bg-primary px-5 py-2 text-[13.5px] font-semibold text-on-dark hover:bg-primary-active"
                 type="button"
               >
                 I&apos;m ready to answer
@@ -345,10 +345,10 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
         <BotMessage key="done" at={state.attempt.completedAt}>
           <p>Thank you for completing the case! Your responses have been submitted.</p>
           <div className="mt-3 flex gap-2">
-            <Link href={`/review/${attemptId}`} className="rounded-full bg-cr-blue px-4 py-1.5 text-[13px] font-semibold text-white hover:brightness-110">
+            <Link href={`/review/${attemptId}`} className="rounded-lg bg-primary px-4 py-1.5 text-[13px] font-semibold text-on-dark hover:bg-primary-active">
               Open review mode
             </Link>
-            <Link href="/dashboard" className="rounded-full px-4 py-1.5 text-[13px] font-medium text-cr-blue hover:bg-blue-50">
+            <Link href="/dashboard" className="rounded-lg px-4 py-1.5 text-[13px] font-medium text-ink hover:bg-canvas">
               Back to dashboard
             </Link>
           </div>
@@ -359,9 +359,9 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
   const lightboxEx = lightbox ? exhibitsById.get(lightbox) : undefined;
 
   return (
-    <div className="flex h-screen min-w-[1024px] overflow-hidden">
+    <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
       <Sidebar exhibits={shownExhibits} onOpenExhibit={setLightbox} onSupport={() => setSupport(true)} />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <TopBar
           progress={progress}
           timeLabel={timeLabel}
@@ -372,16 +372,16 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
           onSubmit={() => setConfirm(true)}
           submitDisabled={status !== "in_progress" && status !== "video"}
         />
-        <main className="min-h-0 flex-1 p-5">
-          <div className="mx-auto flex h-full max-w-[1040px] flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5" {...guard}>
-            <div className="cr-scroll flex-1 select-none space-y-4 overflow-y-auto px-6 py-6">
+        <main className="min-h-0 flex-1 p-2 md:p-5">
+          <div className="mx-auto flex h-full max-w-[1040px] flex-col overflow-hidden rounded-xl bg-card" {...guard}>
+            <div className="cr-scroll flex-1 select-none space-y-4 overflow-y-auto px-3 py-4 md:px-6 md:py-6">
               {blocks}
               <div ref={bottomRef} />
             </div>
-            {error && <div className="border-t border-red-100 bg-red-50 px-5 py-2 text-[13px] text-red-700">{error}</div>}
-            <div className="border-t border-gray-100 px-5 pb-2 pt-3" data-tour="input">
+            {error && <div className="border-t border-line bg-canvas px-5 py-2 text-[13px] text-danger">{error}</div>}
+            <div className="border-t border-line px-5 pb-2 pt-3" data-tour="input">
               <div
-                className={`flex items-end gap-2 rounded-[22px] border px-4 py-2 ${inputQ ? "border-gray-300 bg-white" : "border-gray-200 bg-gray-50"}`}
+                className={`flex items-end gap-2 rounded-lg border px-4 py-2 ${inputQ ? "border-line bg-card" : "border-line bg-canvas"}`}
               >
                 <textarea
                   value={input}
@@ -395,13 +395,13 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
                   disabled={!inputQ || busy}
                   rows={inputQ?.type === "text" ? 2 : 1}
                   placeholder="Enter Your Text"
-                  className="max-h-32 min-h-[24px] flex-1 resize-none bg-transparent py-1 text-[14px] outline-none placeholder:text-gray-400 disabled:cursor-not-allowed"
+                  className="max-h-32 min-h-[24px] flex-1 resize-none bg-transparent py-1 text-[14px] outline-none placeholder:text-muted disabled:cursor-not-allowed"
                   inputMode={inputQ?.type === "numeric" ? "decimal" : "text"}
                 />
                 <button
                   onClick={send}
                   disabled={!canSend}
-                  className="mb-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cr-blue text-white hover:brightness-110 disabled:bg-gray-300"
+                  className="mb-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-on-dark hover:bg-primary-active disabled:bg-line"
                   aria-label="Send"
                   type="button"
                 >
@@ -410,7 +410,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
                   </svg>
                 </button>
               </div>
-              <div className={`mt-1 pl-4 text-[11.5px] ${overLimit ? "text-red-600" : "text-gray-400"}`}>
+              <div className={`mt-1 pl-4 text-[11.5px] ${overLimit ? "text-danger" : "text-muted"}`}>
                 Word Count: {inputQ ? wc : 0}
                 {inputQ?.type === "text" && inputQ.maxWords ? ` / ${inputQ.maxWords}` : ""}
               </div>

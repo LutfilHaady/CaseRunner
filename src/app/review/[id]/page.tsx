@@ -53,14 +53,14 @@ export default async function Review({ params }: { params: Promise<{ id: string 
     <div className="min-h-screen">
       <AppHeader user={user} />
       <main className="mx-auto max-w-5xl px-6 py-8">
-        <Link href="/dashboard" className="text-[13px] text-cr-blue hover:underline">
+        <Link href="/dashboard" className="text-[13px] text-ink hover:underline">
           ← Dashboard
         </Link>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-[12px] font-medium uppercase tracking-wide text-cr-teal">Review mode</div>
+            <div className="text-[12px] font-medium uppercase tracking-wide text-muted">Review mode</div>
             <h1 className="mt-1 text-2xl font-semibold">{r.c.title}</h1>
-            <p className="mt-1 text-[13px] text-gray-500">
+            <p className="mt-1 text-[13px] text-muted">
               {attempt.startedAt && new Date(attempt.startedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })} · Case time{" "}
               {mins(caseTime)} of {r.c.durationMinutes}m ·{" "}
               {attempt.endReason === "timeout" ? "Ran out of time" : attempt.endReason === "submitted" ? "Submitted early" : "Finished"}
@@ -72,12 +72,12 @@ export default async function Review({ params }: { params: Promise<{ id: string 
           </div>
         </div>
 
-        <section className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+        <section className="mt-6 rounded-xl bg-card p-5">
           <h2 className="font-semibold">Proctoring flags</h2>
           {flagCounts.size === 0 ? (
-            <p className="mt-1 text-[13.5px] text-green-700">No flags — you stayed on the test window and didn&apos;t use the clipboard.</p>
+            <p className="mt-1 text-[13.5px] text-success">No flags — you stayed on the test window and didn&apos;t use the clipboard.</p>
           ) : (
-            <ul className="mt-2 space-y-1 text-[13.5px] text-amber-800">
+            <ul className="mt-2 space-y-1 text-[13.5px] text-ink">
               {[...flagCounts].map(([t, n]) => (
                 <li key={t}>⚠ {FLAG_TEXT[t](n)}</li>
               ))}
@@ -85,7 +85,7 @@ export default async function Review({ params }: { params: Promise<{ id: string 
           )}
         </section>
 
-        <section className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+        <section className="mt-6 rounded-xl bg-card p-5">
           <h2 className="font-semibold">Time per question vs expected</h2>
           <div className="mt-3 space-y-2">
             {r.rows.map((row, i) => {
@@ -94,21 +94,21 @@ export default async function Review({ params }: { params: Promise<{ id: string 
               const max = Math.max(...r.rows.map((x) => Math.max(x.answer?.timeSpentSec ?? 0, x.question.expectedMinutes * 60)), 1);
               return (
                 <div key={row.question.id} className="grid grid-cols-[40px_1fr_120px] items-center gap-3 text-[12.5px]">
-                  <span className="font-semibold text-gray-500">Q{i + 1}</span>
-                  <div className="relative h-4 rounded bg-gray-100">
+                  <span className="font-semibold text-muted">Q{i + 1}</span>
+                  <div className="relative h-4 rounded bg-canvas">
                     <div
-                      className={`absolute inset-y-0 left-0 rounded ${spent > exp * 1.25 ? "bg-amber-400" : "bg-cr-teal"}`}
+                      className={`absolute inset-y-0 left-0 rounded ${spent > exp * 1.25 ? "bg-primary" : "bg-ink"}`}
                       style={{ width: `${(spent / max) * 100}%` }}
                     />
-                    <div className="absolute inset-y-[-3px] w-0.5 bg-gray-700" style={{ left: `${(exp / max) * 100}%` }} title="Expected" />
+                    <div className="absolute inset-y-[-3px] w-0.5 bg-surface-dark-2" style={{ left: `${(exp / max) * 100}%` }} title="Expected" />
                   </div>
-                  <span className="tabular-nums text-gray-600">
+                  <span className="tabular-nums text-muted">
                     {mins(spent)} / {mins(exp)}
                   </span>
                 </div>
               );
             })}
-            <p className="pt-1 text-[11.5px] text-gray-400">Bar = time you spent · dark line = expected time. Amber = more than 25% over budget.</p>
+            <p className="pt-1 text-[11.5px] text-muted">Bar = time you spent · dark line = expected time. Amber = more than 25% over budget.</p>
           </div>
         </section>
 
@@ -117,15 +117,15 @@ export default async function Review({ params }: { params: Promise<{ id: string 
             const q = row.question;
             const a = row.answer;
             const score = a?.score ?? 0;
-            const tone = a?.correct ? "bg-green-100 text-green-800" : score > 0 ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-800";
+            const tone = a?.correct ? "bg-canvas text-success" : score > 0 ? "bg-canvas text-ink" : "bg-canvas text-danger";
             return (
-              <section key={q.id} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+              <section key={q.id} className="rounded-xl bg-card p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="text-[12px] text-gray-500">
+                    <div className="text-[12px] text-muted">
                       Question {i + 1} · {TYPE_LABEL[q.type]} · weight {row.weight}
                     </div>
-                    {q.preamble && <p className="mt-2 text-[13px] italic text-gray-500">{q.preamble}</p>}
+                    {q.preamble && <p className="mt-2 text-[13px] italic text-muted">{q.preamble}</p>}
                     <p className="mt-1 whitespace-pre-line text-[14.5px] font-medium">{q.prompt}</p>
                   </div>
                   <span className={`shrink-0 rounded-full px-3 py-1 text-[12.5px] font-semibold ${tone}`}>
@@ -134,35 +134,35 @@ export default async function Review({ params }: { params: Promise<{ id: string 
                 </div>
                 {(q.exhibitIds ?? []).length > 0 && (
                   <details className="mt-3">
-                    <summary className="cursor-pointer text-[12.5px] text-cr-blue">Show exhibit</summary>
+                    <summary className="cursor-pointer text-[12.5px] text-ink">Show exhibit</summary>
                     <div className="mt-2 space-y-3">
                       {(q.exhibitIds ?? []).map((id) => exhibitsById.get(id)).map((ex) => ex && <ExhibitCard key={ex.id} exhibit={ex} />)}
                     </div>
                   </details>
                 )}
                 <div className="mt-4 grid grid-cols-2 gap-4 text-[13.5px]">
-                  <div className="rounded-xl bg-gray-50 p-3">
-                    <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-gray-500">Your answer</div>
+                  <div className="rounded-xl bg-canvas p-3">
+                    <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-muted">Your answer</div>
                     <div className="whitespace-pre-line">{a ? formatResponse(q, a.response) : "(not answered)"}</div>
                   </div>
-                  <div className="rounded-xl bg-green-50 p-3">
-                    <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-green-700">
+                  <div className="rounded-xl bg-canvas p-3">
+                    <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-success">
                       {q.type === "text" ? "Model answer" : "Correct answer"}
                     </div>
                     <div className="whitespace-pre-line">{formatCorrect(q)}</div>
                   </div>
                 </div>
                 {a?.feedback && (
-                  <p className="mt-3 text-[13px] text-gray-600">
+                  <p className="mt-3 text-[13px] text-muted">
                     <span className="font-medium">{a.feedback.source === "llm" ? "AI feedback: " : "Feedback: "}</span>
                     {a.feedback.summary}
                   </p>
                 )}
-                <div className="mt-3 rounded-xl border border-gray-100 p-3 text-[13px] leading-relaxed text-gray-700">
+                <div className="mt-3 rounded-xl border border-line p-3 text-[13px] leading-relaxed text-ink">
                   <span className="font-semibold">Worked solution: </span>
                   {q.explanation}
                 </div>
-                <div className="mt-2 text-[12px] text-gray-400">
+                <div className="mt-2 text-[12px] text-muted">
                   Time spent {mins(a?.timeSpentSec ?? 0)} · expected {mins(q.expectedMinutes * 60)}
                 </div>
               </section>
@@ -171,20 +171,20 @@ export default async function Review({ params }: { params: Promise<{ id: string 
         </div>
 
         {r.videoQuestion && (
-          <section className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <div className="text-[12px] text-gray-500">Question {r.rows.length + 1} · Final spoken recommendation (not included in the score)</div>
+          <section className="mt-6 rounded-xl bg-card p-5">
+            <div className="text-[12px] text-muted">Question {r.rows.length + 1} · Final spoken recommendation (not included in the score)</div>
             <p className="mt-1 text-[14.5px] font-medium">{r.videoQuestion.prompt}</p>
             {r.video ? (
               <div className="mt-4">
-                <p className="mb-3 text-[12px] text-gray-400">
+                <p className="mb-3 text-[12px] text-muted">
                   You spoke for {mins(r.video.durationSec)} of {r.videoQuestion.recordSeconds}s
                 </p>
                 <div className="space-y-3">
                   <TranscriptEditor attemptId={attempt.id} initial={r.video.transcript ?? ""} llm={r.llmEnabled} />
                   {r.video.feedback ? (
-                    <div className="rounded-xl bg-blue-50 p-3 text-[13px]">
+                    <div className="rounded-xl bg-canvas p-3 text-[13px]">
                       <div className="font-semibold">AI feedback on structure · {Math.round(r.video.feedback.score * 100)}%</div>
-                      <p className="mt-1 text-gray-700">{r.video.feedback.overall}</p>
+                      <p className="mt-1 text-ink">{r.video.feedback.overall}</p>
                       <ul className="mt-2 space-y-1">
                         {(
                           [
@@ -200,22 +200,22 @@ export default async function Review({ params }: { params: Promise<{ id: string 
                       </ul>
                     </div>
                   ) : (
-                    <p className="text-[12.5px] text-gray-500">
+                    <p className="text-[12.5px] text-muted">
                       {r.llmEnabled
                         ? "Add or edit your notes above and save to get AI feedback on your structure."
-                        : "AI feedback is off (set LLM_GRADING_ENABLED=true and ANTHROPIC_API_KEY). Self-check against the structure below."}
+                        : "AI feedback is off (see Optional LLM grading in the README). Self-check against the structure below."}
                     </p>
                   )}
                 </div>
               </div>
             ) : (
-              <p className="mt-3 text-[13.5px] text-amber-800">No recommendation was submitted for this attempt.</p>
+              <p className="mt-3 text-[13.5px] text-ink">No recommendation was submitted for this attempt.</p>
             )}
-            <div className="mt-4 rounded-xl bg-green-50 p-3 text-[13.5px]">
-              <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-green-700">Model answer</div>
+            <div className="mt-4 rounded-xl bg-canvas p-3 text-[13.5px]">
+              <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-success">Model answer</div>
               {r.videoQuestion.modelAnswer}
             </div>
-            <p className="mt-3 text-[12.5px] text-gray-500">
+            <p className="mt-3 text-[12.5px] text-muted">
               Structure checklist: answer first → 2–3 supporting points with numbers → key risk → concrete next step.
             </p>
           </section>
@@ -227,9 +227,9 @@ export default async function Review({ params }: { params: Promise<{ id: string 
 
 function Stat({ label, value, big }: { label: string; value: string; big?: boolean }) {
   return (
-    <div className="rounded-2xl bg-white px-5 py-3 text-right shadow-sm ring-1 ring-black/5">
-      <div className="text-[11.5px] uppercase tracking-wide text-gray-500">{label}</div>
-      <div className={`${big ? "text-3xl text-cr-teal" : "text-2xl"} font-semibold tabular-nums`}>{value}</div>
+    <div className="rounded-xl bg-card px-5 py-3 text-right">
+      <div className="text-[11.5px] uppercase tracking-wide text-muted">{label}</div>
+      <div className={`${big ? "text-3xl text-muted" : "text-2xl"} font-semibold tabular-nums`}>{value}</div>
     </div>
   );
 }

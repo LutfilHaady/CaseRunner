@@ -1,12 +1,12 @@
 import type { BarExhibit, Exhibit, LineExhibit, TableExhibit } from "@/lib/types";
 
-const PALETTE = ["#13a3a0", "#2f4b7c", "#e0a030", "#d1495b", "#7a5195"];
+const PALETTE = [1, 2, 3, 4, 5].map((i) => `var(--chart-${i})`);
 
 function Table({ ex }: { ex: TableExhibit }) {
   return (
     <table className="w-full border-collapse text-[13px]">
       <thead>
-        <tr className="bg-[#1f7a5a] text-white">
+        <tr className="border-b border-on-dark/40">
           {ex.columns.map((c, i) => (
             <th key={i} className={`px-3 py-2 font-semibold ${i === 0 ? "text-left" : "text-right"}`}>
               {c}
@@ -18,7 +18,7 @@ function Table({ ex }: { ex: TableExhibit }) {
         {ex.rows.map((r, ri) => (
           <tr
             key={ri}
-            className={`${ex.highlightRows?.includes(ri) ? "bg-[#cfe9d9] font-semibold" : ri % 2 ? "bg-[#f3faf5]" : "bg-[#e5f4ea]"} border-b border-white`}
+            className={`${ex.highlightRows?.includes(ri) ? "bg-surface-dark-2 font-semibold" : ""} border-b border-on-dark/15`}
           >
             {r.map((cell, ci) => (
               <td key={ci} className={`px-3 py-1.5 ${ci === 0 ? "text-left" : "text-right tabular-nums"}`}>
@@ -35,7 +35,7 @@ function Table({ ex }: { ex: TableExhibit }) {
 function Legend({ series }: { series: { name: string }[] }) {
   if (series.length < 2) return null;
   return (
-    <div className="mt-1 flex flex-wrap justify-center gap-4 text-[12px] text-gray-600">
+    <div className="mt-1 flex flex-wrap justify-center gap-4 text-[12px] opacity-80">
       {series.map((s, i) => (
         <span key={s.name} className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: PALETTE[i % PALETTE.length] }} />
@@ -66,8 +66,8 @@ function Axis({ max, unit }: { max: number; unit?: string }) {
         const y = PAD.t + ih - (t / max) * ih;
         return (
           <g key={t}>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} stroke="#e5e7eb" />
-            <text x={PAD.l - 6} y={y + 4} textAnchor="end" fontSize="11" fill="#6b7280">
+            <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} stroke="var(--on-dark)" strokeOpacity="0.15" />
+            <text x={PAD.l - 6} y={y + 4} textAnchor="end" fontSize="11" fill="var(--on-dark)" fillOpacity="0.7">
               {Number(t.toFixed(1))}
               {unit === "%" ? "%" : ""}
             </text>
@@ -99,13 +99,13 @@ function Bar({ ex }: { ex: BarExhibit }) {
                 return (
                   <g key={s.name}>
                     <rect x={x + 2} y={PAD.t + ih - h} width={bw - 4} height={h} fill={PALETTE[si % PALETTE.length]} rx="2" />
-                    <text x={x + bw / 2} y={PAD.t + ih - h - 4} textAnchor="middle" fontSize="11" fill="#374151">
+                    <text x={x + bw / 2} y={PAD.t + ih - h - 4} textAnchor="middle" fontSize="11" fill="var(--on-dark)">
                       {v}
                     </text>
                   </g>
                 );
               })}
-              <text x={PAD.l + ci * group + group / 2} y={H - 10} textAnchor="middle" fontSize="12" fill="#374151">
+              <text x={PAD.l + ci * group + group / 2} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--on-dark)">
                 {cat}
               </text>
             </g>
@@ -130,8 +130,8 @@ function Line({ ex }: { ex: LineExhibit }) {
         <Axis max={max} unit={ex.unit} />
         {ex.reference && (
           <g>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(ex.reference.value)} y2={y(ex.reference.value)} stroke="#d1495b" strokeDasharray="5 4" />
-            <text x={W - PAD.r} y={y(ex.reference.value) - 5} textAnchor="end" fontSize="11" fill="#d1495b">
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(ex.reference.value)} y2={y(ex.reference.value)} stroke="var(--chart-ref)" strokeDasharray="5 4" />
+            <text x={W - PAD.r} y={y(ex.reference.value) - 5} textAnchor="end" fontSize="11" fill="var(--chart-ref)">
               {ex.reference.label} ({ex.reference.value}
               {ex.unit === "%" ? "%" : ""})
             </text>
@@ -149,7 +149,7 @@ function Line({ ex }: { ex: LineExhibit }) {
               <g key={i}>
                 <circle cx={x(i)} cy={y(v)} r="3.2" fill={PALETTE[si % PALETTE.length]} />
                 {ex.series.length === 1 && (
-                  <text x={x(i)} y={y(v) - 7} textAnchor="middle" fontSize="10.5" fill="#374151">
+                  <text x={x(i)} y={y(v) - 7} textAnchor="middle" fontSize="10.5" fill="var(--on-dark)">
                     {v}
                   </text>
                 )}
@@ -158,7 +158,7 @@ function Line({ ex }: { ex: LineExhibit }) {
           </g>
         ))}
         {ex.categories.map((c, i) => (
-          <text key={c} x={x(i)} y={H - 10} textAnchor="middle" fontSize="12" fill="#374151">
+          <text key={c} x={x(i)} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--on-dark)">
             {c}
           </text>
         ))}
@@ -183,18 +183,18 @@ export function ExhibitBody({ exhibit }: { exhibit: Exhibit }) {
 
 export function ExhibitCard({ exhibit, onExpand }: { exhibit: Exhibit; onExpand?: () => void }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-300 bg-white">
-      <div className="flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-3 py-2">
-        <div className="text-[13px] font-semibold text-cr-ink">{exhibit.title}</div>
+    <div className="overflow-hidden rounded-xl bg-surface-dark text-on-dark print:border print:border-line">
+      <div className="flex items-center justify-between gap-3 border-b border-on-dark/15 px-3 py-2">
+        <div className="text-[13px] font-semibold">{exhibit.title}</div>
         {onExpand && (
-          <button onClick={onExpand} className="text-[12px] font-medium text-cr-blue hover:underline" type="button">
+          <button onClick={onExpand} className="min-h-10 text-[12px] font-medium underline" type="button">
             Expand
           </button>
         )}
       </div>
-      <div className="p-3">
+      <div className="overflow-x-auto p-3">
         <ExhibitBody exhibit={exhibit} />
-        {exhibit.note && <p className="mt-2 text-[11.5px] italic text-gray-500">Note: {exhibit.note}</p>}
+        {exhibit.note && <p className="mt-2 text-[11.5px] italic opacity-70">Note: {exhibit.note}</p>}
       </div>
     </div>
   );

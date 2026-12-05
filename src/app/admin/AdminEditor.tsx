@@ -50,7 +50,7 @@ const TEMPLATE: CaseDef = {
   ],
 };
 
-const field = "w-full rounded-lg border border-gray-300 px-3 py-2 text-[13.5px] outline-none focus:border-cr-blue";
+const field = "w-full rounded-lg border border-line px-3 py-2 text-[13.5px] outline-none focus:border-ink";
 
 export function AdminEditor({ initialCases }: { initialCases: CaseDef[] }) {
   const [cases, setCases] = useState(initialCases);
@@ -124,24 +124,24 @@ export function AdminEditor({ initialCases }: { initialCases: CaseDef[] }) {
           <button
             key={c.id}
             onClick={() => load(c)}
-            className={`block w-full rounded-xl px-3 py-2.5 text-left text-[13px] ${selected === c.id ? "bg-cr-blue text-white" : "bg-white hover:bg-gray-50"} shadow-sm ring-1 ring-black/5`}
+            className={`block w-full rounded-xl px-3 py-2.5 text-left text-[13px] ${selected === c.id ? "bg-primary text-on-dark" : "bg-card hover:bg-canvas"}`}
             type="button"
           >
             <div className="font-medium">{c.title}</div>
-            <div className={`text-[11.5px] ${selected === c.id ? "text-blue-100" : "text-gray-400"}`}>{c.id}</div>
+            <div className={`text-[11.5px] ${selected === c.id ? "text-on-dark/80" : "text-muted"}`}>{c.id}</div>
           </button>
         ))}
-        <button onClick={() => load(null)} className="w-full rounded-xl border border-dashed border-gray-300 px-3 py-2.5 text-[13px] text-gray-600 hover:bg-white" type="button">
+        <button onClick={() => load(null)} className="w-full rounded-xl border border-dashed border-line px-3 py-2.5 text-[13px] text-muted hover:bg-card" type="button">
           + New case from template
         </button>
-        <label className="block w-full cursor-pointer rounded-xl border border-dashed border-gray-300 px-3 py-2.5 text-center text-[13px] text-gray-600 hover:bg-white">
+        <label className="block w-full cursor-pointer rounded-xl border border-dashed border-line px-3 py-2.5 text-center text-[13px] text-muted hover:bg-card">
           Upload JSON…
           <input type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         </label>
       </aside>
 
       <section className="space-y-4">
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+        <div className="rounded-xl bg-card p-5">
           <div className="grid grid-cols-2 gap-3">
             {(
               [
@@ -151,12 +151,12 @@ export function AdminEditor({ initialCases }: { initialCases: CaseDef[] }) {
                 ["industry", "Industry"],
               ] as const
             ).map(([k, label]) => (
-              <label key={k} className="text-[12px] text-gray-500">
+              <label key={k} className="text-[12px] text-muted">
                 {label}
                 <input className={field} value={(parsed?.[k] as string) ?? ""} onChange={(e) => setMeta(k, e.target.value)} disabled={!parsed} />
               </label>
             ))}
-            <label className="text-[12px] text-gray-500">
+            <label className="text-[12px] text-muted">
               Duration (minutes)
               <input
                 className={field}
@@ -166,7 +166,7 @@ export function AdminEditor({ initialCases }: { initialCases: CaseDef[] }) {
                 disabled={!parsed}
               />
             </label>
-            <label className="text-[12px] text-gray-500">
+            <label className="text-[12px] text-muted">
               Difficulty
               <select className={field} value={parsed?.difficulty ?? "Medium"} onChange={(e) => setMeta("difficulty", e.target.value)} disabled={!parsed}>
                 <option>Easy</option>
@@ -174,30 +174,30 @@ export function AdminEditor({ initialCases }: { initialCases: CaseDef[] }) {
                 <option>Hard</option>
               </select>
             </label>
-            <label className="col-span-2 text-[12px] text-gray-500">
+            <label className="col-span-2 text-[12px] text-muted">
               Summary
               <input className={field} value={parsed?.summary ?? ""} onChange={(e) => setMeta("summary", e.target.value)} disabled={!parsed} />
             </label>
           </div>
-          <p className="mt-3 text-[12px] text-gray-500">
+          <p className="mt-3 text-[12px] text-muted">
             {qCount} questions · {mins} expected minutes (excluding video) {parsed && mins > parsed.durationMinutes ? "⚠ exceeds duration" : ""}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+        <div className="rounded-xl bg-card p-5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="text-[14px] font-semibold">Full case JSON</h2>
-            {!parsed && <span className="text-[12px] text-red-600">Invalid JSON</span>}
+            {!parsed && <span className="text-[12px] text-danger">Invalid JSON</span>}
           </div>
           <textarea
             value={json}
             onChange={(e) => setJson(e.target.value)}
             spellCheck={false}
-            className="h-[480px] w-full rounded-xl border border-gray-200 bg-gray-50 p-3 font-mono text-[12px] leading-relaxed outline-none focus:border-cr-blue"
+            className="h-[480px] w-full rounded-xl border border-line bg-canvas p-3 font-mono text-[12px] leading-relaxed outline-none focus:border-ink"
           />
-          <details className="mt-2 text-[12px] text-gray-500">
+          <details className="mt-2 text-[12px] text-muted">
             <summary className="cursor-pointer">Question type reference</summary>
-            <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-gray-50 p-3 font-mono text-[11.5px]">{`mcq:         options[], answer (index)
+            <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-canvas p-3 font-mono text-[11.5px]">{`mcq:         options[], answer (index)
 multi:       options[], selectCount, answer (indexes)
 rank:        options[], answer (all indexes in correct order)
 select_rank: options[], selectCount, answer (ordered top-K indexes)
@@ -208,22 +208,22 @@ all:         id, prompt, preamble?, exhibitIds?, expectedMinutes, weight?, expla
 exhibits:    table {columns, rows, highlightRows?} | bar/line {categories, series[{name, values}], unit?, reference?} | text {body}`}</pre>
           </details>
           {errors.length > 0 && (
-            <ul className="mt-3 list-disc space-y-0.5 pl-5 text-[12.5px] text-red-700">
+            <ul className="mt-3 list-disc space-y-0.5 pl-5 text-[12.5px] text-danger">
               {errors.map((e) => (
                 <li key={e}>{e}</li>
               ))}
             </ul>
           )}
           <div className="mt-4 flex items-center gap-3">
-            <button onClick={save} disabled={saving || !parsed} className="rounded-full bg-cr-green px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-50" type="button">
+            <button onClick={save} disabled={saving || !parsed} className="rounded-lg bg-primary px-5 py-2 text-[13.5px] font-semibold text-on-dark disabled:opacity-50" type="button">
               {saving ? "Saving…" : "Validate & save"}
             </button>
             {selected && (
-              <button onClick={del} className="rounded-full px-4 py-2 text-[13px] text-red-600 hover:bg-red-50" type="button">
+              <button onClick={del} className="rounded-lg px-4 py-2 text-[13px] text-danger hover:bg-canvas" type="button">
                 Delete case
               </button>
             )}
-            {msg && <span className="text-[12.5px] text-gray-500">{msg}</span>}
+            {msg && <span className="text-[12.5px] text-muted">{msg}</span>}
           </div>
         </div>
       </section>

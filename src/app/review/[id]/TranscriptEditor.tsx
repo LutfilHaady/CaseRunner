@@ -24,24 +24,24 @@ export function TranscriptEditor({ attemptId, initial, llm }: { attemptId: strin
   };
   return (
     <div>
-      <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-gray-500">What you said (your notes)</div>
+      <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-wide text-muted">What you said (your notes)</div>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={6}
         placeholder="No notes were written. Type what you said to compare it with the model answer."
-        className="w-full rounded-xl border border-gray-200 p-3 text-[13px] outline-none focus:border-cr-blue"
+        className="w-full rounded-xl border border-line p-3 text-[13px] outline-none focus:border-ink"
       />
       <div className="mt-1 flex items-center gap-3">
         <button
           onClick={save}
           disabled={saving || text === initial}
-          className="rounded-full bg-cr-blue px-4 py-1.5 text-[12.5px] font-semibold text-white disabled:opacity-40"
+          className="rounded-lg bg-primary px-4 py-1.5 text-[12.5px] font-semibold text-on-dark disabled:opacity-40"
           type="button"
         >
           {saving ? "Saving…" : "Save notes"}
         </button>
-        {msg && <span className="text-[12px] text-gray-500">{msg}</span>}
+        {msg && <span className="text-[12px] text-muted">{msg}</span>}
       </div>
     </div>
   );

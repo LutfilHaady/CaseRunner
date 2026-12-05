@@ -10,7 +10,7 @@ export function SignOutButton() {
         router.push("/");
         router.refresh();
       }}
-      className="text-gray-600 hover:text-cr-ink"
+      className="text-muted hover:text-ink"
       type="button"
     >
       Sign out

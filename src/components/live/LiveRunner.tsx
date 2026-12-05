@@ -12,11 +12,10 @@ export type Act = (action: Action) => Promise<boolean>;
 
 export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
   const [view, setView] = useState(initial);
-  const [offset, setOffset] = useState(0);
+  // Server clock minus ours, fixed at first render so server and client draw the same times
+  const [offset] = useState(() => initial.serverNow - Date.now());
   const [error, setError] = useState<string | null>(null);
   const now = useNow() + offset;
-
-  useEffect(() => setOffset(initial.serverNow - Date.now()), [initial.serverNow]);
 
   const act: Act = useCallback(
     async (action) => {
@@ -124,7 +123,7 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
         ) : (
           <>
             <section className="panel">
-              <h1 className="text-xs font-semibold uppercase tracking-wide text-muted">The case</h1>
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted">The case</div>
               <p className="mt-2 leading-relaxed">{view.case.prompt}</p>
             </section>
 

@@ -3,8 +3,8 @@ import { createBrowserClient } from "@supabase/ssr";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const field = "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-[14px] outline-none focus:border-cr-blue focus:ring-2 focus:ring-cr-blue/20";
-const primary = "w-full rounded-full bg-cr-blue py-2.5 text-[14px] font-semibold text-white hover:brightness-110 disabled:opacity-60";
+const field = "w-full rounded-lg border border-line bg-card px-3 py-2.5 text-[14px] outline-none focus:border-ink focus:ring-2 focus:ring-ink/20";
+const primary = "w-full rounded-lg bg-primary py-2.5 text-[14px] font-semibold text-on-dark hover:bg-primary-active disabled:opacity-60";
 
 export function LoginForm({ supabase, url, anonKey }: { supabase: boolean; url: string; anonKey: string }) {
   const router = useRouter();
@@ -72,7 +72,7 @@ export function LoginForm({ supabase, url, anonKey }: { supabase: boolean; url: 
           />
         </>
       )}
-      {msg && <p className="text-[13px] text-red-600">{msg}</p>}
+      {msg && <p className="text-[13px] text-danger">{msg}</p>}
       <button className={primary} disabled={busy} type="submit">
         {busy ? "Please wait…" : supabase && mode === "signup" ? "Create account" : "Continue"}
       </button>
@@ -80,7 +80,7 @@ export function LoginForm({ supabase, url, anonKey }: { supabase: boolean; url: 
         <button
           type="button"
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-          className="w-full text-center text-[13px] text-cr-blue hover:underline"
+          className="w-full text-center text-[13px] text-ink hover:underline"
         >
           {mode === "signin" ? "New here? Create an account" : "Have an account? Sign in"}
         </button>

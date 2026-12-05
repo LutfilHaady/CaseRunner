@@ -15,26 +15,26 @@ export function WelcomeModal({ open, onTour, onSkip }: { open: boolean; onTour: 
     <Modal open={open} closable={false} width={460}>
       <div className="flex flex-col items-center px-8 pb-8 pt-9 text-center">
         <svg width="200" height="130" viewBox="0 0 200 130" aria-hidden>
-          <rect x="18" y="14" width="164" height="100" rx="12" fill="#eef4f7" />
-          <rect x="30" y="26" width="34" height="76" rx="6" fill="#2a2c30" />
-          <rect x="35" y="32" width="24" height="18" rx="3" fill="#13a3a0" opacity="0.8" />
-          <rect x="35" y="56" width="24" height="10" rx="2" fill="#4b4f55" />
-          <rect x="35" y="70" width="24" height="10" rx="2" fill="#4b4f55" />
-          <rect x="72" y="30" width="72" height="16" rx="8" fill="#dfe3e8" />
-          <rect x="98" y="54" width="72" height="14" rx="7" fill="#2f6fe4" />
-          <rect x="72" y="76" width="86" height="16" rx="8" fill="#dfe3e8" />
-          <circle cx="160" cy="24" r="12" fill="#21a35b" />
-          <path d="M154.5 24l3.6 3.6 6.5-7" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          <rect x="18" y="14" width="164" height="100" rx="12" fill="var(--card)" />
+          <rect x="30" y="26" width="34" height="76" rx="6" fill="var(--surface-dark)" />
+          <rect x="35" y="32" width="24" height="18" rx="3" fill="var(--primary)" opacity="0.8" />
+          <rect x="35" y="56" width="24" height="10" rx="2" fill="var(--surface-dark-2)" />
+          <rect x="35" y="70" width="24" height="10" rx="2" fill="var(--surface-dark-2)" />
+          <rect x="72" y="30" width="72" height="16" rx="8" fill="var(--line)" />
+          <rect x="98" y="54" width="72" height="14" rx="7" fill="var(--ink)" />
+          <rect x="72" y="76" width="86" height="16" rx="8" fill="var(--line)" />
+          <circle cx="160" cy="24" r="12" fill="var(--primary)" />
+          <path d="M154.5 24l3.6 3.6 6.5-7" stroke="var(--canvas)" strokeWidth="2.4" fill="none" strokeLinecap="round" />
         </svg>
         <h2 className="mt-5 text-xl font-semibold">Welcome to your case</h2>
-        <p className="mt-2 text-[14px] text-gray-600">Want to view our quick user guide?</p>
-        <button onClick={onTour} className="mt-6 w-full rounded-full bg-cr-blue py-2.5 text-[14px] font-semibold text-white hover:brightness-110" type="button">
+        <p className="mt-2 text-[14px] text-muted">Want to view our quick user guide?</p>
+        <button onClick={onTour} className="mt-6 w-full rounded-lg bg-primary py-2.5 text-[14px] font-semibold text-on-dark hover:bg-primary-active" type="button">
           Take tour
         </button>
-        <button onClick={onSkip} className="mt-3 text-[13px] text-cr-blue hover:underline" type="button">
+        <button onClick={onSkip} className="mt-3 text-[13px] text-ink hover:underline" type="button">
           No thanks, I&apos;ll take it from here
         </button>
-        <p className="mt-5 text-[11.5px] text-gray-400">The timer starts after you close this window. Tour time does not count.</p>
+        <p className="mt-5 text-[11.5px] text-muted">The timer starts after you close this window. Tour time does not count.</p>
       </div>
     </Modal>
   );
@@ -91,32 +91,32 @@ export function TourOverlay({ onDone }: { onDone: () => void }) {
             top: rect.top - pad,
             width: rect.width + pad * 2,
             height: rect.height + pad * 2,
-            boxShadow: "0 0 0 9999px rgba(10,12,16,0.62)",
-            outline: "2px solid #13a3a0",
+            boxShadow: "0 0 0 9999px color-mix(in srgb, var(--surface-dark) 62%, transparent)",
+            outline: "2px solid var(--primary)",
           }}
         />
       ) : (
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-surface-dark/60" />
       )}
-      <div className="cr-fade-in absolute rounded-xl bg-white p-4 shadow-2xl" style={{ ...tipStyle, width: tipW }}>
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-cr-teal">
+      <div className="cr-fade-in absolute rounded-xl bg-card p-4" style={{ ...tipStyle, width: tipW }}>
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
           Step {step + 1} of {STEPS.length}
         </div>
         <div className="mt-1 text-[15px] font-semibold">{s.title}</div>
-        <p className="mt-1 text-[13px] leading-relaxed text-gray-600">{s.body}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-muted">{s.body}</p>
         <div className="mt-4 flex items-center justify-between">
-          <button onClick={onDone} className="text-[12.5px] text-gray-500 hover:underline" type="button">
+          <button onClick={onDone} className="text-[12.5px] text-muted hover:underline" type="button">
             Skip tour
           </button>
           <div className="flex gap-2">
             {step > 0 && (
-              <button onClick={() => setStep(step - 1)} className="rounded-full px-3 py-1.5 text-[13px] text-cr-blue hover:bg-blue-50" type="button">
+              <button onClick={() => setStep(step - 1)} className="rounded-lg px-3 py-1.5 text-[13px] text-ink hover:bg-canvas" type="button">
                 Back
               </button>
             )}
             <button
               onClick={() => (step === STEPS.length - 1 ? onDone() : setStep(step + 1))}
-              className="rounded-full bg-cr-blue px-4 py-1.5 text-[13px] font-semibold text-white hover:brightness-110"
+              className="rounded-lg bg-primary px-4 py-1.5 text-[13px] font-semibold text-on-dark hover:bg-primary-active"
               type="button"
             >
               {step === STEPS.length - 1 ? "Start case" : "Next"}

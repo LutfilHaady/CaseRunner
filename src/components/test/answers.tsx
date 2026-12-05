@@ -26,11 +26,11 @@ export function displayOrder(n: number, seed: string): number[] {
 }
 
 const pill =
-  "rounded-full border px-4 py-2 text-left text-[13.5px] leading-snug transition disabled:cursor-not-allowed disabled:opacity-60";
-const pillIdle = "border-cr-blue bg-white text-cr-blue hover:bg-cr-blue hover:text-white";
-const pillOn = "border-cr-blue bg-cr-blue text-white";
+  "rounded-lg border px-4 py-2 text-left text-[13.5px] leading-snug transition disabled:cursor-not-allowed disabled:opacity-60";
+const pillIdle = "border-ink bg-card text-ink hover:bg-primary hover:text-on-dark";
+const pillOn = "border-ink bg-primary text-on-dark";
 const confirmBtn =
-  "rounded-full bg-cr-blue px-5 py-2 text-[13.5px] font-semibold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40";
+  "rounded-lg bg-primary px-5 py-2 text-[13.5px] font-semibold text-on-dark hover:bg-primary-active disabled:cursor-not-allowed disabled:opacity-40";
 
 export function McqAnswer({ options, onSubmit, busy, seed }: { options: string[]; onSubmit: Submit; busy: boolean; seed: string }) {
   const order = displayOrder(options.length, seed);
@@ -64,7 +64,7 @@ export function MultiAnswer({
     setSel((s) => (s.includes(i) ? s.filter((x) => x !== i) : s.length < selectCount ? [...s, i] : s));
   return (
     <div className="flex flex-col items-end gap-2">
-      <div className="text-[12px] text-cr-muted">
+      <div className="text-[12px] text-muted">
         Selected {sel.length} of {selectCount}
       </div>
       {order.map((i) => (
@@ -75,7 +75,7 @@ export function MultiAnswer({
           className={`${pill} ${sel.includes(i) ? pillOn : pillIdle} inline-flex items-center gap-2`}
           type="button"
         >
-          <span className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border ${sel.includes(i) ? "border-white bg-white text-cr-blue" : "border-current"}`}>
+          <span className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border ${sel.includes(i) ? "border-canvas bg-card text-ink" : "border-current"}`}>
             {sel.includes(i) && "✓"}
           </span>
           {options[i]}
@@ -138,12 +138,12 @@ function SortableList({ items, options, onChange, disabled }: { items: number[];
             setDrag(null);
             setOver(null);
           }}
-          className={`flex cursor-grab items-center gap-3 rounded-lg border bg-white px-3 py-2 text-[13.5px] shadow-sm active:cursor-grabbing ${
-            over === pos && drag !== pos ? "border-cr-blue ring-2 ring-cr-blue/30" : "border-gray-300"
+          className={`flex cursor-grab items-center gap-3 rounded-lg border bg-card px-3 py-2 text-[13.5px] active:cursor-grabbing ${
+            over === pos && drag !== pos ? "border-ink ring-2 ring-ink/20" : "border-line"
           } ${drag === pos ? "opacity-50" : ""}`}
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cr-blue text-[12px] font-semibold text-white">{pos + 1}</span>
-          <svg width="12" height="16" viewBox="0 0 12 16" className="shrink-0 text-gray-400" aria-hidden>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[12px] font-semibold text-on-dark">{pos + 1}</span>
+          <svg width="12" height="16" viewBox="0 0 12 16" className="shrink-0 text-muted" aria-hidden>
             {[3, 8, 13].map((y) => (
               <g key={y}>
                 <circle cx="3" cy={y} r="1.4" fill="currentColor" />
@@ -153,10 +153,10 @@ function SortableList({ items, options, onChange, disabled }: { items: number[];
           </svg>
           <span className="flex-1">{options[opt]}</span>
           <span className="flex shrink-0 flex-col">
-            <button type="button" disabled={disabled || pos === 0} onClick={() => move(pos, pos - 1)} className="px-1 text-[10px] leading-none text-gray-500 hover:text-cr-blue disabled:opacity-30" aria-label="Move up">
+            <button type="button" disabled={disabled || pos === 0} onClick={() => move(pos, pos - 1)} className="px-1 text-[10px] leading-none text-muted hover:text-ink disabled:opacity-30" aria-label="Move up">
               ▲
             </button>
-            <button type="button" disabled={disabled || pos === items.length - 1} onClick={() => move(pos, pos + 1)} className="px-1 text-[10px] leading-none text-gray-500 hover:text-cr-blue disabled:opacity-30" aria-label="Move down">
+            <button type="button" disabled={disabled || pos === items.length - 1} onClick={() => move(pos, pos + 1)} className="px-1 text-[10px] leading-none text-muted hover:text-ink disabled:opacity-30" aria-label="Move down">
               ▼
             </button>
           </span>
@@ -170,7 +170,7 @@ export function RankAnswer({ options, onSubmit, busy, seed }: { options: string[
   const [order, setOrder] = useState(() => displayOrder(options.length, seed));
   return (
     <div className="flex w-full flex-col items-start gap-2">
-      <div className="text-[12px] text-cr-muted">Drag the items (or use the arrows) into order, then confirm.</div>
+      <div className="text-[12px] text-muted">Drag the items (or use the arrows) into order, then confirm.</div>
       <SortableList items={order} options={options} onChange={setOrder} disabled={busy} />
       <button disabled={busy} onClick={() => onSubmit({ type: "rank", order })} className={`${confirmBtn} mt-1`} type="button">
         Confirm
@@ -198,10 +198,10 @@ export function SelectRankAnswer({
   if (stage === "rank")
     return (
       <div className="flex w-full flex-col items-start gap-2">
-        <div className="text-[12px] text-cr-muted">Step 2 of 2 — rank your {selectCount} selections (1 = most important).</div>
+        <div className="text-[12px] text-muted">Step 2 of 2 — rank your {selectCount} selections (1 = most important).</div>
         <SortableList items={picked} options={options} onChange={setPicked} disabled={busy} />
         <div className="mt-1 flex gap-2">
-          <button disabled={busy} onClick={() => setStage("select")} className="rounded-full px-4 py-2 text-[13px] font-medium text-cr-blue hover:bg-blue-50" type="button">
+          <button disabled={busy} onClick={() => setStage("select")} className="rounded-lg px-4 py-2 text-[13px] font-medium text-ink hover:bg-canvas" type="button">
             Back to selection
           </button>
           <button disabled={busy} onClick={() => onSubmit({ type: "select_rank", order: picked })} className={confirmBtn} type="button">
@@ -212,7 +212,7 @@ export function SelectRankAnswer({
     );
   return (
     <div className="flex flex-col items-start gap-2">
-      <div className="text-[12px] text-cr-muted">
+      <div className="text-[12px] text-muted">
         Step 1 of 2 — select {selectCount} ({picked.length} selected)
       </div>
       {order.map((i) => (

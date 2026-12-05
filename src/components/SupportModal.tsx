@@ -15,19 +15,19 @@ export function SupportModal({ open, onClose }: { open: boolean; onClose: () => 
     <Modal open={open} onClose={onClose} width={560}>
       <div className="p-6">
         <h2 className="text-lg font-semibold">Support</h2>
-        <p className="mt-1 text-[13px] text-gray-500">Frequently asked questions</p>
-        <div className="mt-4 divide-y divide-gray-100">
+        <p className="mt-1 text-[13px] text-muted">Frequently asked questions</p>
+        <div className="mt-4 divide-y divide-line">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group py-3">
-              <summary className="cursor-pointer list-none text-[14px] font-medium text-cr-ink marker:hidden">
-                <span className="mr-2 inline-block text-cr-teal transition group-open:rotate-90">›</span>
+              <summary className="cursor-pointer list-none text-[14px] font-medium text-ink marker:hidden">
+                <span className="mr-2 inline-block text-muted transition group-open:rotate-90">›</span>
                 {q}
               </summary>
-              <p className="mt-2 pl-5 text-[13px] leading-relaxed text-gray-600">{a}</p>
+              <p className="mt-2 pl-5 text-[13px] leading-relaxed text-muted">{a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-gray-400">CaseRunner is a personal practice tool. There is no live support team.</p>
+        <p className="mt-4 text-[12px] text-muted">CaseRunner is a personal practice tool. There is no live support team.</p>
       </div>
     </Modal>
   );

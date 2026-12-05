@@ -24,11 +24,11 @@ export function StartButton({ caseId }: { caseId: string }) {
   };
   return (
     <div className="flex items-center gap-3">
-      {error && <span className="text-[13px] text-red-600">{error}</span>}
+      {error && <span className="text-[13px] text-danger">{error}</span>}
       <button
         onClick={start}
         disabled={busy}
-        className="rounded-full bg-cr-green px-6 py-2.5 text-[14px] font-semibold text-white hover:brightness-110 disabled:opacity-50"
+        className="rounded-lg bg-primary px-6 py-2.5 text-[14px] font-semibold text-on-dark hover:bg-primary-active disabled:opacity-50"
         type="button"
       >
         {busy ? "Opening…" : "Enter the test"}
