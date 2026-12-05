@@ -36,6 +36,8 @@ Also:
 - **Fit** (`/fit`): story bank plus a probe drill with "I" vs "we", number and learning checks.
 - **Sprints** (`/sprints`): ten maths items against a 95% accuracy target. History stays in this browser.
 
+**Practising without talking:** tick **Quiet mode** when starting a live case to type the structure, brainstorm and recommendation (150 words, 3 minutes). **Silent drills** (`/quiet`) has structuring and exhibit-reading drills built from online cases that have no live version. Drill marks are not saved.
+
 Tests: `npm test` (needs Node 22.18+).
 
 In Supabase mode, rerun `supabase/schema.sql` to create the `documents` table. Audio is still written to local disk, so recording playback needs a persistent filesystem.

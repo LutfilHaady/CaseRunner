@@ -20,6 +20,9 @@ export function AppHeader({ user }: { user: User }) {
           <Link href="/fit" className="text-muted hover:text-ink">
             Fit
           </Link>
+          <Link href="/quiet" className="text-muted hover:text-ink">
+            Silent drills
+          </Link>
           <Link href="/sprints" className="text-muted hover:text-ink">
             Sprints
           </Link>
