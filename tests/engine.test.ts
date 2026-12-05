@@ -90,3 +90,15 @@ test("finishing reveals the debrief and clamps self-scores", () => {
   assert.equal(a.selfScores.Structure, 5);
   assert.equal(applyAction(c, a, { type: "score", dim: "Nope", value: 3, who: "self" }).ok, false);
 });
+
+test("quiet mode takes typed answers once, capping the recommendation at 150 words", () => {
+  const spoken = at("synthesis");
+  assert.equal(applyAction(c, spoken, { type: "typed", key: "synthesis", text: "no" }).ok, false, "only in quiet mode");
+  const a = { ...at("synthesis"), quiet: true };
+  assert.equal(applyAction(c, a, { type: "typed", key: "nope", text: "x" }).ok, false);
+  assert.equal(applyAction(c, a, { type: "typed", key: "synthesis", text: "word ".repeat(200) }).ok, true);
+  assert.equal(a.typed!.synthesis.split(" ").length, 150);
+  assert.equal(applyAction(c, a, { type: "typed", key: "synthesis", text: "again" }).ok, false);
+  assert.equal(applyAction(c, a, { type: "typed", key: "structure", text: "- price\n- cost" }).ok, true);
+  assert.equal(a.typed!.structure, "- price\n- cost", "line breaks survive");
+});

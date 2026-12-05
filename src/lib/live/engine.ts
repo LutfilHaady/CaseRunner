@@ -4,6 +4,7 @@ import { gradeNumeric } from "../grading.ts";
 import { matchStrength } from "./match.ts";
 import {
   PAPER_MIN_SEC,
+  QUIET_WORD_LIMIT,
   STAGES,
   type LiveAttempt,
   type LiveCase,
@@ -20,6 +21,7 @@ export type Action =
   | { type: "nudge" }
   | { type: "answer"; questionId: string; raw: string }
   | { type: "recording"; key: string; recording: Omit<Recording, "at"> }
+  | { type: "typed"; key: string; text: string }
   | { type: "score"; dim: string; value: number; who: "self" | "partner" }
   | { type: "notes"; text: string };
 
@@ -28,14 +30,20 @@ export type Result = { ok: true } | { ok: false; error: string };
 const ok: Result = { ok: true };
 const fail = (error: string): Result => ({ ok: false, error });
 
-export function newLiveAttempt(id: string, userId: string, caseId: string, pacing: Pacing, now = Date.now()): LiveAttempt {
+export function newLiveAttempt(id: string, userId: string, caseId: string, pacing: Pacing, now = Date.now(), quiet = false): LiveAttempt {
   const t = new Date(now).toISOString();
   return {
     id, userId, caseId, pacing, createdAt: t, completedAt: null, stage: "prompt",
     stageLog: [{ stage: "prompt", enteredAt: t, leftAt: null }],
-    clarifications: [], requests: [], nudges: [], answers: {}, recordings: {}, selfScores: {}, partnerScores: {}, notes: "",
+    clarifications: [], requests: [], nudges: [], answers: {}, recordings: {}, selfScores: {}, partnerScores: {}, notes: "", quiet, typed: {},
   };
 }
+
+/** Keys for the answers that are spoken (or typed in quiet mode). */
+const answerKeys = (c: LiveCase) => ["structure", "synthesis", ...c.questions.filter((q) => q.stage === "brainstorm").map((q) => `brainstorm:${q.id}`)];
+
+/** Cut after `max` words, keeping line breaks. */
+const capWords = (s: string, max: number) => s.match(new RegExp(`^\\s*(?:\\S+\\s*){0,${max}}`))![0].trim();
 
 const mathQs = (c: LiveCase) => c.questions.filter((q) => q.stage === "math");
 
@@ -119,10 +127,18 @@ export function applyAction(c: LiveCase, a: LiveAttempt, act: Action, now = Date
       return ok;
     }
     case "recording": {
-      const valid = ["structure", "synthesis", ...c.questions.filter((q) => q.stage === "brainstorm").map((q) => `brainstorm:${q.id}`)];
-      if (!valid.includes(act.key)) return fail("Unknown recording.");
+      if (!answerKeys(c).includes(act.key)) return fail("Unknown recording.");
       if (a.recordings[act.key]) return fail("That answer is already recorded.");
       a.recordings[act.key] = { ...act.recording, transcript: act.recording.transcript.slice(0, 20000), at };
+      return ok;
+    }
+    case "typed": {
+      if (!a.quiet) return fail("Typed answers are only for quiet mode.");
+      if (!answerKeys(c).includes(act.key)) return fail("Unknown answer.");
+      const typed = (a.typed ??= {});
+      if (act.key in typed) return fail("That answer is already submitted.");
+      const text = act.text.slice(0, 5000).trim();
+      typed[act.key] = act.key === "synthesis" ? capWords(text, QUIET_WORD_LIMIT) : text;
       return ok;
     }
     case "score": {

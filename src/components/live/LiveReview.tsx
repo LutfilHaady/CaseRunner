@@ -52,10 +52,13 @@ export function LiveReview({ view, act, error }: { view: LiveView; act: Act; err
 
       {spoken.map(({ key, title, ideal }) => {
         const r = a.recordings[key];
+        const typed = a.typed?.[key];
         return (
           <section key={key} className="panel">
             <h2 className="font-semibold">{title}</h2>
-            {r ? (
+            {a.quiet ? (
+              <p className="mt-2 whitespace-pre-line text-sm">{typed || "Nothing typed."}</p>
+            ) : r ? (
               <>
                 {r.hasAudio && <audio controls preload="none" className="mt-2 w-full" src={`/api/live/${a.id}/audio?key=${encodeURIComponent(key)}`} />}
                 <p className="mt-2 text-sm text-muted">

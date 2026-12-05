@@ -21,7 +21,7 @@ export async function exportLive(c: LiveCase, a: LiveAttempt) {
 
   const md = [
     `# ${c.title}: live case attempt`,
-    `- **Pacing:** ${a.pacing === "candidate" ? "candidate-led" : "directive"}\n- **Taken:** ${started.toLocaleString("en-SG", { dateStyle: "medium", timeStyle: "short" })}\n- **Total time:** ${mins(total)} (target ${c.targetMinutes} min)\n- **Nudges used:** ${a.nudges.length} (−${NUDGE_PENALTY} points each)\n- **Self-score:** ${score === null ? "not scored yet" : `${score}%`}`,
+    `- **Pacing:** ${a.pacing === "candidate" ? "candidate-led" : "directive"}\n- **Mode:** ${a.quiet ? "quiet (typed answers, so do not judge delivery)" : "spoken"}\n- **Taken:** ${started.toLocaleString("en-SG", { dateStyle: "medium", timeStyle: "short" })}\n- **Total time:** ${mins(total)} (target ${c.targetMinutes} min)\n- **Nudges used:** ${a.nudges.length} (−${NUDGE_PENALTY} points each)\n- **Self-score:** ${score === null ? "not scored yet" : `${score}%`}`,
     "> To grade: please assess this attempt against the rubric below, using the transcripts, timings and model answers. Be strict, quote my words and give my top 3 fixes.",
     "## Case prompt",
     c.prompt,
@@ -50,7 +50,7 @@ export async function exportLive(c: LiveCase, a: LiveAttempt) {
     );
   }
 
-  md.push("## Spoken answers");
+  md.push(a.quiet ? "## Typed answers" : "## Spoken answers");
   const spoken: [string, string, string][] = [
     ["structure", "Structure", c.interviewerGuide.idealStructure.join("; ")],
     ...c.questions
@@ -61,7 +61,8 @@ export async function exportLive(c: LiveCase, a: LiveAttempt) {
   for (const [key, title, model] of spoken) {
     const r = a.recordings[key];
     md.push(`### ${title}`);
-    if (!r) md.push("_Not recorded._");
+    if (a.quiet) md.push(quote(a.typed?.[key] || "(nothing typed)"));
+    else if (!r) md.push("_Not recorded._");
     else
       md.push(
         `${mins(r.durationSec)} spoken · ${r.silences.length} long silences · ${r.transcript ? `${fillerCount(r.transcript)} filler words` : "no transcript"}`,

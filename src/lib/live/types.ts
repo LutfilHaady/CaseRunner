@@ -101,4 +101,10 @@ export type LiveAttempt = {
   selfScores: Record<string, number>;
   partnerScores: Record<string, number>;
   notes: string;
+  /** Quiet mode: spoken stages are typed instead. Absent on older attempts. */
+  quiet?: boolean;
+  typed?: Record<string, string>;
 };
+
+export const QUIET_WORD_LIMIT = 150;
+export const QUIET_SYNTHESIS_SEC = 180;

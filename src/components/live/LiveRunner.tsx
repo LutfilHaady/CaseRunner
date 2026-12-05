@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Action, LiveView } from "@/lib/live/engine";
-import { PAPER_MAX_SEC, PAPER_MIN_SEC, STAGES, STAGE_INFO, type Stage } from "@/lib/live/types";
+import { PAPER_MAX_SEC, PAPER_MIN_SEC, QUIET_SYNTHESIS_SEC, QUIET_WORD_LIMIT, STAGES, STAGE_INFO, type Stage } from "@/lib/live/types";
 import { mmss, useNow } from "./clock";
 import { LiveExhibit } from "./LiveExhibit";
 import { LiveReview } from "./LiveReview";
 import { SpokenAnswer } from "./SpokenAnswer";
+import { TypedAnswer } from "./TypedAnswer";
 import type { Take } from "./useRecorder";
 
 export type Act = (action: Action) => Promise<boolean>;
@@ -58,6 +59,8 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
   );
 
   const a = view.attempt;
+  const label = (s: Stage) => (a.quiet && s === "structure_speak" ? "Type your structure" : STAGE_INFO[s].label);
+  const sendTyped = (key: string) => (text: string) => act({ type: "typed", key, text });
   const stage = a.stage;
   const entered = Date.parse(a.stageLog[a.stageLog.length - 1].enteredAt);
   const stageSec = (now - entered) / 1000;
@@ -84,11 +87,11 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
           <div>
             <div className="text-sm font-semibold">{view.case.title}</div>
-            <div className="text-xs opacity-70">{a.pacing === "candidate" ? "Candidate-led" : "Directive"}</div>
+            <div className="text-xs opacity-70">{a.pacing === "candidate" ? "Candidate-led" : "Directive"}{a.quiet ? " · Quiet" : ""}</div>
           </div>
           <div className="flex items-center gap-5">
             <div className="text-right">
-              <div className="text-xs opacity-70">{STAGE_INFO[stage].label}</div>
+              <div className="text-xs opacity-70">{label(stage)}</div>
               <div className={`font-mono text-lg ${stageSec > STAGE_INFO[stage].targetSec ? "text-primary" : ""}`}>
                 {mmss(stageSec)} <span className="text-xs opacity-60">/ {mmss(STAGE_INFO[stage].targetSec)}</span>
               </div>
@@ -145,7 +148,7 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
             {stage === "analysis" && (
               <section className="panel">
                 <h2 className="font-semibold">Ask for data</h2>
-                <p className="mt-1 text-sm text-muted">Say what you need and why, out loud, then type it. Nothing is volunteered.</p>
+                <p className="mt-1 text-sm text-muted">{a.quiet ? "Type what you need and why." : "Say what you need and why, out loud, then type it."} Nothing is volunteered.</p>
                 <AskBox placeholder="e.g. Do we have the price and cost per unit?" button="Request" onSend={(text) => act({ type: "request", text })} />
                 <ul className="mt-2 space-y-1 text-sm text-muted">
                   {a.requests.map((r, i) => (
@@ -167,21 +170,33 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
                     <p className="mt-2 font-mono text-sm">Your answer: {view.answers[q.id].raw}</p>
                   ) : (
                     <>
-                      <p className="mt-1 text-sm text-muted">Work on paper and talk through it. Enter only the final number{q.unit ? ` (${q.unit})` : ""}.</p>
+                      <p className="mt-1 text-sm text-muted">{a.quiet ? "Work on paper." : "Work on paper and talk through it."} Enter only the final number{q.unit ? ` (${q.unit})` : ""}.</p>
                       <AskBox placeholder="Final number" button="Submit" mono onSend={(raw) => act({ type: "answer", questionId: q.id, raw })} />
                     </>
                   )}
                 </section>
               ))}
 
-            {stage === "structure_speak" &&
+            {a.quiet && stage === "structure_speak" && (
+              <TypedAnswer title="Type the structure you would walk through" done={a.typed?.structure} onSubmit={sendTyped("structure")} />
+            )}
+            {a.quiet && stage === "brainstorm" &&
+              view.brainstorm.map((q) => (
+                <TypedAnswer key={q.id} title={q.ask} limitSec={q.timerSec} done={a.typed?.[`brainstorm:${q.id}`]} onSubmit={sendTyped(`brainstorm:${q.id}`)} />
+              ))}
+            {a.quiet && stage === "synthesis" && (
+              <TypedAnswer title="The CEO walks in. Write your recommendation as you would say it." limitSec={QUIET_SYNTHESIS_SEC}
+                wordLimit={QUIET_WORD_LIMIT} done={a.typed?.synthesis} onSubmit={sendTyped("synthesis")} />
+            )}
+
+            {!a.quiet && stage === "structure_speak" &&
               (a.recordings.structure ? (
                 <p className="panel text-sm">Structure recorded.</p>
               ) : (
                 <SpokenAnswer title="Walk the interviewer through your structure" onTake={(t) => saveTake("structure", t)} />
               ))}
 
-            {stage === "brainstorm" &&
+            {!a.quiet && stage === "brainstorm" &&
               view.brainstorm.map((q) =>
                 a.recordings[`brainstorm:${q.id}`] ? (
                   <p key={q.id} className="panel text-sm">Recorded: {q.ask}</p>
@@ -190,7 +205,7 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
                 ),
               )}
 
-            {stage === "synthesis" &&
+            {!a.quiet && stage === "synthesis" &&
               (a.recordings.synthesis ? (
                 <p className="panel text-sm">Recommendation recorded.</p>
               ) : (
@@ -214,7 +229,7 @@ export function LiveRunner({ id, initial }: { id: string; initial: LiveView }) {
                 Nudge me (costs points, {view.nudgesLeft} left)
               </button>
               <button type="button" className="btn-primary" onClick={next}>
-                {stage === "synthesis" ? "Finish and review" : `Next: ${STAGE_INFO[STAGES[STAGES.indexOf(stage) + 1]].label}`}
+                {stage === "synthesis" ? "Finish and review" : `Next: ${label(STAGES[STAGES.indexOf(stage) + 1])}`}
               </button>
             </div>
             {stage === "analysis" && view.mathLeft > 0 && (
