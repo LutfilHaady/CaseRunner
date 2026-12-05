@@ -287,7 +287,7 @@
     {
       "id": "q9",
       "type": "text",
-      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 6.",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 8.",
       "minWords": 15,
       "maxWords": 80,
       "keywords": [
@@ -311,10 +311,10 @@
       "prompt": "The Skylark board asks: 'Should we open the Port Alder–Kessel route?' In 60 seconds, give your recommendation with supporting numbers, the key risk and a next step.",
       "prepSeconds": 240,
       "recordSeconds": 60,
-      "modelAnswer": "Yes, Skylark should open the route and add ancillary sales from day one. At a 75% load factor it earns about $6.5M a year, with breakeven at only 50%. Even with a 40% chance of a $99 competitor, expected profit is about $4.4M, and ancillaries would add another $1.6M. The key risk is competitor entry, which lifts breakeven to 63% and would make the weak winter months loss-making, so next we should secure slots and design a reduced winter schedule before launch.",
+      "modelAnswer": "Yes, Skylark should open the route and add ancillary sales from day one. At a 75% load factor it earns about $6.5M a year, with breakeven at only 50%. Even with a 40% chance of a $99 competitor, expected profit is about $4.4M, and ancillaries would add another $1.6M. The key risk is competitor entry, which lifts breakeven to 63% and would push March below breakeven on top of January, February and November, so next we should secure slots and design a reduced winter schedule before launch.",
       "expectedMinutes": 0,
       "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
     }
   ],
-  "seedVersion": 2
+  "seedVersion": 4
 }

@@ -1,6 +1,6 @@
 {
   "id": "drill-3-exhibit",
-  "seedVersion": 2,
+  "seedVersion": 3,
   "kind": "drill",
   "title": "Maths Drill 3: Reading an exhibit",
   "client": "Case maths drill",
@@ -79,7 +79,7 @@
       ],
       "answer": 1,
       "expectedMinutes": 1,
-      "explanation": "North +10%, South +25%, East −4%, West 0%. South grew fastest, even though North added a similar amount in dollars."
+      "explanation": "North +10%, South +25%, East −4%, West 0%. South grew fastest, and it also added the most in dollars (+$20M vs North's +$12M)."
     },
     {
       "id": "x3",

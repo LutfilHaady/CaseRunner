@@ -312,7 +312,7 @@
     {
       "id": "q9",
       "type": "text",
-      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 7 and what it means for the campaign decision.",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 9 and what it means for the campaign decision.",
       "minWords": 15,
       "maxWords": 80,
       "keywords": [
@@ -341,5 +341,5 @@
       "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
     }
   ],
-  "seedVersion": 2
+  "seedVersion": 3
 }

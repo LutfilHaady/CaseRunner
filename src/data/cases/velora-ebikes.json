@@ -95,7 +95,7 @@
         ],
         [
           "D. Cargo Pro launch",
-          "New premium cargo model (see Question 6 for economics)"
+          "New premium cargo model (see Question 8 for economics)"
         ]
       ],
       "note": "Assume each initiative is evaluated on its own against the 2025 baseline."
@@ -255,7 +255,7 @@
         3
       ],
       "expectedMinutes": 5,
-      "explanation": "A: new contribution = ($1,900 − $1,350) × 52,000 = $28.6M vs $24.75M → +$3.85M. B: $40 × 55,000 = +$2.2M. C: 5% × $27.0M = +$1.35M. D: −$0.48M expected (Question 6). Order: A > B > C > D."
+      "explanation": "A: new contribution = ($1,900 − $1,350) × 52,000 = $28.6M vs $24.75M → +$3.85M. B: $40 × 55,000 = +$2.2M. C: 5% × $27.0M = +$1.35M. D: −$0.48M expected (Question 8). Order: A > B > C > D."
     },
     {
       "id": "q8",
@@ -281,7 +281,7 @@
     {
       "id": "q9",
       "type": "text",
-      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 7.",
+      "prompt": "In 2–3 lines, explain the reasoning behind your answer to Question 9.",
       "minWords": 15,
       "maxWords": 80,
       "keywords": [
@@ -305,10 +305,10 @@
       "prompt": "You are meeting Velora's CEO in the elevator. In 60 seconds, give your recommendation on how Velora should return to profitability, with supporting numbers, the key risk and a next step.",
       "prepSeconds": 240,
       "recordSeconds": 60,
-      "modelAnswer": "Velora should return to profit by fixing pricing first and costs second, and postpone Cargo Pro. Ending blanket discounting adds about $3.9M, supplier consolidation $2.2M and a 5% overhead cut $1.35M: together roughly $7.4M, enough to turn the $2.25M loss into a profit of about $5M. Cargo Pro loses about $0.5M in expectation, so we should not launch it now. The key risk is losing more volume than planned if dealers switch to discounting competitors, so next we should pilot the new pricing with a set of dealers and track sell-through weekly.",
+      "modelAnswer": "Velora should return to profit by fixing pricing first and costs second, and postpone Cargo Pro. Ending blanket discounting adds about $3.9M, supplier consolidation about $2.1M on the lower volume, and a 5% overhead cut $1.35M: together about $7.3M, enough to turn the $2.25M loss into a profit of about $5M. Cargo Pro loses about $0.5M in expectation, so we should not launch it now. The key risk is losing more volume than planned if dealers switch to discounting competitors, so next we should pilot the new pricing with a set of dealers and track sell-through weekly.",
       "expectedMinutes": 0,
       "explanation": "Answer first, then 2–3 quantified supporting points, then the main risk and a concrete next step."
     }
   ],
-  "seedVersion": 2
+  "seedVersion": 4
 }
